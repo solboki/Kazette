@@ -1,0 +1,1222 @@
+{
+ "cs": {
+  "news": [
+   ["iROZHLAS", "https://www.irozhlas.cz/rss/irozhlas"],
+   ["ČT24", "https://ct24.ceskatelevize.cz/rss/hlavni-zpravy"],
+   ["Aktuálně.cz", "https://www.aktualne.cz/rss/"],
+   ["Deník N", "https://denikn.cz/feed/"],
+   ["Seznam Zprávy", "https://www.seznamzpravy.cz/rss"]
+  ],
+  "tech": [
+   ["Lupa.cz", "https://www.lupa.cz/rss/clanky/"],
+   ["Živě.cz", "https://www.zive.cz/rss/sc-47/"],
+   ["CzechCrunch", "https://cc.cz/feed/"],
+   ["CDR", "https://cdr.cz/rss.xml"]
+  ],
+  "linux": [
+   ["Root.cz", "https://www.root.cz/rss/clanky/"],
+   ["AbcLinuxu", "https://www.abclinuxu.cz/auto/abc.rss"],
+   ["MojeFedora.cz", "https://mojefedora.cz/feed/"]
+  ],
+  "science": [
+   ["OSEL", "https://www.osel.cz/rss/rss.php"],
+   ["Vesmír", "https://vesmir.cz/cz/rss.html"]
+  ],
+  "nature": [
+   ["Ekolist", "https://ekolist.cz/rss2/?fulltext=1"],
+   ["Fakta o klimatu", "https://faktaoklimatu.cz/feed.xml"],
+   ["Sedmá generace", "https://www.sedmagenerace.cz/feed/"]
+  ],
+  "economy": [
+   ["Měšec", "https://www.mesec.cz/rss/clanky/"],
+   ["Peníze.cz", "https://www.penize.cz/rss"],
+   ["E15", "https://www.e15.cz/rss"]
+  ],
+  "culture": [
+   ["iROZHLAS Kultura", "https://www.irozhlas.cz/rss/irozhlas/section/kultura"],
+   ["Filmtoro", "https://filmtoro.cz/rss"]
+  ],
+  "sport": [
+   ["iROZHLAS Sport", "https://www.irozhlas.cz/rss/irozhlas/section/sport"],
+   ["iSport", "https://isport.blesk.cz/rss"],
+   ["Sport.cz", "https://www.sport.cz/rss2/"]
+  ],
+  "games": [
+   ["Games.cz", "https://games.tiscali.cz/rss.xml"],
+   ["Hrej", "https://hrej.cz/rss"]
+  ],
+  "food": [
+   ["Cuketka", "https://www.cuketka.cz/feed"],
+   ["Apetit", "https://www.apetitonline.cz/rss.xml"],
+   ["Toprecepty.cz", "https://www.toprecepty.cz/rss"]
+  ],
+  "health": [
+   ["Vitalia", "https://www.vitalia.cz/rss/clanky/"],
+   ["Zdravotnický deník", "https://www.zdravotnickydenik.cz/feed/"]
+  ],
+  "photo": [
+   ["Czechdesign", "https://www.czechdesign.cz/rss"],
+   ["DesignMag", "https://www.designmag.cz/feed"]
+  ]
+ },
+ "da": {
+  "news": [
+   ["DR Nyheder", "https://www.dr.dk/nyheder/service/feeds/senestenyt"],
+   ["Politiken", "https://politiken.dk/rss/senestenyt.rss"],
+   ["Berlingske", "https://www.berlingske.dk/content/rss"],
+   ["Information", "https://www.information.dk/feed"]
+  ],
+  "tech": [
+   ["Version2", "https://www.version2.dk/rss"],
+   ["Computerworld", "https://www.computerworld.dk/rss/all"],
+   ["Ingeniøren", "https://ing.dk/rss/nyheder"],
+   ["Recordere", "https://www.recordere.dk/feed/"]
+  ],
+  "linux": [
+   ["IT-Politisk Forening", "https://itpol.dk/rss.xml"]
+  ],
+  "science": [
+   ["Videnskab.dk", "https://videnskab.dk/feed/"],
+   ["DR Viden", "https://www.dr.dk/nyheder/service/feeds/viden"]
+  ],
+  "nature": [
+   ["Global Økologi", "https://rgo.dk/feed/"],
+   ["Verdens Skove", "https://www.verdensskove.org/feed/"]
+  ],
+  "economy": [
+   ["DR Penge", "https://www.dr.dk/nyheder/service/feeds/penge"],
+   ["Børsen", "https://borsen.dk/rss"]
+  ],
+  "culture": [
+   ["DR Kultur", "https://www.dr.dk/nyheder/service/feeds/kultur"],
+   ["Soundvenue", "https://soundvenue.com/feed"]
+  ],
+  "sport": [
+   ["DR Sport", "https://www.dr.dk/nyheder/service/feeds/sporten"],
+   ["Feltet.dk", "https://www.feltet.dk/rss/"]
+  ],
+  "games": [
+   ["Gamereactor", "https://www.gamereactor.dk/rss/rss.php?texttype=4"],
+   ["Gamer's Lounge", "https://gamerslounge.dk/feed/"]
+  ],
+  "food": [
+   ["Valdemarsro", "https://www.valdemarsro.dk/feed/"],
+   ["Louises madblog", "https://www.louisesmadblog.dk/feed/"],
+   ["Mummum", "https://www.mummum.dk/feed/"]
+  ],
+  "health": [
+   ["Sundhedspolitisk Tidsskrift", "https://sundhedspolitisktidsskrift.dk/nyheder?format=feed&type=rss"]
+  ],
+  "photo": [
+   ["Digital Foto", "https://digitalfoto.dk/feed/"],
+   ["Bobedre", "https://bobedre.dk/feed"]
+  ]
+ },
+ "de": {
+  "news": [
+   ["Tagesschau", "https://www.tagesschau.de/index~rss2.xml"],
+   ["Der Spiegel", "https://www.spiegel.de/schlagzeilen/index.rss"],
+   ["Zeit Online", "https://newsfeed.zeit.de/index"],
+   ["Süddeutsche Zeitung", "https://rss.sueddeutsche.de/rss/Topthemen"],
+   ["taz", "https://taz.de/!p4608;rss/"],
+   ["Der Standard", "https://www.derstandard.at/rss"]
+  ],
+  "tech": [
+   ["heise online", "https://www.heise.de/rss/heise-atom.xml"],
+   ["Golem", "https://rss.golem.de/rss.php?feed=ATOM1.0"],
+   ["netzpolitik.org", "https://netzpolitik.org/feed/"],
+   ["t3n", "https://t3n.de/rss.xml"]
+  ],
+  "linux": [
+   ["LinuxNews", "https://linuxnews.de/feed/"],
+   ["GNU/Linux.ch", "https://gnulinux.ch/rss.xml"],
+   ["Linux-Magazin", "https://www.linux-magazin.de/feed/"]
+  ],
+  "science": [
+   ["Spektrum der Wissenschaft", "https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406"],
+   ["scinexx", "https://www.scinexx.de/feed/"],
+   ["Wissenschaft.de", "https://www.wissenschaft.de/feed/"]
+  ],
+  "nature": [
+   ["Klimareporter", "https://www.klimareporter.de/?format=feed&type=rss"],
+   ["Utopia", "https://utopia.de/feed/"]
+  ],
+  "economy": [
+   ["Handelsblatt", "https://www.handelsblatt.com/contentexport/feed/schlagzeilen"],
+   ["Tagesschau Wirtschaft", "https://www.tagesschau.de/wirtschaft/index~rss2.xml"],
+   ["manager magazin", "https://www.manager-magazin.de/news/index.rss"]
+  ],
+  "culture": [
+   ["Spiegel Kultur", "https://www.spiegel.de/kultur/index.rss"],
+   ["Monopol", "https://www.monopol-magazin.de/rss.xml"]
+  ],
+  "sport": [
+   ["Sportschau", "https://www.sportschau.de/index~rss2.xml"],
+   ["Kicker", "https://newsfeed.kicker.de/news/aktuell"],
+   ["Spiegel Sport", "https://www.spiegel.de/sport/index.rss"]
+  ],
+  "games": [
+   ["PC Games", "https://www.pcgames.de/feed.cfm?menu_alias=home"]
+  ],
+  "food": [
+   ["Eat this!", "https://www.eat-this.org/feed/"],
+   ["Emmi kocht einfach", "https://emmikochteinfach.de/feed/"]
+  ],
+  "health": [
+   ["Deutsches Ärzteblatt", "https://www.aerzteblatt.de/rss/news.asp"],
+   ["Spiegel Gesundheit", "https://www.spiegel.de/gesundheit/index.rss"],
+   ["Zeit Gesundheit", "https://newsfeed.zeit.de/gesundheit/index"]
+  ],
+  "photo": [
+   ["Photoscala", "https://www.photoscala.de/feed/"],
+   ["Page", "https://page-online.de/feed/"]
+  ]
+ },
+ "en": {
+  "news": [
+   ["BBC News", "https://feeds.bbci.co.uk/news/rss.xml"],
+   ["The Guardian", "https://www.theguardian.com/international/rss"],
+   ["NPR", "https://feeds.npr.org/1001/rss.xml"],
+   ["Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"],
+   ["Deutsche Welle", "https://rss.dw.com/rdf/rss-en-all"],
+   ["ProPublica", "https://www.propublica.org/feeds/propublica/main"]
+  ],
+  "tech": [
+   ["Ars Technica", "https://feeds.arstechnica.com/arstechnica/index"],
+   ["The Verge", "https://www.theverge.com/rss/index.xml"],
+   ["Hacker News", "https://hnrss.org/frontpage"],
+   ["Wired", "https://www.wired.com/feed/rss"],
+   ["MIT Technology Review", "https://www.technologyreview.com/feed/"],
+   ["TechCrunch", "https://techcrunch.com/feed/"]
+  ],
+  "linux": [
+   ["LWN.net", "https://lwn.net/headlines/rss"],
+   ["Planet KDE", "https://planet.kde.org/global/atom.xml"],
+   ["This Week in Plasma", "https://blogs.kde.org/categories/this-week-in-plasma/index.xml"],
+   ["Phoronix", "https://www.phoronix.com/rss.php"],
+   ["OMG! Ubuntu", "https://www.omgubuntu.co.uk/feed"],
+   ["Fedora Magazine", "https://fedoramagazine.org/feed/"],
+   ["It's FOSS", "https://itsfoss.com/rss/"]
+  ],
+  "science": [
+   ["NASA", "https://www.nasa.gov/feed/"],
+   ["Quanta Magazine", "https://www.quantamagazine.org/feed/"],
+   ["New Scientist", "https://www.newscientist.com/feed/home/"],
+   ["ScienceDaily", "https://www.sciencedaily.com/rss/all.xml"]
+  ],
+  "nature": [
+   ["Guardian Environment", "https://www.theguardian.com/environment/rss"],
+   ["Mongabay", "https://news.mongabay.com/feed/"],
+   ["Grist", "https://grist.org/feed/"],
+   ["Carbon Brief", "https://www.carbonbrief.org/feed/"],
+   ["Yale Environment 360", "https://e360.yale.edu/feed.xml"]
+  ],
+  "economy": [
+   ["The Economist", "https://www.economist.com/finance-and-economics/rss.xml"],
+   ["BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"],
+   ["Guardian Business", "https://www.theguardian.com/uk/business/rss"],
+   ["Planet Money", "https://feeds.npr.org/93559255/rss.xml"]
+  ],
+  "culture": [
+   ["The New Yorker Culture", "https://www.newyorker.com/feed/culture"],
+   ["Open Culture", "https://www.openculture.com/feed"],
+   ["The Marginalian", "https://www.themarginalian.org/feed/"],
+   ["Pitchfork", "https://pitchfork.com/feed/feed-news/rss"],
+   ["Literary Hub", "https://lithub.com/feed/"]
+  ],
+  "sport": [
+   ["BBC Sport", "https://feeds.bbci.co.uk/sport/rss.xml"],
+   ["ESPN", "https://www.espn.com/espn/rss/news"],
+   ["Guardian Sport", "https://www.theguardian.com/uk/sport/rss"]
+  ],
+  "games": [
+   ["Rock Paper Shotgun", "https://www.rockpapershotgun.com/feed"],
+   ["Eurogamer", "https://www.eurogamer.net/feed"],
+   ["Polygon", "https://www.polygon.com/feed/"],
+   ["GamingOnLinux", "https://www.gamingonlinux.com/article_rss.php"]
+  ],
+  "food": [
+   ["Smitten Kitchen", "https://smittenkitchen.com/feed/"],
+   ["David Lebovitz", "https://www.davidlebovitz.com/feed/"],
+   ["101 Cookbooks", "https://www.101cookbooks.com/feed"],
+   ["Budget Bytes", "https://www.budgetbytes.com/feed/"]
+  ],
+  "health": [
+   ["BBC Health", "https://feeds.bbci.co.uk/news/health/rss.xml"],
+   ["STAT", "https://www.statnews.com/feed/"],
+   ["KFF Health News", "https://kffhealthnews.org/feed/"]
+  ],
+  "photo": [
+   ["PetaPixel", "https://petapixel.com/feed/"],
+   ["Colossal", "https://www.thisiscolossal.com/feed/"],
+   ["Dezeen", "https://www.dezeen.com/feed/"],
+   ["Digital Photography School", "https://digital-photography-school.com/feed/"]
+  ]
+ },
+ "es": {
+  "news": [
+   ["El País", "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"],
+   ["elDiario.es", "https://www.eldiario.es/rss/"],
+   ["BBC Mundo", "https://feeds.bbci.co.uk/mundo/rss.xml"],
+   ["El Mundo", "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml"],
+   ["La Vanguardia", "https://www.lavanguardia.com/rss/home.xml"]
+  ],
+  "tech": [
+   ["Xataka", "https://www.xataka.com/index.xml"],
+   ["Genbeta", "https://www.genbeta.com/index.xml"],
+   ["Hipertextual", "https://hipertextual.com/feed"]
+  ],
+  "linux": [
+   ["MuyLinux", "https://www.muylinux.com/feed/"],
+   ["KDE Blog", "https://www.kdeblog.com/feed"],
+   ["Ubunlog", "https://ubunlog.com/feed/"]
+  ],
+  "science": [
+   ["Naukas", "https://naukas.com/feed/"],
+   ["Microsiervos", "https://www.microsiervos.com/index.xml"],
+   ["Eureka", "https://danielmarin.naukas.com/feed/"]
+  ],
+  "nature": [
+   ["Climática", "https://climatica.coop/feed/"],
+   ["EFEverde", "https://efeverde.com/feed/"]
+  ],
+  "economy": [
+   ["El Economista", "https://www.eleconomista.es/rss/rss-economia.php"]
+  ],
+  "culture": [
+   ["Babelia", "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/babelia/portada"],
+   ["Jot Down", "https://www.jotdown.es/feed/"],
+   ["Espinof", "https://www.espinof.com/index.xml"]
+  ],
+  "sport": [
+   ["Marca", "https://e00-marca.uecdn.es/rss/portada.xml"],
+   ["AS", "https://feeds.as.com/mrss-s/pages/as/site/as.com/portada"],
+   ["Mundo Deportivo", "https://www.mundodeportivo.com/rss/home.xml"]
+  ],
+  "games": [
+   ["Vida Extra", "https://www.vidaextra.com/index.xml"],
+   ["3DJuegos", "https://www.3djuegos.com/index.xml"],
+   ["AnaitGames", "https://www.anaitgames.com/feed"]
+  ],
+  "food": [
+   ["Directo al Paladar", "https://www.directoalpaladar.com/index.xml"],
+   ["De Rechupete", "https://www.recetasderechupete.com/feed/"]
+  ],
+  "health": [
+   ["Vitónica", "https://www.vitonica.com/index.xml"],
+   ["Redacción Médica", "https://www.redaccionmedica.com/rss"],
+   ["Gaceta Médica", "https://gacetamedica.com/feed/"]
+  ],
+  "photo": [
+   ["Xataka Foto", "https://www.xatakafoto.com/index.xml"],
+   ["Gràffica", "https://graffica.info/feed/"]
+  ]
+ },
+ "fi": {
+  "news": [
+   ["Yle Uutiset", "https://yle.fi/rss/uutiset/paauutiset"],
+   ["Helsingin Sanomat", "https://www.hs.fi/rss/tuoreimmat.xml"],
+   ["MTV Uutiset", "https://www.mtvuutiset.fi/api/feed/rss/uutiset_uusimmat"],
+   ["Iltalehti", "https://www.iltalehti.fi/rss/uutiset.xml"]
+  ],
+  "tech": [
+   ["Tekniikka&Talous", "https://www.tekniikkatalous.fi/api/feed/v2/rss/tt"],
+   ["Tivi", "https://www.tivi.fi/api/feed/v2/rss/tv"],
+   ["io-tech", "https://www.io-tech.fi/feed/"],
+   ["AfterDawn", "https://feeds.afterdawn.com/afterdawn_uutiset"]
+  ],
+  "linux": [
+   ["COSS", "https://coss.fi/feed/"],
+   ["Effi", "https://effi.org/feed/"]
+  ],
+  "science": [
+   ["Yle Tiede", "https://yle.fi/rss/t/18-819/fi"]
+  ],
+  "nature": [
+   ["Yle Luonto", "https://yle.fi/rss/t/18-35354/fi"],
+   ["Suomen Luonto", "https://suomenluonto.fi/feed/"],
+   ["WWF Suomi", "https://wwf.fi/feed/"]
+  ],
+  "economy": [
+   ["Yle Talous", "https://yle.fi/rss/t/18-19274/fi"],
+   ["Kauppalehti", "https://feeds.kauppalehti.fi/rss/main"],
+   ["HS Talous", "https://www.hs.fi/rss/talous.xml"]
+  ],
+  "culture": [
+   ["HS Kulttuuri", "https://www.hs.fi/rss/kulttuuri.xml"],
+   ["Yle Kulttuuri", "https://yle.fi/rss/t/18-150067/fi"],
+   ["Episodi", "https://www.episodi.fi/feed/"],
+   ["Soundi", "https://www.soundi.fi/feed/"]
+  ],
+  "sport": [
+   ["Yle Urheilu", "https://yle.fi/rss/urheilu"],
+   ["HS Urheilu", "https://www.hs.fi/rss/urheilu.xml"]
+  ],
+  "games": [
+   ["Pelaaja", "https://pelaaja.fi/feed/"],
+   ["KonsoliFIN", "https://www.konsolifin.net/feed/"],
+   ["Gamereactor", "https://www.gamereactor.fi/rss/rss.php?texttype=4"]
+  ],
+  "food": [
+   ["Chocochili", "https://chocochili.net/feed/"],
+   ["Viimeistä murua myöten", "https://viimeistamuruamyoten.com/feed/"]
+  ],
+  "health": [
+   ["Yle Terveys", "https://yle.fi/rss/t/18-35138/fi"],
+   ["HS Hyvinvointi", "https://www.hs.fi/rss/hyvinvointi.xml"]
+  ]
+ },
+ "fr": {
+  "news": [
+   ["Le Monde", "https://www.lemonde.fr/rss/une.xml"],
+   ["Franceinfo", "https://www.franceinfo.fr/titres.rss"],
+   ["France 24", "https://www.france24.com/fr/rss"],
+   ["Libération", "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml"],
+   ["RFI", "https://www.rfi.fr/fr/rss"],
+   ["Courrier international", "https://www.courrierinternational.com/feed/all/rss.xml"],
+   ["Mediapart", "https://www.mediapart.fr/articles/feed"],
+   ["Ouest-France", "https://www.ouest-france.fr/rss/une"],
+   ["The Conversation France", "https://theconversation.com/fr/articles.atom"]
+  ],
+  "tech": [
+   ["Next", "https://next.ink/feed/"],
+   ["Numerama", "https://www.numerama.com/feed/"],
+   ["01net", "https://www.01net.com/feed/"],
+   ["Les Numériques", "https://www.lesnumeriques.com/rss.xml"],
+   ["Korben", "https://korben.info/feed"],
+   ["Frandroid", "https://www.frandroid.com/feed"]
+  ],
+  "linux": [
+   ["LinuxFr.org", "https://linuxfr.org/news.atom"],
+   ["Framablog", "https://framablog.org/feed/"],
+   ["April", "https://www.april.org/rss.xml"],
+   ["Le Journal du hacker", "https://www.journalduhacker.net/rss"],
+   ["GoodTech", "https://goodtech.info/feed/"]
+  ],
+  "science": [
+   ["Futura", "https://www.futura-sciences.com/rss/actualites.xml"],
+   ["CNRS Le Journal", "https://lejournal.cnrs.fr/rss"],
+   ["Pour la Science", "https://www.pourlascience.fr/rss.xml"],
+   ["Sciences et Avenir", "https://www.sciencesetavenir.fr/rss.xml"],
+   ["Ciel & Espace", "https://www.cieletespace.fr/rss.xml"]
+  ],
+  "nature": [
+   ["Vert", "https://vert.eco/feed"],
+   ["Bon Pote", "https://bonpote.com/feed/"],
+   ["Actu-Environnement", "https://www.actu-environnement.com/flux/rss/environnement/"],
+   ["Novethic", "https://www.novethic.fr/feed"]
+  ],
+  "economy": [
+   ["Les Echos", "https://services.lesechos.fr/rss/les-echos-economie.xml"],
+   ["La Tribune", "https://www.latribune.fr/feed.xml"],
+   ["Alternatives économiques", "https://www.alternatives-economiques.fr/rss.xml"],
+   ["Le Monde Économie", "https://www.lemonde.fr/economie/rss_full.xml"]
+  ],
+  "culture": [
+   ["Le Monde Culture", "https://www.lemonde.fr/culture/rss_full.xml"],
+   ["AlloCiné", "https://www.allocine.fr/rss/news.xml"]
+  ],
+  "sport": [
+   ["L'Équipe", "https://dwh.lequipe.fr/api/edito/rss?path=/"],
+   ["RMC Sport", "https://rmcsport.bfmtv.com/rss/fil-sport/"],
+   ["Le Monde Sport", "https://www.lemonde.fr/sport/rss_full.xml"]
+  ],
+  "games": [
+   ["Gamekult", "https://www.gamekult.com/feed.xml"],
+   ["Jeuxvideo.com", "https://www.jeuxvideo.com/rss/rss.xml"],
+   ["NoFrag", "https://nofrag.com/feed/"],
+   ["Gameblog", "https://www.gameblog.fr/rssmap/rss_all.xml"]
+  ],
+  "food": [
+   ["Cuisine Addict", "https://cuisine-addict.com/feed/"],
+   ["Clea Cuisine", "https://www.cleacuisine.fr/feed/"],
+   ["Amandine Cooking", "https://www.amandinecooking.com/rss"],
+   ["Il était une fois la pâtisserie", "https://www.iletaitunefoislapatisserie.com/feeds/posts/default"]
+  ],
+  "health": [
+   ["Le Monde Santé", "https://www.lemonde.fr/sante/rss_full.xml"],
+   ["Inserm", "https://presse.inserm.fr/feed/"],
+   ["Santé magazine", "https://www.santemagazine.fr/feeds/rss"]
+  ],
+  "photo": [
+   ["Phototrend", "https://phototrend.fr/feed/"],
+   ["L'Œil de la photographie", "https://loeildelaphotographie.com/fr/feed/"],
+   ["Étapes", "https://etapes.com/feed/"],
+   ["Lense", "https://www.lense.fr/feed/"]
+  ]
+ },
+ "gl": {
+  "news": [
+   ["Nós Diario", "https://www.nosdiario.gal/rss/"],
+   ["Que pasa na costa", "https://www.quepasanacosta.gal/rss"],
+   ["Novas da Galiza", "https://www.novas.gal/feed/"],
+   ["Adiante Galicia", "https://adiante.gal/feed/"],
+   ["Mazarelos", "https://mazarelos.gal/feed/"]
+  ],
+  "science": [
+   ["GCiencia", "https://www.gciencia.com/feed/"],
+   ["Consello da Cultura Galega", "http://consellodacultura.gal/rss.php"]
+  ],
+  "nature": [
+   ["Adega", "https://adega.gal/feed/"],
+   ["Campo Galego", "https://www.campogalego.gal/feed/"]
+  ],
+  "culture": [
+   ["Brétemas", "https://bretemas.gal/feed/"],
+   ["Editorial Galaxia", "https://editorialgalaxia.gal/feed/"],
+   ["Luzes", "https://luzes.gal/feed/"],
+   ["Palavra Comum", "https://palavracomum.com/feed/"],
+   ["Portal Galego da Língua", "https://pgl.gal/feed/"]
+  ]
+ },
+ "id": {
+  "news": [
+   ["Antara", "https://www.antaranews.com/rss/terkini.xml"],
+   ["Tempo", "https://rss.tempo.co/nasional"],
+   ["CNN Indonesia", "https://www.cnnindonesia.com/nasional/rss"],
+   ["BBC News Indonesia", "https://feeds.bbci.co.uk/indonesia/rss.xml"],
+   ["Republika", "https://www.republika.co.id/rss"],
+   ["The Conversation Indonesia", "https://theconversation.com/id/articles.atom"]
+  ],
+  "tech": [
+   ["CNN Teknologi", "https://www.cnnindonesia.com/teknologi/rss"],
+   ["Antara Tekno", "https://www.antaranews.com/rss/tekno.xml"]
+  ],
+  "science": [
+   ["langitselatan", "https://langitselatan.com/feed/"]
+  ],
+  "nature": [
+   ["Mongabay Indonesia", "https://mongabay.co.id/feed/"],
+   ["Ekuatorial", "https://www.ekuatorial.com/feed/"]
+  ],
+  "economy": [
+   ["CNBC Indonesia", "https://www.cnbcindonesia.com/news/rss"],
+   ["Tempo Bisnis", "https://rss.tempo.co/bisnis"],
+   ["CNN Ekonomi", "https://www.cnnindonesia.com/ekonomi/rss"],
+   ["Antara Ekonomi", "https://www.antaranews.com/rss/ekonomi.xml"]
+  ],
+  "culture": [
+   ["CNN Hiburan", "https://www.cnnindonesia.com/hiburan/rss"],
+   ["Cinemags", "https://cinemags.org/feed/"],
+   ["Antara Hiburan", "https://www.antaranews.com/rss/hiburan.xml"]
+  ],
+  "sport": [
+   ["CNN Olahraga", "https://www.cnnindonesia.com/olahraga/rss"],
+   ["Antara Olahraga", "https://www.antaranews.com/rss/olahraga.xml"]
+  ],
+  "games": [
+   ["Gamebrott", "https://gamebrott.com/feed/"],
+   ["Jagat Play", "https://jagatplay.com/feed/"],
+   ["Dafunda", "https://dafunda.com/feed/"]
+  ],
+  "food": [
+   ["Resep Koki", "https://resepkoki.id/feed/"]
+  ],
+  "health": [
+   ["Antara Kesehatan", "https://www.antaranews.com/rss/humaniora.xml"]
+  ],
+  "photo": [
+   ["Casa Indonesia", "https://www.casaindonesia.com/rss"]
+  ]
+ },
+ "it": {
+  "news": [
+   ["ANSA", "https://www.ansa.it/sito/ansait_rss.xml"],
+   ["la Repubblica", "https://www.repubblica.it/rss/homepage/rss2.0.xml"],
+   ["Internazionale", "https://www.internazionale.it/sitemaps/rss.xml"],
+   ["Il Fatto Quotidiano", "https://www.ilfattoquotidiano.it/feed/"]
+  ],
+  "tech": [
+   ["HDblog", "https://www.hdblog.it/feed/"],
+   ["Punto Informatico", "https://www.punto-informatico.it/feed/"]
+  ],
+  "linux": [
+   ["Mia mamma usa Linux", "https://www.miamammausalinux.org/feed/"]
+  ],
+  "science": [
+   ["MEDIA INAF", "https://www.media.inaf.it/feed/"],
+   ["Galileo", "https://www.galileonet.it/feed/"]
+  ],
+  "nature": [
+   ["GreenMe", "https://www.greenme.it/feed/"],
+   ["Rinnovabili", "https://www.rinnovabili.it/feed/"]
+  ],
+  "economy": [
+   ["Il Sole 24 Ore", "https://www.ilsole24ore.com/rss/economia.xml"],
+   ["ANSA Economia", "https://www.ansa.it/sito/notizie/economia/economia_rss.xml"],
+   ["lavoce.info", "https://lavoce.info/feed/"]
+  ],
+  "culture": [
+   ["Finestre sull'Arte", "https://www.finestresullarte.info/rss"],
+   ["Artribune", "https://www.artribune.com/feed/"],
+   ["ANSA Cultura", "https://www.ansa.it/sito/notizie/cultura/cultura_rss.xml"],
+   ["Rivista Studio", "https://www.rivistastudio.com/feed/"]
+  ],
+  "sport": [
+   ["ANSA Sport", "https://www.ansa.it/sito/notizie/sport/sport_rss.xml"],
+   ["OA Sport", "https://www.oasport.it/feed/"]
+  ],
+  "games": [
+   ["Multiplayer.it", "https://multiplayer.it/feed/rss/homepage/"],
+   ["Everyeye", "https://www.everyeye.it/feed/feed_news_rss.asp"],
+   ["IGN Italia", "https://it.ign.com/feed.xml"]
+  ],
+  "food": [
+   ["Dissapore", "https://www.dissapore.com/feed/"],
+   ["Misya", "https://www.misya.info/feed"],
+   ["Chiarapassion", "https://www.chiarapassion.com/feed"]
+  ],
+  "health": [
+   ["Il Fatto Alimentare", "https://ilfattoalimentare.it/feed"],
+   ["Repubblica Salute", "https://www.repubblica.it/rss/salute/rss2.0.xml"]
+  ],
+  "photo": [
+   ["Fotografia Moderna", "https://www.fotografiamoderna.it/feed/"],
+   ["Juliet", "https://www.juliet-artmagazine.com/feed/"],
+   ["FotoNerd", "https://www.fotonerd.it/feed/"]
+  ]
+ },
+ "ja": {
+  "news": [
+   ["NHKニュース", "https://www.nhk.or.jp/rss/news/cat0.xml"],
+   ["朝日新聞", "https://www.asahi.com/rss/asahi/newsheadlines.rdf"],
+   ["BBC News 日本語", "https://feeds.bbci.co.uk/japanese/rss.xml"],
+   ["毎日新聞", "https://mainichi.jp/rss/etc/mainichi-flash.rss"],
+   ["グローバル・ボイス", "https://jp.globalvoices.org/feed/"]
+  ],
+  "tech": [
+   ["ITmedia", "https://rss.itmedia.co.jp/rss/2.0/itmedia_all.xml"],
+   ["GIGAZINE", "https://gigazine.net/news/rss_2.0/"],
+   ["PC Watch", "https://pc.watch.impress.co.jp/data/rss/1.0/pcw/feed.rdf"],
+   ["Publickey", "https://www.publickey1.jp/atom.xml"],
+   ["はてなブックマーク IT", "https://b.hatena.ne.jp/hotentry/it.rss"],
+   ["CodeZine", "https://codezine.jp/rss/new/20/index.xml"]
+  ],
+  "linux": [
+   ["gihyo.jp", "https://gihyo.jp/feed/rss2"]
+  ],
+  "science": [
+   ["ナゾロジー", "https://nazology.kusuguru.co.jp/feed"],
+   ["ナショナル ジオグラフィック", "https://natgeo.nikkeibp.co.jp/nng/rss/index.rdf"],
+   ["sorae", "https://sorae.info/feed"],
+   ["AstroArts", "https://www.astroarts.co.jp/article/feed.atom"]
+  ],
+  "nature": [
+   ["オルタナ", "https://www.alterna.co.jp/feed/"],
+   ["IDEAS FOR GOOD", "https://ideasforgood.jp/feed/"]
+  ],
+  "economy": [
+   ["東洋経済オンライン", "https://toyokeizai.net/list/feed/rss"],
+   ["NHK 経済", "https://www.nhk.or.jp/rss/news/cat5.xml"]
+  ],
+  "culture": [
+   ["CINRA", "https://www.cinra.net/feed"],
+   ["映画.com", "https://feeds.eiga.com/eiga_news.xml"]
+  ],
+  "sport": [
+   ["NHK スポーツ", "https://www.nhk.or.jp/rss/news/cat7.xml"],
+   ["朝日新聞 スポーツ", "https://www.asahi.com/rss/asahi/sports.rdf"],
+   ["サッカーキング", "https://www.soccer-king.jp/feed"]
+  ],
+  "games": [
+   ["4Gamer", "https://www.4gamer.net/rss/index.xml"],
+   ["AUTOMATON", "https://automaton-media.com/feed/"],
+   ["GAME Watch", "https://game.watch.impress.co.jp/data/rss/1.0/gmw/feed.rdf"]
+  ],
+  "food": [
+   ["メシ通", "https://www.hotpepper.jp/mesitsu/feed"],
+   ["つくおき", "https://cookien.com/feed/"]
+  ],
+  "photo": [
+   ["デジカメ Watch", "https://dc.watch.impress.co.jp/data/rss/1.0/dcw/feed.rdf"],
+   ["コリス", "https://coliss.com/feed/"]
+  ]
+ },
+ "lt": {
+  "news": [
+   ["LRT", "https://www.lrt.lt/?rss"],
+   ["Delfi", "https://www.delfi.lt/rss/feeds/daily.xml"],
+   ["Bernardinai", "https://www.bernardinai.lt/feed/"]
+  ],
+  "science": [
+   ["Mokslo Lietuva", "https://mokslolietuva.lt/feed/"],
+   ["Konstanta-42", "https://www.konstanta.lt/feed/"]
+  ],
+  "nature": [
+   ["Made in Vilnius", "https://madeinvilnius.lt/feed/"]
+  ],
+  "economy": [
+   ["Verslo žinios", "https://www.vz.lt/rss"]
+  ],
+  "culture": [
+   ["Artnews.lt", "https://artnews.lt/feed"],
+   ["Ore", "https://www.ore.lt/feed/"]
+  ],
+  "sport": [
+   ["Krepšinis.net", "https://www.krepsinis.net/rss"]
+  ],
+  "games": [
+   ["Žaidimų portalas", "https://zaidimai.lt/feed"]
+  ],
+  "food": [
+   ["Sezoninė virtuvė", "https://sezoninevirtuve.lt/feed/"],
+   ["Beatos virtuvė", "https://www.beatosvirtuve.lt/feed/"],
+   ["Nidos receptai", "https://www.nidosreceptai.lt/feed/"]
+  ],
+  "health": [
+   ["Pasveik", "https://pasveik.lt/rss"]
+  ],
+  "photo": [
+   ["Pilotas.LT", "https://pilotas.lt/feed/"],
+   ["SA.lt", "https://sa.lt/feed/"]
+  ]
+ },
+ "nl": {
+  "news": [
+   ["NOS", "https://feeds.nos.nl/nosnieuwsalgemeen"],
+   ["NU.nl", "https://www.nu.nl/rss/Algemeen"],
+   ["de Volkskrant", "https://www.volkskrant.nl/voorpagina/rss.xml"],
+   ["VRT NWS", "https://www.vrt.be/vrtnws/nl.rss.articles.xml"]
+  ],
+  "tech": [
+   ["Bright", "https://www.bright.nl/rss"],
+   ["Security.NL", "https://www.security.nl/rss/headlines.xml"]
+  ],
+  "linux": [
+   ["Bits of Freedom", "https://www.bitsoffreedom.nl/feed/"]
+  ],
+  "science": [
+   ["New Scientist NL", "https://www.newscientist.nl/feed/"],
+   ["Scientias", "https://scientias.nl/feed/"]
+  ],
+  "nature": [
+   ["Nature Today", "https://www.naturetoday.com/intl/nl/rss"],
+   ["Duurzaamnieuws", "https://www.duurzaamnieuws.nl/feed/"]
+  ],
+  "economy": [
+   ["NOS Economie", "https://feeds.nos.nl/nosnieuwseconomie"],
+   ["NU.nl Economie", "https://www.nu.nl/rss/Economie"],
+   ["MT/Sprout", "https://mtsprout.nl/feed"]
+  ],
+  "culture": [
+   ["NOS Cultuur", "https://feeds.nos.nl/nosnieuwscultuurenmedia"],
+   ["Tzum", "https://www.tzum.info/feed/"]
+  ],
+  "sport": [
+   ["NOS Sport", "https://feeds.nos.nl/nossportalgemeen"],
+   ["NU.nl Sport", "https://www.nu.nl/rss/Sport"],
+   ["WielerFlits", "https://www.wielerflits.nl/feed/"]
+  ],
+  "games": [
+   ["Gamekings", "https://www.gamekings.tv/feed/"]
+  ],
+  "food": [
+   ["Leuke recepten", "https://www.leukerecepten.nl/feed/"],
+   ["Chickslovefood", "https://chickslovefood.com/feed/"],
+   ["Laura's Bakery", "https://www.laurasbakery.nl/feed/"]
+  ],
+  "health": [
+   ["NU.nl Gezondheid", "https://www.nu.nl/rss/Gezondheid"]
+  ],
+  "photo": [
+   ["Architectenweb", "https://www.architectenweb.nl/rss"],
+   ["Trendbeheer", "https://trendbeheer.com/feed/"],
+   ["Mister Motley", "https://www.mistermotley.nl/feed/"]
+  ]
+ },
+ "pl": {
+  "news": [
+   ["TVN24", "https://tvn24.pl/najnowsze.xml"],
+   ["Polsat News", "https://www.polsatnews.pl/rss/wszystkie.xml"],
+   ["RMF24", "https://www.rmf24.pl/feed"],
+   ["OKO.press", "https://oko.press/feed"]
+  ],
+  "tech": [
+   ["Niebezpiecznik", "https://feeds.feedburner.com/niebezpiecznik/"],
+   ["Spider's Web", "https://spidersweb.pl/feed"],
+   ["Antyweb", "https://antyweb.pl/feed"]
+  ],
+  "linux": [
+   ["Linuxiarze.pl", "https://linuxiarze.pl/feed/"],
+   ["OSnews.pl", "https://osnews.pl/feed/"]
+  ],
+  "science": [
+   ["Nauka w Polsce", "https://naukawpolsce.pl/rss.xml"],
+   ["Kopalnia Wiedzy", "https://kopalniawiedzy.pl/rss.xml"],
+   ["Urania", "https://www.urania.edu.pl/rss.xml"]
+  ],
+  "nature": [
+   ["SmogLab", "https://smoglab.pl/feed/"],
+   ["Nauka o klimacie", "https://naukaoklimacie.pl/feed/"]
+  ],
+  "economy": [
+   ["Bankier.pl", "https://www.bankier.pl/rss/wiadomosci.xml"],
+   ["Money.pl", "https://www.money.pl/rss/"],
+   ["Business Insider Polska", "https://businessinsider.com.pl/.feed"]
+  ],
+  "culture": [
+   ["Filmweb", "https://www.filmweb.pl/feed/news/latest"],
+   ["Lubimyczytać", "https://lubimyczytac.pl/rss"]
+  ],
+  "sport": [
+   ["Sport.pl", "https://www.sport.pl/pub/rss/sport.xml"],
+   ["Przegląd Sportowy", "https://przegladsportowy.onet.pl/.feed"],
+   ["Weszło", "https://weszlo.com/feed/"]
+  ],
+  "games": [
+   ["Gry-Online", "https://www.gry-online.pl/rss/news.xml"],
+   ["CD-Action", "https://cdaction.pl/rss"],
+   ["PPE", "https://www.ppe.pl/rss.html"]
+  ],
+  "food": [
+   ["Kwestia Smaku", "https://www.kwestiasmaku.com/rss.xml"],
+   ["Moje Wypieki", "https://mojewypieki.com/rss"]
+  ],
+  "health": [
+   ["Medonet", "https://www.medonet.pl/.feed"],
+   ["MGR.FARM", "https://mgr.farm/feed/"]
+  ],
+  "photo": [
+   ["Fotopolis", "https://www.fotopolis.pl/rss"]
+  ]
+ },
+ "pt": {
+  "news": [
+   ["Público", "https://feeds.feedburner.com/PublicoRSS"],
+   ["Observador", "https://observador.pt/feed/"],
+   ["RTP Notícias", "https://www.rtp.pt/noticias/rss"],
+   ["Expresso", "https://feeds.feedburner.com/expresso-geral"],
+   ["Diário de Notícias", "https://www.dn.pt/stories.rss"]
+  ],
+  "tech": [
+   ["Pplware", "https://pplware.sapo.pt/feed/"],
+   ["SAPO Tek", "https://tek.sapo.pt/rss"],
+   ["Shifter", "https://shifter.pt/feed/"]
+  ],
+  "linux": [
+   ["Ubuntu Portugal", "https://podcastubuntuportugal.org/feed/podcast/"],
+   ["ANSOL", "https://ansol.org/index.xml"]
+  ],
+  "science": [
+   ["National Geographic Portugal", "https://www.nationalgeographic.pt/feeds/rss.html"]
+  ],
+  "nature": [
+   ["Wilder", "https://wilder.pt/feed"],
+   ["Greensavers", "https://greensavers.sapo.pt/feed/"],
+   ["ZERO", "https://zero.ong/feed/"]
+  ],
+  "economy": [
+   ["ECO", "https://eco.sapo.pt/feed/"],
+   ["Jornal de Negócios", "https://www.jornaldenegocios.pt/rss"]
+  ],
+  "culture": [
+   ["Comunidade Cultura e Arte", "https://comunidadeculturaearte.com/feed/"],
+   ["Gerador", "https://gerador.eu/feed/"],
+   ["Magazine HD", "https://www.magazine-hd.com/apps/wp/feed/"]
+  ],
+  "sport": [
+   ["Record", "https://www.record.pt/rss"],
+   ["zerozero", "https://www.zerozero.pt/rss/noticias.php"],
+   ["Bola na Rede", "https://bolanarede.pt/feed/"]
+  ],
+  "games": [
+   ["IGN Portugal", "https://pt.ign.com/feed.xml"],
+   ["Echo Boomer", "https://echoboomer.pt/feed/"]
+  ],
+  "food": [
+   ["NiT", "https://www.nit.pt/feed"],
+   ["Tele Culinária", "https://www.teleculinaria.pt/feed/"]
+  ],
+  "health": [
+   ["Atlas da Saúde", "https://www.atlasdasaude.pt/rss.xml"],
+   ["HealthNews", "https://healthnews.pt/feed/"],
+   ["Saúde Online", "https://saudeonline.pt/feed/"]
+  ]
+ },
+ "pt_BR": {
+  "news": [
+   ["G1", "https://g1.globo.com/rss/g1/"],
+   ["Folha de S.Paulo", "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml"],
+   ["BBC News Brasil", "https://feeds.bbci.co.uk/portuguese/rss.xml"],
+   ["Agência Brasil", "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml"],
+   ["Agência Pública", "https://apublica.org/feed/"]
+  ],
+  "tech": [
+   ["Olhar Digital", "https://olhardigital.com.br/feed/"],
+   ["Manual do Usuário", "https://manualdousuario.net/feed/"],
+   ["Canaltech", "https://canaltech.com.br/rss/"]
+  ],
+  "linux": [
+   ["Diolinux", "https://diolinux.com.br/feed"],
+   ["SempreUpdate", "https://sempreupdate.com.br/feed/"],
+   ["BR-Linux", "https://br-linux.org/feed"]
+  ],
+  "science": [
+   ["Revista Pesquisa Fapesp", "https://revistapesquisa.fapesp.br/feed/"],
+   ["Superinteressante", "https://super.abril.com.br/feed/"],
+   ["Jornal da USP", "https://jornal.usp.br/feed/"]
+  ],
+  "nature": [
+   ["((o))eco", "https://oeco.org.br/feed/"],
+   ["Mongabay Brasil", "https://brasil.mongabay.com/feed/"],
+   ["InfoAmazonia", "https://infoamazonia.org/feed/"]
+  ],
+  "economy": [
+   ["InfoMoney", "https://www.infomoney.com.br/feed/"],
+   ["G1 Economia", "https://g1.globo.com/rss/g1/economia/"],
+   ["Folha Mercado", "https://feeds.folha.uol.com.br/mercado/rss091.xml"]
+  ],
+  "culture": [
+   ["Folha Ilustrada", "https://feeds.folha.uol.com.br/ilustrada/rss091.xml"],
+   ["Revista Bula", "https://www.revistabula.com/feed/"]
+  ],
+  "sport": [
+   ["ge", "https://ge.globo.com/rss/ge/"],
+   ["Folha Esporte", "https://feeds.folha.uol.com.br/esporte/rss091.xml"],
+   ["Trivela", "https://trivela.com.br/feed/"],
+   ["Gazeta Esportiva", "https://www.gazetaesportiva.com/feed/"]
+  ],
+  "games": [
+   ["Adrenaline", "https://www.adrenaline.com.br/feed/"],
+   ["GameBlast", "https://www.gameblast.com.br/feeds/posts/default"],
+   ["IGN Brasil", "https://br.ign.com/feed.xml"]
+  ],
+  "food": [
+   ["Receitas de Minuto", "https://www.receitasdeminuto.com/feed/"],
+   ["Comidinhas do Chef", "https://comidinhasdochef.com/feed/"]
+  ],
+  "health": [
+   ["Veja Saúde", "https://saude.abril.com.br/feed/"],
+   ["Agência Fiocruz", "https://agencia.fiocruz.br/rss.xml"],
+   ["Drauzio Varella", "https://drauziovarella.uol.com.br/feed/"]
+  ],
+  "photo": [
+   ["ArchDaily Brasil", "https://www.archdaily.com.br/br/feed"],
+   ["Casa.com.br", "https://casa.abril.com.br/feed/"]
+  ]
+ },
+ "ru": {
+  "news": [
+   ["BBC Русская служба", "https://feeds.bbci.co.uk/russian/rss.xml"],
+   ["Медуза", "https://meduza.io/rss/all"],
+   ["Deutsche Welle", "https://rss.dw.com/rdf/rss-ru-all"],
+   ["Радио Свобода", "https://www.svoboda.org/api/epiqq"]
+  ],
+  "tech": [
+   ["Хабр", "https://habr.com/ru/rss/articles/?fl=ru"],
+   ["iXBT", "https://www.ixbt.com/export/news.rss"],
+   ["3DNews", "https://3dnews.ru/news/rss/"]
+  ],
+  "linux": [
+   ["OpenNET", "https://www.opennet.ru/opennews/opennews_all_utf.rss"],
+   ["LINUX.ORG.RU", "https://www.linux.org.ru/section-rss.jsp?section=1"],
+   ["Хабр Linux", "https://habr.com/ru/rss/hubs/linux/articles/"]
+  ],
+  "science": [
+   ["N + 1", "https://nplus1.ru/rss"],
+   ["Элементы", "https://elementy.ru/rss/news"],
+   ["Троицкий вариант", "https://www.trv-science.ru/feed/"],
+   ["Naked Science", "https://naked-science.ru/feed"]
+  ],
+  "nature": [
+   ["Экосфера", "https://ecosphere.press/feed/"],
+   ["Кедр", "https://kedr.media/feed/"]
+  ],
+  "economy": [
+   ["The Bell", "https://thebell.io/feed"],
+   ["Коммерсантъ Экономика", "https://www.kommersant.ru/RSS/section-economics.xml"],
+   ["VC.ru", "https://vc.ru/rss"]
+  ],
+  "culture": [
+   ["Colta", "https://www.colta.ru/feed"],
+   ["Фильм.ру", "https://www.film.ru/rss.xml"]
+  ],
+  "sport": [
+   ["Чемпионат", "https://www.championat.com/rss/news/"],
+   ["Спорт-Экспресс", "https://www.sport-express.ru/services/materials/news/se/"]
+  ],
+  "games": [
+   ["DTF", "https://dtf.ru/rss"],
+   ["StopGame", "https://rss.stopgame.ru/rss_all.xml"]
+  ],
+  "food": [
+   ["Поваренок", "https://www.povarenok.ru/rss/recipes/"],
+   ["Гастрономъ", "https://www.gastronom.ru/rss"]
+  ],
+  "photo": [
+   ["Photar", "https://photar.ru/feed/"]
+  ]
+ },
+ "sv": {
+  "news": [
+   ["SVT Nyheter", "https://www.svt.se/rss.xml"],
+   ["Dagens Nyheter", "https://www.dn.se/rss/"],
+   ["Svenska Dagbladet", "https://www.svd.se/feed/articles.rss"],
+   ["Sveriges Radio Ekot", "https://api.sr.se/api/rss/program/83?format=145"]
+  ],
+  "tech": [
+   ["Computer Sweden", "https://computersweden.se/feed/"],
+   ["Feber", "https://feber.se/rss/"],
+   ["SweClockers", "https://www.sweclockers.com/feeds/nyheter"],
+   ["Swedroid", "https://swedroid.se/feed/"]
+  ],
+  "linux": [
+   ["Linux.se", "https://www.linux.se/feed/"]
+  ],
+  "science": [
+   ["Forskning.se", "https://www.forskning.se/feed/"],
+   ["Forskning & Framsteg", "https://fof.se/feed/"],
+   ["SVT Vetenskap", "https://www.svt.se/nyheter/vetenskap/rss.xml"]
+  ],
+  "nature": [
+   ["Natursidan", "https://www.natursidan.se/feed/"],
+   ["Syre", "https://tidningensyre.se/feed/"],
+   ["Supermiljöbloggen", "https://supermiljobloggen.se/feed/"],
+   ["Aktuell Hållbarhet", "https://www.aktuellhallbarhet.se/rss.xml"]
+  ],
+  "economy": [
+   ["Dagens industri", "https://www.di.se/rss"],
+   ["SVT Ekonomi", "https://www.svt.se/nyheter/ekonomi/rss.xml"],
+   ["Breakit", "https://www.breakit.se/feed/artiklar"]
+  ],
+  "culture": [
+   ["SVT Kultur", "https://www.svt.se/kultur/rss.xml"],
+   ["MovieZine", "https://www.moviezine.se/rss"]
+  ],
+  "sport": [
+   ["SVT Sport", "https://www.svt.se/sport/rss.xml"],
+   ["DN Sport", "https://www.dn.se/sport/rss/"],
+   ["Aftonbladet Sport", "https://rss.aftonbladet.se/rss2/small/pages/sections/sportbladet/"]
+  ],
+  "games": [
+   ["FZ", "https://www.fz.se/feeds/nyheter"],
+   ["Gamereactor", "https://www.gamereactor.se/rss/rss.php?texttype=4"],
+   ["Varvat", "https://varvat.se/feed"]
+  ],
+  "food": [
+   ["Jennys Matblogg", "https://www.jennysmatblogg.nu/feed/"],
+   ["Fredriks fika", "https://fredriksfika.allas.se/feed/"]
+  ],
+  "health": [
+   ["Läkartidningen", "https://lakartidningen.se/feed/"],
+   ["Dagens Medicin", "https://www.dagensmedicin.se/rss.xml"],
+   ["SVT Hälsa", "https://www.svt.se/nyheter/amne/halsa/rss.xml"]
+  ],
+  "photo": [
+   ["Arkitekten", "https://arkitekten.se/feed/"],
+   ["Trendenser", "https://www.trendenser.se/feed/"]
+  ]
+ },
+ "tr": {
+  "news": [
+   ["BBC News Türkçe", "https://feeds.bbci.co.uk/turkce/rss.xml"],
+   ["Anadolu Ajansı", "https://www.aa.com.tr/tr/rss/default?cat=guncel"],
+   ["Bianet", "https://bianet.org/rss/bianet"],
+   ["NTV", "https://www.ntv.com.tr/son-dakika.rss"],
+   ["Diken", "https://www.diken.com.tr/feed/"]
+  ],
+  "tech": [
+   ["Webtekno", "https://www.webtekno.com/rss.xml"],
+   ["Webrazzi", "https://webrazzi.com/feed/"],
+   ["ShiftDelete", "https://shiftdelete.net/feed"],
+   ["DonanımHaber", "https://www.donanimhaber.com/rss/tum/"]
+  ],
+  "linux": [
+   ["Pardus", "https://www.pardus.org.tr/feed/"],
+   ["Çözümpark", "https://www.cozumpark.com/feed/"],
+   ["Getgnu", "https://www.getgnu.org/feed"]
+  ],
+  "science": [
+   ["Evrim Ağacı", "https://evrimagaci.org/rss.xml"],
+   ["Bilim ve Gelecek", "https://bilimvegelecek.com.tr/index.php/feed/"],
+   ["Arkeofili", "https://arkeofili.com/feed/"]
+  ],
+  "nature": [
+   ["Yeşil Gazete", "https://yesilgazete.org/feed/"],
+   ["İklim Haber", "https://www.iklimhaber.org/feed/"]
+  ],
+  "economy": [
+   ["Bloomberg HT", "https://www.bloomberght.com/rss"],
+   ["NTV Ekonomi", "https://www.ntv.com.tr/ekonomi.rss"],
+   ["AA Ekonomi", "https://www.aa.com.tr/tr/rss/default?cat=ekonomi"],
+   ["Dünya", "https://www.dunya.com/rss"]
+  ],
+  "culture": [
+   ["Sanatatak", "https://www.sanatatak.com/feed"],
+   ["Bant Mag", "https://bantmag.com/feed/"],
+   ["Beyazperde", "https://www.beyazperde.com/rss/haberler.xml"]
+  ],
+  "sport": [
+   ["Eurohoops", "https://www.eurohoops.net/tr/feed/"]
+  ],
+  "games": [
+   ["Atarita", "https://www.atarita.com/feed/"],
+   ["Merlin'in Kazanı", "https://www.merlininkazani.com/rss"]
+  ],
+  "food": [
+   ["Nefis Yemek Tarifleri", "https://www.nefisyemektarifleri.com/feed/"],
+   ["Arda'nın Mutfağı", "https://www.ardaninmutfagi.com/feed"]
+  ],
+  "health": [
+   ["NTV Sağlık", "https://www.ntv.com.tr/saglik.rss"],
+   ["Medikal Akademi", "https://www.medikalakademi.com.tr/feed/"]
+  ],
+  "photo": [
+   ["Arkitera", "https://www.arkitera.com/feed/"],
+   ["Fotoğraf Dergisi", "https://www.fotografdergisi.com/feed"],
+   ["Bigumigu", "https://bigumigu.com/feed/"]
+  ]
+ },
+ "uk": {
+  "news": [
+   ["Українська правда", "https://www.pravda.com.ua/rss/"],
+   ["Суспільне", "https://suspilne.media/rss/all.rss"],
+   ["BBC News Україна", "https://feeds.bbci.co.uk/ukrainian/rss.xml"],
+   ["Радіо Свобода", "https://www.radiosvoboda.org/api/zrqiteuuir"],
+   ["Детектор медіа", "https://detector.media/rss/"]
+  ],
+  "tech": [
+   ["DOU", "https://dou.ua/feed/"],
+   ["ITC.ua", "https://itc.ua/ua/feed/"],
+   ["dev.ua", "https://dev.ua/rss"],
+   ["Mezha", "https://mezha.ua/feed/"]
+  ],
+  "linux": [
+   ["Linux Ukraine", "https://linux.org.ua/index.php?action=.xml;type=rss"]
+  ],
+  "science": [
+   ["Куншт", "https://kunsht.com.ua/feed/"],
+   ["Universe Space Tech", "https://universemagazine.com/feed/"],
+   ["Наука.ua", "https://nauka.ua/rss"]
+  ],
+  "nature": [
+   ["Екодія", "https://ecoaction.org.ua/feed"],
+   ["Рубрика", "https://rubryka.com/feed/"],
+   ["ЕкоПолітика", "https://ecopolitic.com.ua/ua/feed/"]
+  ],
+  "economy": [
+   ["Економічна правда", "https://epravda.com.ua/rss/"],
+   ["AIN", "https://ain.ua/feed/"]
+  ],
+  "culture": [
+   ["Читомо", "https://chytomo.com/feed/"]
+  ],
+  "sport": [
+   ["Champion", "https://champion.com.ua/ukr/rss/"],
+   ["Футбол 24", "https://football24.ua/rss/all.xml"]
+  ],
+  "games": [
+   ["PlayUA", "https://playua.net/feed/"],
+   ["GameDev DOU", "https://gamedev.dou.ua/feed/"]
+  ],
+  "health": [
+   ["Аптека", "https://www.apteka.ua/feed"]
+  ],
+  "photo": [
+   ["PRAGMATIKA", "https://pragmatika.media/feed/"],
+   ["Хмарочос", "https://hmarochos.kiev.ua/feed/"]
+  ]
+ },
+ "zh_CN": {
+  "news": [
+   ["纽约时报中文网", "https://cn.nytimes.com/rss/"],
+   ["德国之声", "https://rss.dw.com/rdf/rss-chi-all"],
+   ["中国新闻网", "https://www.chinanews.com.cn/rss/scroll-news.xml"],
+   ["法广", "https://www.rfi.fr/cn/rss"]
+  ],
+  "tech": [
+   ["少数派", "https://sspai.com/feed"],
+   ["IT之家", "https://www.ithome.com/rss/"],
+   ["阮一峰的网络日志", "https://www.ruanyifeng.com/blog/atom.xml"],
+   ["Solidot", "https://www.solidot.org/index.rss"],
+   ["爱范儿", "https://www.ifanr.com/feed"]
+  ],
+  "linux": [
+   ["开源中国", "https://www.oschina.net/news/rss"],
+   ["LinuxStory", "https://linuxstory.org/feed/"]
+  ],
+  "nature": [
+   ["对话地球", "https://dialogue.earth/zh/feed/"],
+   ["绿色和平", "https://www.greenpeace.org.cn/feed/"]
+  ],
+  "economy": [
+   ["FT中文网", "https://www.ftchinese.com/rss/feed"],
+   ["中新网 财经", "https://www.chinanews.com.cn/rss/finance.xml"],
+   ["华尔街见闻", "https://dedicated.wallstreetcn.com/rss.xml"]
+  ],
+  "culture": [
+   ["豆瓣影评", "https://www.douban.com/feed/review/movie"],
+   ["豆瓣书评", "https://www.douban.com/feed/review/book"],
+   ["中新网 文化", "https://www.chinanews.com.cn/rss/culture.xml"]
+  ],
+  "sport": [
+   ["中新网 体育", "https://www.chinanews.com.cn/rss/sports.xml"]
+  ],
+  "games": [
+   ["机核", "https://www.gcores.com/rss"],
+   ["游研社", "https://www.yystv.cn/rss/feed"]
+  ],
+  "photo": [
+   ["标志情报局", "https://www.logonews.cn/feed"],
+   ["ArchDaily 中国", "https://www.archdaily.cn/cn/feed"]
+  ]
+ },
+ "zh_TW": {
+  "news": [
+   ["中央社", "https://feeds.feedburner.com/rsscna/politics"],
+   ["BBC 中文", "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml"],
+   ["自由時報", "https://news.ltn.com.tw/rss/all.xml"],
+   ["公視新聞網", "https://news.pts.org.tw/xml/newsfeed.xml"],
+   ["報導者", "https://www.twreporter.org/a/rss2.xml"]
+  ],
+  "tech": [
+   ["iThome", "https://www.ithome.com.tw/rss"],
+   ["科技新報", "https://technews.tw/feed/"],
+   ["INSIDE", "https://www.inside.com.tw/feed/rss"],
+   ["電腦玩物", "https://www.playpcesor.com/feeds/posts/default"]
+  ],
+  "linux": [
+   ["Tsung's Blog", "https://blog.longwin.com.tw/feed/"],
+   ["開放文化基金會", "https://ocf.tw/feed.xml"],
+   ["凍仁的筆記", "https://note.drx.tw/feeds/posts/default"]
+  ],
+  "science": [
+   ["泛科學", "https://pansci.asia/feed"],
+   ["研之有物", "https://research.sinica.edu.tw/feed/"],
+   ["CASE 報科學", "https://case.ntu.edu.tw/blog/?feed=rss2"]
+  ],
+  "nature": [
+   ["綠色和平", "https://www.greenpeace.org/taiwan/feed/"],
+   ["低碳生活部落格", "https://lowestc.blogspot.com/feeds/posts/default"]
+  ],
+  "economy": [
+   ["中央社 財經", "https://feeds.feedburner.com/rsscna/finance"],
+   ["財經新報", "https://finance.technews.tw/feed/"],
+   ["自由財經", "https://news.ltn.com.tw/rss/business.xml"]
+  ],
+  "culture": [
+   ["中央社 文化", "https://feeds.feedburner.com/rsscna/culture"],
+   ["閱讀最前線", "https://news.readmoo.com/feed/"]
+  ],
+  "sport": [
+   ["中央社 運動", "https://feeds.feedburner.com/rsscna/sport"],
+   ["自由體育", "https://news.ltn.com.tw/rss/sports.xml"],
+   ["運動視界", "https://www.sportsv.net/feed"]
+  ],
+  "games": [
+   ["4Gamers", "https://www.4gamers.com.tw/rss/latest-news"],
+   ["巴哈姆特 GNN", "https://gnn.gamer.com.tw/rss.xml"]
+  ],
+  "food": [
+   ["食力", "https://www.foodnext.net/rss"],
+   ["Carol 自在生活", "https://caroleasylife.blogspot.com/feeds/posts/default"]
+  ],
+  "health": [
+   ["Heho 健康", "https://heho.com.tw/feed"]
+  ],
+  "photo": [
+   ["ShoppingDesign", "https://www.shoppingdesign.com.tw/rss"],
+   ["大人物", "https://www.damanwoo.com/rss.xml"]
+  ]
+ }
+}

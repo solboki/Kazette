@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>À propos de Kazette</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Développé avec l'aide d'un grand modèle de langage (LLM) :</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>utilisé dans %1, d'Anthropic</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>Construit sur le moteur de %1, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Logiciel libre, licence GPL 3.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Adresse du site ou du flux</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>Découvrir des flux par centre d'intérêt…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Copier le lien</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Retour (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Découvrir des flux</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>Choisissez ce qui vous intéresse, puis abonnez-vous en un clic.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Langue</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Ajouter dans</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Aucune proposition pour ces centres d'intérêt dans cette langue.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Abonné</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>S'abonner</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Actualités</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Technologie</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux et logiciels libres</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Sciences</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Environnement</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Économie</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Culture</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Sport</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Jeux vidéo</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Cuisine</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Santé</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Photo et design</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Choisissez un dossier.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Non ajouté</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>S'abonner</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Découvrir des flux</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Actualiser</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud n'a trouvé aucun flux à cette adresse.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Notification</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Sonnette</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Réussite</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Boing</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Fanfare</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Petite fanfare</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Coq</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Mouton</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Alerte</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Choisir un son</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Sons</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n nouvel article</numerusform><numerusform>%n nouveaux articles</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Voici à quoi ressemble une notification.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ouvrir</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Ouvrir Kazette</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Actualiser</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Quitter</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Actualiser au démarrage</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Prévenir quand Kazette n'est pas au premier plan</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Nouveaux articles</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Problèmes de connexion et d'actualisation</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Jouer un son pour les nouveaux articles</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Choisir un fichier…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Écouter</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Voir un exemple</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Zone de notification</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Afficher une icône quand il y a de nouveaux articles</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Couleur de l'icône</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Blanche</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Noire</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Fenêtre</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Rester dans la boîte à miniatures une fois fermée</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Rester actif quand la fenêtre est fermée</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Les flux continuent d'être actualisés. Relancez Kazette pour retrouver la fenêtre, faites Ctrl+Q pour quitter vraiment.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Réglages avancés du moteur…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette repose sur le moteur de RSS Guard 5.3.1, de Martin Rotter. Logiciel libre, licence GPL 3.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Actualisation…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Découvrir des flux (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>S'abonner à un flux…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Découvrir des flux…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Fenêtre classique</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>À propos de Kazette</translation>
     </message>
     <message>
         <source>Quit</source>

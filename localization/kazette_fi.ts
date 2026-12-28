@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fi" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>Tietoja Kazettesta</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Kehitetty suuren kielimallin avulla:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>käytetty %1-työkalulla, tekijä Anthropic</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>Pohjautuu moottoriin %1, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Vapaa ohjelmisto, GPL 3 -lisenssi.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Sivuston tai syötteen osoite</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>Löydä syötteitä kiinnostuksen mukaan…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Kopioi linkki</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Takaisin (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Löydä syötteitä</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>Valitse, mikä sinua kiinnostaa, ja tilaa yhdellä napsautuksella.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Kieli</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Lisää kohteeseen</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Ei ehdotuksia näille kiinnostuksen kohteille tällä kielellä.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Tilattu</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Tilaa</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Uutiset</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Teknologia</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux ja vapaat ohjelmistot</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Tiede</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Ympäristö</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Talous</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Kulttuuri</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Urheilu</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Videopelit</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Ruoanlaitto</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Terveys</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Valokuvaus ja muotoilu</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Valitse kansio.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Ei lisätty</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>Tilaa</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Löydä syötteitä</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Päivitä</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud ei löytänyt syötettä tästä osoitteesta.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Ilmoitus</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Ovikello</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Onnistuminen</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Boing</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Fanfaari</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Lyhyt fanfaari</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Kukko</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Lammas</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Hälytys</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Valitse ääni</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Äänet</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n uusi artikkeli</numerusform><numerusform>%n uutta artikkelia</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Tältä ilmoitus näyttää.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Avaa</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Avaa Kazette</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Päivitä</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Lopeta</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Päivitä käynnistettäessä</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Ilmoitukset</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Ilmoita, kun Kazette ei ole käytössä</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Uudet artikkelit</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Kirjautumis- ja päivitysongelmat</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Toista ääni uusista artikkeleista</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Valitse tiedosto…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Kuuntele</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Äänenvoimakkuus</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Näytä esimerkki</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Ilmoitusalue</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Näytä kuvake, kun uusia artikkeleita on</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Kuvakkeen väri</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Valkoinen</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Musta</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Ikkuna</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Pysy ilmoitusalueella suljettaessa</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Pidä käynnissä, kun ikkuna suljetaan</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Syötteet päivittyvät edelleen. Palauta ikkuna käynnistämällä Kazette uudelleen, lopeta kokonaan painamalla Ctrl+Q.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Moottorin lisäasetukset…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette perustuu Martin Rotterin RSS Guard 5.3.1 -moottoriin. Vapaa ohjelmisto, GPL 3 -lisenssi.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Päivitetään…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Löydä syötteitä (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Tilaa syöte…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Löydä syötteitä…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Perinteinen ikkuna</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>Tietoja Kazettesta</translation>
     </message>
     <message>
         <source>Quit</source>

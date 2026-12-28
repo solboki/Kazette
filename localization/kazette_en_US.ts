@@ -2,6 +2,9 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en_US" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+</context>
+<context>
     <name>AddAccountDialog</name>
 </context>
 <context>
@@ -16,6 +19,12 @@
         <source>%n unread</source>
         <translation><numerusform>%n unread</numerusform><numerusform>%n unread</numerusform></translation>
     </message>
+</context>
+<context>
+    <name>Discover</name>
+</context>
+<context>
+    <name>Discovery</name>
 </context>
 <context>
     <name>Front</name>
@@ -39,6 +48,13 @@
 </context>
 <context>
     <name>NextcloudServiceRoot</name>
+</context>
+<context>
+    <name>Notifier</name>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n new article</numerusform><numerusform>%n new articles</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>

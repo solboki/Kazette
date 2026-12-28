@@ -222,6 +222,49 @@ bool StandardServiceRoot::supportsCategoryAdding() const {
   return true;
 }
 
+QString StandardServiceRoot::addKnownFeed(const QString& url, const QString& title, int folder_id) {
+  RootItem* parent = this;
+
+  for (Category* category : getSubTreeCategories()) {
+    if (category->id() == folder_id) {
+      parent = category;
+    }
+  }
+
+  try {
+    std::unique_ptr<StandardFeed> feed(StandardFeed::guessFeed(StandardFeed::SourceType::Url,
+                                                               url,
+                                                               {},
+                                                               nullptr,
+                                                               NetworkFactory::NetworkAuthentication::NoAuthentication,
+                                                               true,
+                                                               {},
+                                                               {},
+                                                               {},
+                                                               networkProxy())
+                                         .first);
+
+    feed->setSource(url);
+    if (!title.isEmpty()) {
+      feed->setTitle(title);
+    }
+
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::createOverwriteFeed(db, feed.get(), accountId(), parent->id());
+    });
+
+    StandardFeed* added = feed.release();
+
+    requestItemReassignment(added, parent);
+    itemChanged({added});
+  }
+  catch (const ApplicationException& ex) {
+    return ex.message();
+  }
+
+  return {};
+}
+
 void StandardServiceRoot::addNewFeed(RootItem* selected_item, const QString& url) {
   if (!qApp->feedUpdateLock()->tryLock()) {
     // Lock was not obtained because

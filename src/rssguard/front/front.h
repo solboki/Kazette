@@ -17,7 +17,9 @@
 #include <QVariantMap>
 
 class ArticleList;
+class Discovery;
 class FeedDownloadResults;
+class Notifier;
 class QQmlApplicationEngine;
 class QQmlPropertyMap;
 class QQuickWebEngineProfile;
@@ -32,6 +34,9 @@ class Front : public QObject {
     Q_PROPERTY(QObject* sidebar READ sidebar CONSTANT)
     Q_PROPERTY(QObject* articles READ articles CONSTANT)
     Q_PROPERTY(QObject* prefs READ prefs CONSTANT)
+    Q_PROPERTY(QObject* notifier READ notifier CONSTANT)
+    Q_PROPERTY(QObject* discovery READ discovery CONSTANT)
+    Q_PROPERTY(QVariantMap about READ about CONSTANT)
     Q_PROPERTY(QObject* readerProfile READ readerProfile CONSTANT)
     Q_PROPERTY(QObject* webProfile READ webProfile CONSTANT)
     Q_PROPERTY(bool hasAccounts READ hasAccounts NOTIFY accountsChanged)
@@ -44,7 +49,7 @@ class Front : public QObject {
     Q_PROPERTY(double progress READ progress NOTIFY progressChanged)
     Q_PROPERTY(bool loadingFull READ loadingFull NOTIFY articleChanged)
     Q_PROPERTY(int autoUpdateMinutes READ autoUpdateMinutes WRITE setAutoUpdateMinutes NOTIFY engineSettingsChanged)
-    Q_PROPERTY(bool trayEnabled READ trayEnabled WRITE setTrayEnabled NOTIFY engineSettingsChanged)
+    Q_PROPERTY(bool notifications READ notifications WRITE setNotifications NOTIFY engineSettingsChanged)
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY engineSettingsChanged)
     Q_PROPERTY(bool updateOnStartup READ updateOnStartup WRITE setUpdateOnStartup NOTIFY engineSettingsChanged)
 
@@ -59,6 +64,9 @@ class Front : public QObject {
     QObject* sidebar() const;
     QObject* articles() const;
     QObject* prefs() const;
+    QObject* notifier() const;
+    QObject* discovery() const;
+    QVariantMap about() const;
     QObject* readerProfile() const;
     QObject* webProfile() const;
     bool hasAccounts() const;
@@ -71,10 +79,10 @@ class Front : public QObject {
     bool loadingFull() const { return m_loadingFull; }
     int autoUpdateMinutes() const;
     void setAutoUpdateMinutes(int minutes);
-    bool trayEnabled() const;
-    void setTrayEnabled(bool enabled);
+    bool notifications() const;
+    void setNotifications(bool enabled);
 
-    // Closing the window may only hide it when an icon can bring it back.
+    // A second launch of Kazette brings the hidden window back.
     Q_INVOKABLE bool hidesOnClose() const;
     bool updateOnStartup() const;
     void setUpdateOnStartup(bool enabled);
@@ -128,12 +136,15 @@ class Front : public QObject {
     void progressChanged();
     void engineSettingsChanged();
     void notify(const QString& text, bool can_undo);
+    // The account has no feed yet.
+    void discoverSuggested();
 
   protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
 
   private:
     void createAccount(const QString& code);
+    void suggestDiscovery();
     ServiceRoot* folderAccount() const;
     void setupPrefs();
     void loadSelected(int keep_id);
@@ -148,6 +159,8 @@ class Front : public QObject {
     SidebarModel* m_sidebar;
     ArticleList* m_articles;
     QQmlPropertyMap* m_prefs;
+    Notifier* m_notifier;
+    Discovery* m_discovery;
     ReaderScheme* m_scheme;
     QQuickWebEngineProfile* m_readerProfile;
     QQuickWebEngineProfile* m_webProfile;

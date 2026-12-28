@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="id" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>Tentang Kazette</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Dikembangkan dengan bantuan model bahasa besar:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>digunakan melalui %1, dari Anthropic</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>Dibangun di atas mesin %1, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Perangkat lunak bebas, lisensi GPL 3.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Alamat situs web atau feed</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>Temukan feed menurut minat…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Salin tautan</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Kembali (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Temukan feed</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>Pilih yang menarik bagi Anda, lalu berlangganan dengan sekali klik.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Bahasa</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Tambahkan ke</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Tidak ada saran untuk minat ini dalam bahasa ini.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Berlangganan</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Berlangganan</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Berita</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Teknologi</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux dan perangkat lunak bebas</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Sains</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Lingkungan</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Ekonomi</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Budaya</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Olahraga</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Permainan video</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Masakan</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Kesehatan</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Fotografi dan desain</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Pilih folder.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Tidak ditambahkan</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>Berlangganan</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Temukan feed</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Segarkan</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud tidak menemukan feed di alamat ini.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Notifikasi</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Bel pintu</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Berhasil</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Boing</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Fanfare</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Fanfare pendek</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Ayam jago</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Domba</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Peringatan</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Pilih suara</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Suara</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n artikel baru</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Seperti inilah tampilan notifikasi.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Buka</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Buka Kazette</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Segarkan</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Keluar</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Segarkan saat dijalankan</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Notifikasi</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Beri tahu saat Kazette tidak sedang digunakan</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Artikel baru</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Masalah masuk dan penyegaran</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Putar suara untuk artikel baru</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Pilih file…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Dengarkan</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Tampilkan contoh</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Baki sistem</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Tampilkan ikon saat ada artikel baru</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Warna ikon</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Putih</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Hitam</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Jendela</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Tetap di baki sistem saat ditutup</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Tetap berjalan saat jendela ditutup</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Feed tetap disegarkan. Jalankan Kazette lagi untuk menampilkan kembali jendela, tekan Ctrl+Q untuk benar-benar keluar.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Pengaturan mesin lanjutan…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette dibangun di atas mesin RSS Guard 5.3.1 karya Martin Rotter. Perangkat lunak bebas, lisensi GPL 3.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Menyegarkan…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Temukan feed (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Berlangganan feed…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Temukan feed…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Jendela klasik</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>Tentang Kazette</translation>
     </message>
     <message>
         <source>Quit</source>

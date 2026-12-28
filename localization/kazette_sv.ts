@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sv" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>Om Kazette</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Utvecklat med hjälp av en stor språkmodell:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>använd via %1, från Anthropic</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>Bygger på motorn från %1, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Fri programvara, licensen GPL 3.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Adress till webbplats eller flöde</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>Upptäck flöden efter intresse…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Kopiera länk</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Tillbaka (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Upptäck flöden</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>Välj vad som intresserar dig och prenumerera sedan med ett klick.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Språk</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Lägg till i</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Inga förslag för dessa intressen på det här språket.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Prenumererar</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Prenumerera</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Nyheter</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Teknik</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux och fri programvara</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Vetenskap</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Miljö</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Ekonomi</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Kultur</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Sport</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Datorspel</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Matlagning</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Hälsa</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Foto och design</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Välj en mapp.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Inte tillagt</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>Prenumerera</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Upptäck flöden</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Uppdatera</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud hittade inget flöde på den här adressen.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Avisering</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Dörrklocka</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Lyckat</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Boing</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Fanfar</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Kort fanfar</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Tupp</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Får</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Varning</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Välj ett ljud</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Ljud</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n ny artikel</numerusform><numerusform>%n nya artiklar</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Så här ser en avisering ut.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Öppna</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Öppna Kazette</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Uppdatera</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Avsluta</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Uppdatera vid start</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Aviseringar</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Avisera när Kazette inte används</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Nya artiklar</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Problem med inloggning och uppdatering</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Spela ett ljud för nya artiklar</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Välj en fil…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Lyssna</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Volym</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Visa ett exempel</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Systembricka</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Visa en ikon när det finns nya artiklar</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Ikonfärg</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Vit</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Svart</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Fönster</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Stanna kvar i systembrickan vid stängning</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Fortsätt köra när fönstret stängs</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Flöden uppdateras fortfarande. Starta Kazette igen för att få tillbaka fönstret, tryck på Ctrl+Q för att avsluta helt.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Avancerade motorinställningar…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette bygger på motorn från RSS Guard 5.3.1 av Martin Rotter. Fri programvara, licensen GPL 3.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Uppdaterar…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Upptäck flöden (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Prenumerera på ett flöde…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Upptäck flöden…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Klassiskt fönster</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>Om Kazette</translation>
     </message>
     <message>
         <source>Quit</source>

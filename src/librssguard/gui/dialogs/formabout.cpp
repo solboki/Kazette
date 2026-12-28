@@ -153,6 +153,8 @@ void FormAbout::loadLicenseAndInformation() {
                             .arg(QSL(APP_EMAIL),
                                  QSL(APP_URL),
                                  QString::number(QDateTime::currentDateTime().date().year()),
-                                 QSL(APP_AUTHOR),
-                                 QSL(APP_NAME)));
+                                 QSL(APP_ENGINE_AUTHOR) + QSL(" (RSS Guard), 2026 ") + QSL(APP_AUTHOR) + QSL(" (Kazette)"),
+                                 QSL(APP_NAME)) +
+                          QSL("<br><br>Kazette was developed with the help of a large language model: %1, through %2.")
+                            .arg(QSL(KAZETTE_LLM), QSL(KAZETTE_LLM_TOOL)));
 }

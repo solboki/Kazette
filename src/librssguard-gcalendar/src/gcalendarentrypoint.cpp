@@ -33,7 +33,7 @@ QString GCalendarEntryPoint::description() const {
 }
 
 QString GCalendarEntryPoint::author() const {
-  return QSL(APP_AUTHOR);
+  return QSL(APP_ENGINE_AUTHOR);
 }
 
 QIcon GCalendarEntryPoint::icon() const {

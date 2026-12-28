@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright 2017-@YEAR@ Martin Rotter <rotter.martinos@gmail.com> -->
+<!-- Copyright 2026 Boris Solodki <solboki@solodki.fr>
+     Copyright 2017-@YEAR@ Martin Rotter <rotter.martinos@gmail.com> (RSS Guard) -->
 <component type="desktop-application">
   <id>@APP_REVERSE_NAME@</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0</project_license>
   <name>@APPDATA_NAME@</name>
-  <developer id="io.github.martinrotter">
-    <name>Martin Rotter</name>
+  <developer id="io.github.solboki">
+    <name>Boris Solodki</name>
   </developer>
-  <update_contact>rotter.martinos_AT_gmail.com</update_contact>
+  <update_contact>solboki_AT_solodki.fr</update_contact>
   <summary>@APPDATA_SUMMARY@</summary>
   <description>
     <p>
-      @APPDATA_NAME@ is a news feed reader, written in C++ and Qt.
+      @APPDATA_NAME@ is a news feed reader with a clean three-column interface, written in C++, Qt and Kirigami.
+    </p>
+    <p>
+      It is built on the RSS Guard engine by Martin Rotter, and was developed with the help of a
+      large language model: @KAZETTE_LLM@, through @KAZETTE_LLM_TOOL@.
     </p>
     <p>
       It supports many feed formats, such as:
@@ -39,15 +44,12 @@
   <screenshots>
     <screenshot type="default">
       <caption>The main window</caption>
-      <image>https://raw.githubusercontent.com/martinrotter/rssguard/d1198081416301868b91cfb1e9159962f758b6c6/resources/graphics/official_pictures/main-window-linux.png</image>
+      <image>https://raw.githubusercontent.com/solboki/Kazette/main/docs/kazette/kazette.png</image>
     </screenshot>
   </screenshots>
-  <url type="homepage">https://github.com/martinrotter/rssguard</url>
-  <url type="vcs-browser">https://github.com/martinrotter/rssguard</url>
-  <url type="help">https://rssguard.readthedocs.io</url>
-  <url type="bugtracker">https://github.com/martinrotter/rssguard/issues</url>
-  <url type="donation">https://github.com/sponsors/martinrotter</url>
-  <url type="translate">https://crowdin.com/project/rssguard</url>
+  <url type="homepage">@APP_URL@</url>
+  <url type="vcs-browser">@APP_URL@</url>
+  <url type="bugtracker">@APP_URL@/issues</url>
   <keywords>
     <keyword translate="no">ATOM</keyword>
     <keyword translate="no">JSON</keyword>
@@ -70,7 +72,7 @@
   <content_rating type="oars-1.1" />
   <releases>
     <release version="@APP_VERSION@" date="@DATE@">
-      <url>https://github.com/martinrotter/rssguard/releases/tag/@APP_VERSION@</url>
+      <url>@APP_ENGINE_URL@/releases/tag/@APP_VERSION@</url>
     </release>
   </releases>
   <provides>

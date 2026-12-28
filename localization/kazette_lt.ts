@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lt" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>Apie Kazette</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Sukurta padedant dideliam kalbos modeliui:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>naudojamam per „Anthropic“ %1</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>Sukurta naudojant %1 variklį, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Laisvoji programinė įranga, GPL 3 licencija.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Svetainės arba kanalo adresas</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>Atrasti kanalų pagal pomėgius…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Kopijuoti nuorodą</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Atgal (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Atrasti kanalų</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>Pasirinkite, kas jus domina, ir prenumeruokite vienu spustelėjimu.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Kalba</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Pridėti į</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Šiems pomėgiams pasiūlymų šia kalba nėra.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Prenumeruojama</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Prenumeruoti</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Naujienos</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Technologijos</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux ir laisvoji programinė įranga</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Mokslas</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Aplinka</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Ekonomika</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Kultūra</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Sportas</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Vaizdo žaidimai</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Maisto gaminimas</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Sveikata</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Fotografija ir dizainas</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Pasirinkite aplanką.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Nepridėta</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>Prenumeruoti</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Atrasti kanalų</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Atnaujinti</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>„Nextcloud“ šiuo adresu nerado jokio kanalo.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Pranešimas</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Durų skambutis</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Sėkmė</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Boing</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Fanfaros</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Trumpos fanfaros</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Gaidys</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Avis</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Įspėjimas</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Pasirinkite garsą</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Garsai</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n naujas straipsnis</numerusform><numerusform>%n nauji straipsniai</numerusform><numerusform>%n naujų straipsnių</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Taip atrodo pranešimas.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Atverti</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Atverti Kazette</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atnaujinti</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Baigti</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Atnaujinti paleidžiant</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Pranešimai</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Pranešti, kai Kazette nenaudojama</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Nauji straipsniai</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Prisijungimo ir atnaujinimo problemos</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Groti garsą gavus naujų straipsnių</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Pasirinkti failą…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Klausyti</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Garsumas</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Rodyti pavyzdį</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Sistemos dėklas</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Rodyti piktogramą, kai yra naujų straipsnių</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Piktogramos spalva</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Balta</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Juoda</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Langas</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Užvėrus likti sistemos dėkle</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Užvėrus langą veikti toliau</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Kanalai ir toliau atnaujinami. Norėdami vėl matyti langą, dar kartą paleiskite Kazette, o norėdami iš tikrųjų baigti, paspauskite Ctrl+Q.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Išplėstiniai variklio nustatymai…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette sukurta naudojant RSS Guard 5.3.1 variklį, kurio autorius – Martin Rotter. Laisvoji programinė įranga, GPL 3 licencija.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Atnaujinama…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Atrasti kanalų (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Prenumeruoti kanalą…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Atrasti kanalų…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Klasikinis langas</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>Apie Kazette</translation>
     </message>
     <message>
         <source>Quit</source>

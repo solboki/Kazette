@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="nl" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>Over Kazette</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Ontwikkeld met behulp van een groot taalmodel:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>gebruikt via %1, van Anthropic</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>Gebouwd op de engine van %1, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Vrije software, GPL 3-licentie.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Adres van website of feed</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>Feeds ontdekken op interesse…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Koppeling kopiëren</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Terug (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Feeds ontdekken</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>Kies wat u interesseert en abonneer u met één klik.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Taal</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Toevoegen aan</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Geen suggesties voor deze interesses in deze taal.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Geabonneerd</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Abonneren</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Nieuws</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Technologie</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux en vrije software</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Wetenschap</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Milieu</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Economie</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Cultuur</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Sport</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Videogames</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Koken</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Gezondheid</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Fotografie en design</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Kies een map.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Niet toegevoegd</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>Abonneren</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Feeds ontdekken</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Vernieuwen</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud heeft geen feed gevonden op dit adres.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Melding</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Deurbel</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Succes</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Boing</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Fanfare</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Korte fanfare</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Haan</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Schaap</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Waarschuwing</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Kies een geluid</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Geluiden</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n nieuw artikel</numerusform><numerusform>%n nieuwe artikelen</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Zo ziet een melding eruit.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Openen</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Kazette openen</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Vernieuwen</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Afsluiten</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Vernieuwen bij opstarten</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Meldingen</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Melden wanneer Kazette niet in gebruik is</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Nieuwe artikelen</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Problemen met aanmelden en vernieuwen</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Geluid afspelen bij nieuwe artikelen</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Kies een bestand…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Beluisteren</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Voorbeeld tonen</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Systeemvak</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Pictogram tonen wanneer er nieuwe artikelen zijn</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Pictogramkleur</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Wit</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Zwart</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Venster</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Bij sluiten in het systeemvak blijven</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Actief blijven wanneer het venster wordt gesloten</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Feeds worden nog steeds vernieuwd. Start Kazette opnieuw om het venster terug te halen, druk op Ctrl+Q om echt af te sluiten.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Geavanceerde engine-instellingen…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette is gebouwd op de engine van RSS Guard 5.3.1 door Martin Rotter. Vrije software, GPL 3-licentie.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Vernieuwen…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Feeds ontdekken (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Abonneren op een feed…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Feeds ontdekken…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Klassiek venster</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>Over Kazette</translation>
     </message>
     <message>
         <source>Quit</source>

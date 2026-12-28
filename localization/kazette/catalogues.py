@@ -42,6 +42,7 @@ def produire():
     for langue, n in FORMES.items():
         if langue.startswith("en_"):
             t = {"%n unread": ["%n unread"] * 2, "%n articles marked as read": ["%n article marked as read", "%n articles marked as read"],
+                 "%n new articles": ["%n new article", "%n new articles"],
                  "%n feeds could not be refreshed": ["%n feed could not be refreshed", "%n feeds could not be refreshed"]}
         else:
             t = json.loads((ICI / f"{langue}.json").read_text())
@@ -55,7 +56,7 @@ def produire():
                         # Une forme au singulier peut écrire le nombre en toutes lettres.
                         if (jeton in s) != (jeton in f) and not (jeton == "%n" and num):
                             print(f"{langue} : {jeton} perdu : {s!r} -> {f!r}"); erreurs += 1
-                    for touche in ("(B)", "(U)", "(K)", "(J)", "(T)", "(S)", "(M)", "(O)", "(F)", "(F5)", "F1"):
+                    for touche in ("(B)", "(U)", "(K)", "(J)", "(T)", "(S)", "(M)", "(O)", "(F)", "(F5)", "F1", "(D)", "Ctrl+Q", "(Esc)"):
                         if touche in s and touche not in f and touche.strip("()") not in f:
                             print(f"{langue} : touche {touche} perdue : {f!r}"); erreurs += 1
             lanceur += [(cle, langue, t.get(s, "")) for cle, s in LANCEUR.items()]

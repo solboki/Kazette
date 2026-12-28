@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>Kazette Hakkında</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Büyük bir dil modelinin yardımıyla geliştirildi:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>%1 aracılığıyla kullanıldı, Anthropic tarafından</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>%1 motoru üzerine kuruludur, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Özgür yazılım, GPL 3 lisansı.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Web sitesi veya akış adresi</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>İlgi alanına göre akış keşfet…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Bağlantıyı kopyala</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Geri (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Akış keşfet</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>İlginizi çekenleri seçin, ardından tek tıklamayla abone olun.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Dil</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Şuraya ekle</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Bu dilde bu ilgi alanları için öneri yok.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Abone olundu</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Abone Ol</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Haberler</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Teknoloji</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux ve özgür yazılım</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Bilim</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Çevre</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Ekonomi</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Kültür</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Spor</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Video oyunları</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Yemek</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Sağlık</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Fotoğraf ve tasarım</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Bir klasör seçin.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Eklenmedi</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>Abone Ol</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Akış keşfet</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Yenile</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud bu adreste akış bulamadı.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Bildirim</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Kapı zili</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Başarı</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Boing</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Fanfar</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Kısa fanfar</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Horoz</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Koyun</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Uyarı</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Bir ses seçin</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Sesler</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n yeni makale</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Bildirimler böyle görünür.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Aç</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Kazette’i aç</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Yenile</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Çık</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Başlangıçta yenile</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Bildirimler</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Kazette kullanılmıyorken bildir</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Yeni makaleler</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Oturum açma ve yenileme sorunları</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Yeni makaleler için ses çal</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Dosya seç…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Dinle</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Ses düzeyi</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Örnek göster</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Sistem tepsisi</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Yeni makaleler olduğunda simge göster</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Simge rengi</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Beyaz</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Siyah</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Pencere</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Kapatıldığında sistem tepsisinde kal</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Pencere kapatıldığında çalışmayı sürdür</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Akışlar yenilenmeye devam eder. Pencereyi geri getirmek için Kazette’i yeniden başlatın, tamamen çıkmak için Ctrl+Q tuşlarına basın.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Gelişmiş motor ayarları…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette, Martin Rotter tarafından geliştirilen RSS Guard 5.3.1 motoru üzerine kuruludur. Özgür yazılım, GPL 3 lisansı.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Yenileniyor…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Akış keşfet (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Akışa abone ol…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Akış keşfet…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Klasik pencere</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>Kazette Hakkında</translation>
     </message>
     <message>
         <source>Quit</source>

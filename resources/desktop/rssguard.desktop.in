@@ -52,5 +52,5 @@ Categories=Feed;News;Network;Qt;
 StartupWMClass=@APP_LOW_NAME@
 X-GNOME-SingleWindow=true
 X-GNOME-Autostart-Delay=15
-X-LXQt-Need-Tray=true
+X-GNOME-UsesNotifications=true
 MimeType=application/rss+xml;application/atom+xml;application/rdf+xml;x-scheme-handler/feed

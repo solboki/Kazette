@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="cs" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>O aplikaci Kazette</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Vyvinuto s pomocí velkého jazykového modelu:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>používaného prostřednictvím %1 od společnosti Anthropic</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>Postaveno na jádru %1, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Svobodný software, licence GPL 3.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Adresa webu nebo kanálu</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>Objevovat kanály podle zájmů…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Kopírovat odkaz</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Zpět (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Objevovat kanály</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>Vyberte, co vás zajímá, a pak začněte odebírat jedním kliknutím.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Jazyk</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Přidat do</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Pro tyto zájmy nejsou v tomto jazyce žádné návrhy.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Odebíráno</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Odebírat</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Zprávy</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Technologie</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux a svobodný software</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Věda</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Životní prostředí</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Ekonomika</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Kultura</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Sport</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Videohry</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Vaření</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Zdraví</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Fotografie a design</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Vyberte složku.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Nepřidáno</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>Odebírat</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Objevovat kanály</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Aktualizovat</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud na této adrese nenašel žádný kanál.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Oznámení</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Domovní zvonek</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Úspěch</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Boing</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Fanfára</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Krátká fanfára</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Kohout</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Ovce</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Výstraha</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Vybrat zvuk</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Zvuky</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n nový článek</numerusform><numerusform>%n nové články</numerusform><numerusform>%n nových článků</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Takto vypadá oznámení.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Otevřít</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Otevřít Kazette</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Aktualizovat</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Ukončit</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Aktualizovat při spuštění</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Oznámení</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Upozorňovat, když se Kazette nepoužívá</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Nové články</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Problémy s přihlášením a aktualizací</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Přehrát zvuk při nových článcích</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Vybrat soubor…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Poslechnout</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Hlasitost</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Zobrazit ukázku</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Systémová lišta</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Zobrazit ikonu, když jsou nové články</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Barva ikony</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Bílá</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Černá</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Okno</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Po zavření zůstat v systémové liště</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Ponechat spuštěné i po zavření okna</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Kanály se budou dál aktualizovat. Okno znovu zobrazíte opětovným spuštěním Kazette, úplně ji ukončíte stisknutím Ctrl+Q.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Pokročilá nastavení jádra…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette je postavena na jádru RSS Guard 5.3.1, jehož autorem je Martin Rotter. Svobodný software, licence GPL 3.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Aktualizuje se…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Objevovat kanály (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Přihlásit se k odběru kanálu…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Objevovat kanály…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Klasické okno</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>O aplikaci Kazette</translation>
     </message>
     <message>
         <source>Quit</source>

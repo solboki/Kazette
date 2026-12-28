@@ -30,6 +30,9 @@
 
     <file>graphics/rssguard.png</file>
     <file>graphics/kazette.svg</file>
+    <file>graphics/kazette-symbolic.svg</file>
+    <file>graphics/kazette-white.svg</file>
+    <file>graphics/kazette-black.svg</file>
     <file>graphics/rssguard_plain.png</file>
 
     <file>graphics/rssguard_mono.png</file>

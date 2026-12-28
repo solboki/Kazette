@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="uk" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>Про Kazette</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Розроблено за допомогою великої мовної моделі:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>використано через %1 від Anthropic</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>Побудовано на рушії %1, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Вільне програмне забезпечення, ліцензія GPL 3.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Адреса сайту або стрічки</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>Знайти стрічки за інтересами…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Копіювати посилання</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Назад (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Знайти стрічки</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>Виберіть те, що вас цікавить, і підпишіться одним клацанням.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Мова</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Додати до</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Немає пропозицій за цими інтересами цією мовою.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Підписано</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Підписатися</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Новини</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Технології</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux і вільне програмне забезпечення</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Наука</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Довкілля</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Економіка</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Культура</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Спорт</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Відеоігри</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Кулінарія</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Здоров’я</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Фотографія та дизайн</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Виберіть теку.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Не додано</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>Підписатися</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Знайти стрічки</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Оновити</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud не знайшов стрічки за цією адресою.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Сповіщення</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Дверний дзвінок</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Успіх</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Боїнг</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Фанфари</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Короткі фанфари</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Півень</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Вівця</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Тривога</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Виберіть звук</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Звуки</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n нова стаття</numerusform><numerusform>%n нові статті</numerusform><numerusform>%n нових статей</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Так виглядає сповіщення.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Відкрити</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Відкрити Kazette</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Оновити</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Вийти</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Оновлювати під час запуску</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Сповіщення</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Сповіщати, коли Kazette не використовується</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Нові статті</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Проблеми входу та оновлення</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Відтворювати звук для нових статей</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Вибрати файл…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Прослухати</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Гучність</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Показати приклад</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Системний лоток</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Показувати піктограму, коли є нові статті</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Колір піктограми</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Білий</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Чорний</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Вікно</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Залишатися в системному лотку після закриття</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Продовжувати роботу після закриття вікна</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Стрічки й надалі оновлюються. Щоб повернути вікно, запустіть Kazette ще раз; щоб справді вийти, натисніть Ctrl+Q.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Додаткові параметри рушія…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette побудовано на рушії RSS Guard 5.3.1, автор — Martin Rotter. Вільне програмне забезпечення, ліцензія GPL 3.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Оновлення…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Знайти стрічки (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Підписатися на стрічку…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Знайти стрічки…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Класичне вікно</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>Про Kazette</translation>
     </message>
     <message>
         <source>Quit</source>

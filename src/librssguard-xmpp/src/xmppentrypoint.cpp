@@ -40,7 +40,7 @@ QString XmppEntryPoint::description() const {
 }
 
 QString XmppEntryPoint::author() const {
-  return QSL(APP_AUTHOR);
+  return QSL(APP_ENGINE_AUTHOR);
 }
 
 QIcon XmppEntryPoint::icon() const {

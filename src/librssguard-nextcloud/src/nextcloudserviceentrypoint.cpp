@@ -45,7 +45,7 @@ QString NextcloudServiceEntryPoint::description() const {
 }
 
 QString NextcloudServiceEntryPoint::author() const {
-  return QSL(APP_AUTHOR);
+  return QSL(APP_ENGINE_AUTHOR);
 }
 
 QIcon NextcloudServiceEntryPoint::icon() const {

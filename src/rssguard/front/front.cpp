@@ -2,6 +2,8 @@
 #include "front.h"
 
 #include "articlelist.h"
+#include "discovery.h"
+#include "notifier.h"
 #include "readerscheme.h"
 #include "sidebarmodel.h"
 
@@ -18,7 +20,6 @@
 #include <librssguard/miscellaneous/settingskeys.h>
 #include <librssguard/network-web/webfactory.h>
 #include <librssguard/services/abstract/cacheforserviceroot.h>
-#include <librssguard/gui/tray/trayicon.h>
 #include <librssguard/services/abstract/category.h>
 #include <librssguard/services/abstract/feed.h>
 #include <librssguard/services/abstract/serviceentrypoint.h>
@@ -210,6 +211,20 @@ Front::Front(QObject* parent)
     m_prefs(new QQmlPropertyMap(this)), m_scheme(new ReaderScheme(this)),
     m_readerProfile(new QQuickWebEngineProfile(this)), m_webProfile(new QQuickWebEngineProfile(this)) {
   setupPrefs();
+  m_notifier = new Notifier(m_prefs, this);
+  m_discovery = new Discovery(m_sidebar, this);
+  connect(m_notifier, &Notifier::refreshRequested, this, &Front::refresh);
+  connect(m_notifier, &Notifier::quitRequested, this, &Front::quit);
+  connect(m_notifier, &Notifier::messageReceived, this, [this](const QString& text) {
+    emit notify(text, false);
+  });
+  connect(m_discovery, &Discovery::feedsAdded, this, [](const QList<Feed*>& feeds) {
+    qApp->feedReader()->updateFeeds(feeds);
+  });
+  connect(m_discovery, &Discovery::syncNeeded, this, [this](ServiceRoot* account) {
+    m_fetchAfterSync = true;
+    account->requestSyncIn();
+  });
 
   // Articles: nothing is stored, no cookie survives. Web pages: usual persistent profile.
   m_readerProfile->setOffTheRecord(true);
@@ -291,6 +306,11 @@ void Front::setupPrefs() {
                                 {"windowWidth", 1320},
                                 {"windowHeight", 840},
                                 {"maximized", false},
+                                {"background", true},
+                                {"trayIcon", true},
+                                {"trayColor", "auto"},
+                                {"interests", QStringList()},
+                                {"discoverLanguage", QString()},
                                 {"alwaysFull", QStringList()},
                                 {"collapsed", QStringList()},
                                 {"lastKey", QString()}};
@@ -344,6 +364,9 @@ bool Front::show() {
   // The engine raises this window instead of its own one, see FormMain::display().
   qApp->setProperty("frontWindow", QVariant::fromValue<QObject*>(m_window));
   qApp->installEventFilter(this);
+  m_notifier->setWindow(m_window);
+  // The window decides by itself whether closing it ends the program.
+  QGuiApplication::setQuitOnLastWindowClosed(false);
   m_sidebar->rebuild();
 #if defined(KAZETTE_TESTS)
   runTestScript(m_window);
@@ -359,6 +382,24 @@ QObject* Front::articles() const {
 }
 QObject* Front::prefs() const {
   return m_prefs;
+}
+QObject* Front::notifier() const {
+  return m_notifier;
+}
+QObject* Front::discovery() const {
+  return m_discovery;
+}
+QVariantMap Front::about() const {
+  return {{"author", QStringLiteral(APP_AUTHOR)},
+          {"email", QStringLiteral(APP_EMAIL)},
+          {"url", QStringLiteral(APP_URL)},
+          {"engine", QStringLiteral("RSS Guard " APP_VERSION)},
+          {"engineAuthor", QStringLiteral(APP_ENGINE_AUTHOR)},
+          {"engineUrl", QStringLiteral(APP_ENGINE_URL)},
+          {"model", QStringLiteral(KAZETTE_LLM)},
+          {"tool", QStringLiteral(KAZETTE_LLM_TOOL)},
+          {"revision", QStringLiteral(APP_REVISION)},
+          {"qt", QString::fromLatin1(qVersion())}};
 }
 QObject* Front::readerProfile() const {
   return m_readerProfile;
@@ -422,6 +463,7 @@ void Front::onDataChange(RootItem* item, FeedsModel::ExternalDataChange change) 
         if (m_fetchAfterSync) {
           m_fetchAfterSync = false;
           refresh();
+          suggestDiscovery();
         }
       },
       Qt::QueuedConnection);
@@ -871,6 +913,9 @@ void Front::createAccount(const QString& code) {
       if (ServiceRoot* root = service->createNewRoot(); root != nullptr) {
         m_fetchAfterSync = root->isSyncable();
         qApp->feedReader()->feedsModel()->addServiceAccount(root, true);
+        if (!root->isSyncable()) {
+          suggestDiscovery();
+        }
       }
     }
     catch (...) {
@@ -890,6 +935,20 @@ bool Front::eventFilter(QObject* watched, QEvent* event) {
   }
 
   return QObject::eventFilter(watched, event);
+}
+
+void Front::suggestDiscovery() {
+  bool can_add = false;
+
+  for (const ServiceRoot* root : qApp->feedReader()->feedsModel()->serviceRoots()) {
+    if (!root->getSubTreeFeeds().isEmpty()) {
+      return;
+    }
+    can_add = can_add || root->supportsFeedAdding();
+  }
+  if (can_add) {
+    emit discoverSuggested();
+  }
 }
 
 ServiceRoot* Front::folderAccount() const {
@@ -1050,23 +1109,17 @@ void Front::setAutoUpdateMinutes(int minutes) {
   emit engineSettingsChanged();
 }
 
-bool Front::trayEnabled() const {
-  return qApp->settings()->value(GROUP(GUI), SETTING(GUI::UseTrayIcon)).toBool();
+bool Front::notifications() const {
+  return qApp->settings()->value(GROUP(GUI), SETTING(GUI::EnableNotifications)).toBool();
+}
+
+void Front::setNotifications(bool enabled) {
+  qApp->settings()->setValue(GROUP(GUI), GUI::EnableNotifications, enabled);
+  emit engineSettingsChanged();
 }
 
 bool Front::hidesOnClose() const {
-  return TrayIcon::isSystemTrayDesired() && qApp->trayIcon()->isAvailable();
-}
-
-void Front::setTrayEnabled(bool enabled) {
-  qApp->settings()->setValue(GROUP(GUI), GUI::UseTrayIcon, enabled);
-  if (enabled) {
-    qApp->showTrayIcon();
-  }
-  else {
-    qApp->deleteTrayIcon();
-  }
-  emit engineSettingsChanged();
+  return m_prefs->value(QStringLiteral("background")).toBool();
 }
 
 bool Front::updateOnStartup() const {

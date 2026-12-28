@@ -41,7 +41,7 @@ QString FeedlyEntryPoint::description() const {
 }
 
 QString FeedlyEntryPoint::author() const {
-  return QSL(APP_AUTHOR);
+  return QSL(APP_ENGINE_AUTHOR);
 }
 
 QIcon FeedlyEntryPoint::icon() const {

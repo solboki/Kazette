@@ -1,5 +1,30 @@
 [
 [
+"AboutDialog",
+"About Kazette",
+false
+],
+[
+"AboutDialog",
+"Developed with the help of a large language model:",
+false
+],
+[
+"AboutDialog",
+"used through %1, by Anthropic",
+false
+],
+[
+"AboutDialog",
+"Built on the engine of %1, © 2011-2026 %2",
+false
+],
+[
+"AboutDialog",
+"Free software, GPL 3 license.",
+false
+],
+[
 "AddAccountDialog",
 "Add an account",
 false
@@ -17,6 +42,11 @@ false
 [
 "AddFeedDialog",
 "Website or feed address",
+false
+],
+[
+"AddFeedDialog",
+"Discover feeds by interest…",
 false
 ],
 [
@@ -162,6 +192,116 @@ false
 [
 "ArticlePane",
 "Copy link",
+false
+],
+[
+"Discover",
+"Back (Esc)",
+false
+],
+[
+"Discover",
+"Discover feeds",
+false
+],
+[
+"Discover",
+"Choose what interests you, then subscribe with one click.",
+false
+],
+[
+"Discover",
+"Language",
+false
+],
+[
+"Discover",
+"Add to",
+false
+],
+[
+"Discover",
+"No suggestion for these interests in this language.",
+false
+],
+[
+"Discover",
+"Subscribed",
+false
+],
+[
+"Discover",
+"Subscribe",
+false
+],
+[
+"Discovery",
+"News",
+false
+],
+[
+"Discovery",
+"Technology",
+false
+],
+[
+"Discovery",
+"Linux and free software",
+false
+],
+[
+"Discovery",
+"Science",
+false
+],
+[
+"Discovery",
+"Environment",
+false
+],
+[
+"Discovery",
+"Economy",
+false
+],
+[
+"Discovery",
+"Culture",
+false
+],
+[
+"Discovery",
+"Sports",
+false
+],
+[
+"Discovery",
+"Video games",
+false
+],
+[
+"Discovery",
+"Cooking",
+false
+],
+[
+"Discovery",
+"Health",
+false
+],
+[
+"Discovery",
+"Photography and design",
+false
+],
+[
+"Discovery",
+"Choose a folder.",
+false
+],
+[
+"Discovery",
+"Not added",
 false
 ],
 [
@@ -336,6 +476,11 @@ false
 ],
 [
 "Main",
+"Discover feeds",
+false
+],
+[
+"Main",
 "Refresh",
 false
 ],
@@ -412,6 +557,91 @@ false
 [
 "NextcloudServiceRoot",
 "Nextcloud found no feed at this address.",
+false
+],
+[
+"Notifier",
+"Notification",
+false
+],
+[
+"Notifier",
+"Doorbell",
+false
+],
+[
+"Notifier",
+"Success",
+false
+],
+[
+"Notifier",
+"Boing",
+false
+],
+[
+"Notifier",
+"Fanfare",
+false
+],
+[
+"Notifier",
+"Short fanfare",
+false
+],
+[
+"Notifier",
+"Rooster",
+false
+],
+[
+"Notifier",
+"Sheep",
+false
+],
+[
+"Notifier",
+"Alert",
+false
+],
+[
+"Notifier",
+"Choose a sound",
+false
+],
+[
+"Notifier",
+"Sounds",
+false
+],
+[
+"Notifier",
+"%n new articles",
+true
+],
+[
+"Notifier",
+"This is what a notification looks like.",
+false
+],
+[
+"Notifier",
+"Open",
+false
+],
+[
+"Notifier",
+"Open Kazette",
+false
+],
+[
+"Notifier",
+"Refresh",
+false
+],
+[
+"Notifier",
+"Quit",
 false
 ],
 [
@@ -666,12 +896,87 @@ false
 ],
 [
 "SettingsDialog",
+"Notifications",
+false
+],
+[
+"SettingsDialog",
+"Notify when Kazette is not in use",
+false
+],
+[
+"SettingsDialog",
+"New articles",
+false
+],
+[
+"SettingsDialog",
+"Sign-in and refresh problems",
+false
+],
+[
+"SettingsDialog",
+"Play a sound for new articles",
+false
+],
+[
+"SettingsDialog",
+"Choose a file…",
+false
+],
+[
+"SettingsDialog",
+"Listen",
+false
+],
+[
+"SettingsDialog",
+"Volume",
+false
+],
+[
+"SettingsDialog",
+"Show an example",
+false
+],
+[
+"SettingsDialog",
+"System tray",
+false
+],
+[
+"SettingsDialog",
+"Show an icon when there are new articles",
+false
+],
+[
+"SettingsDialog",
+"Icon color",
+false
+],
+[
+"SettingsDialog",
+"White",
+false
+],
+[
+"SettingsDialog",
+"Black",
+false
+],
+[
+"SettingsDialog",
 "Window",
 false
 ],
 [
 "SettingsDialog",
-"Stay in the system tray when closed",
+"Keep running when the window is closed",
+false
+],
+[
+"SettingsDialog",
+"Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.",
 false
 ],
 [
@@ -692,11 +997,6 @@ false
 [
 "SettingsDialog",
 "Advanced engine settings…",
-false
-],
-[
-"SettingsDialog",
-"Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.",
 false
 ],
 [
@@ -726,7 +1026,17 @@ false
 ],
 [
 "Sidebar",
+"Discover feeds (D)",
+false
+],
+[
+"Sidebar",
 "Subscribe to a feed…",
+false
+],
+[
+"Sidebar",
+"Discover feeds…",
 false
 ],
 [
@@ -757,6 +1067,11 @@ false
 [
 "Sidebar",
 "Classic window",
+false
+],
+[
+"Sidebar",
+"About Kazette",
 false
 ],
 [

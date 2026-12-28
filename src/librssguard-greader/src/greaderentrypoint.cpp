@@ -40,7 +40,7 @@ QString GreaderEntryPoint::description() const {
 }
 
 QString GreaderEntryPoint::author() const {
-  return QSL(APP_AUTHOR);
+  return QSL(APP_ENGINE_AUTHOR);
 }
 
 QIcon GreaderEntryPoint::icon() const {

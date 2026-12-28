@@ -41,7 +41,7 @@ QString GmailEntryPoint::description() const {
 }
 
 QString GmailEntryPoint::author() const {
-  return QSL(APP_AUTHOR);
+  return QSL(APP_ENGINE_AUTHOR);
 }
 
 QIcon GmailEntryPoint::icon() const {

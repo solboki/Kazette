@@ -70,6 +70,8 @@ class StandardServiceRoot : public ServiceRoot {
     static QString defaultTitle();
 
   public slots:
+    // Subscribes without any dialog to an address which is known to be a feed. Returns an error or nothing.
+    QString addKnownFeed(const QString& url, const QString& title, int folder_id);
     void addNewFeed(RootItem* selected_item, const QString& url = QString());
     void addNewCategory(RootItem* selected_item);
 

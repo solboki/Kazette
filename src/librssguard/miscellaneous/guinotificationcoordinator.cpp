@@ -226,6 +226,10 @@ void GuiNotificationCoordinator::showGuiMessageCore(Notification::Event event,
     auto notification = m_application->notifications()->notificationForEvent(event);
     show_dialog = notification.dialogEnabled();
 
+    if (m_handler && destination.m_tray && m_handler(notification, message, actions)) {
+      return;
+    }
+
     if (notification.soundEnabled()) {
       notification.playSound(m_application);
     }

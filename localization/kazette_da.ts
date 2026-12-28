@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="da" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>Om Kazette</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Udviklet med hjælp fra en stor sprogmodel:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>brugt via %1 fra Anthropic</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>Bygget på motoren fra %1, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Fri software, GPL 3-licens.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Adresse på websted eller nyhedskilde</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>Find nyhedskilder efter interesse…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Kopiér link</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Tilbage (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Find nyhedskilder</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>Vælg, hvad der interesserer dig, og abonnér med ét klik.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Sprog</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Føj til</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Ingen forslag til disse interesser på dette sprog.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Abonneret</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Abonnér</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Nyheder</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Teknologi</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux og fri software</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Videnskab</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Miljø</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Økonomi</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Kultur</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Sport</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Videospil</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Madlavning</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Sundhed</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Fotografi og design</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Vælg en mappe.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Ikke tilføjet</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>Abonnér</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Find nyhedskilder</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Opdatér</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud fandt ingen nyhedskilde på denne adresse.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Notifikation</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Dørklokke</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Succes</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Boing</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Fanfare</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Kort fanfare</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Hane</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Får</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Alarm</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Vælg en lyd</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Lyde</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n ny artikel</numerusform><numerusform>%n nye artikler</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Sådan ser en notifikation ud.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Åbn</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Åbn Kazette</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Opdatér</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Afslut</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Opdatér ved opstart</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Notifikationer</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Giv besked, når Kazette ikke er i brug</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Nye artikler</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Problemer med login og opdatering</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Afspil en lyd ved nye artikler</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Vælg en fil…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Lyt</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Lydstyrke</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Vis et eksempel</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Statusområde</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Vis et ikon, når der er nye artikler</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Ikonfarve</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Hvid</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Sort</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Vindue</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Bliv i statusområdet ved lukning</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Fortsæt med at køre, når vinduet lukkes</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Nyhedskilderne opdateres stadig. Start Kazette igen for at få vinduet tilbage, tryk på Ctrl+Q for at afslutte helt.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Avancerede motorindstillinger…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette er bygget på motoren fra RSS Guard 5.3.1 af Martin Rotter. Fri software, GPL 3-licens.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Opdaterer…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Find nyhedskilder (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Abonnér på en nyhedskilde…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Find nyhedskilder…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Klassisk vindue</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>Om Kazette</translation>
     </message>
     <message>
         <source>Quit</source>

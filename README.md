@@ -14,6 +14,8 @@ Lecteur de flux RSS pour KDE Plasma, avec synchronisation Nextcloud News : une i
 - Tout au clavier : `J`/`K`, `Espace`, `S`, `M`… et `F1` pour la liste.
 - Flux et dossiers avec du nouveau mis en relief, avec leur nombre d'articles non lus.
 - Tous les services de RSS Guard : flux locaux sans compte, Nextcloud News, Google Reader API (FreshRSS, Miniflux, Inoreader, The Old Reader, BazQux, Reedah…), Tiny Tiny RSS, Feedly, Gmail, Google Agenda et XMPP.
+- Pages « Découvrir » : près de 700 flux proposés par centres d'intérêt et par langue, abonnement en un clic.
+- Notifications du bureau et son au choix pour les nouveaux articles ; icône monochrome, blanche ou noire, dans la zone de notification seulement quand il y a du nouveau.
 - Interface en 23 langues, celles de RSS Guard : langue du système par défaut, modifiable dans les réglages.
 
 ## Installation
@@ -32,7 +34,14 @@ cd kazette
 - `src/rssguard/front/` : contrôleur et modèles C++ ; `src/rssguard/qml/` : interface.
 - `src/librssguard*` : moteur et services de RSS Guard, à peine modifiés.
 - `localization/kazette/` : traductions de l'interface, un fichier JSON par langue. Les textes du code sont en anglais ; `catalogues.py extraire` relève les nouveaux, `catalogues.py produire` contrôle et écrit les catalogues. Les premières traductions sont automatiques : corrections bienvenues.
+- `src/rssguard/discover/` : flux proposés dans « Découvrir » (`feeds.json`) ; `check.py` vérifie qu'ils répondent et publient encore.
 - `tests/faux-nextcloud/serveur.py` : faux serveur Nextcloud News pour les essais.
+
+## Auteur
+
+Kazette est développé par **Boris Solodki** ([solboki@solodki.fr](mailto:solboki@solodki.fr)).
+
+**Développé avec l'aide d'un grand modèle de langage (LLM)** : Claude Opus 5.6 (`claude-opus-5-6`) d'Anthropic, utilisé dans Claude Code 2.1.358. Il a servi à écrire l'interface, à adapter le moteur, à traduire les textes et à réunir les flux proposés.
 
 ## Origine et licence
 

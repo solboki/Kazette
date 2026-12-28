@@ -52,6 +52,12 @@ class H(BaseHTTPRequestHandler):
         data = json.loads(self.rfile.read(n) or b"{}") if n else {}
         journal.append([self.command, u.path, data])
         if u.path == "/journal": return self.send(200, {"journal": journal, "items": [{k: i[k] for k in ("id", "unread", "starred")} for i in items], "feeds": feeds})
+        if u.path == "/ajoute":  # deux nouveaux articles, comme si des sites venaient de publier
+            for titre, f in (("Tout nouvel article <du soir> & suite", 1), ("Une autre nouvelle", 3)):
+                n = len(items) + 1
+                items.append({**items[0], "id": n, "guid": f"g{n}", "guidHash": f"h{n}", "url": f"{BASE}/article/{n}", "title": titre, "feedId": f,
+                              "pubDate": int(time.time()), "unread": True, "starred": False, "lastModified": int(time.time())})
+            return self.send(200, {})
         if m := re.match(r"/(image|icone)/(\d+)\.png", u.path): return self.send(200, images[int(m[2]) % 7], "image/png")
         if u.path.startswith("/article/"): return self.send(200, f"<html><head><title>Article</title></head><body><nav>menu</nav><article><h1>Article entier</h1>{'<p>TEXTE-ENTIER ' + P[3:]}{P*8}</article></body></html>".encode(), "text/html; charset=utf-8")
         api = "/index.php/apps/news/api/v1-3/"

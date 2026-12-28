@@ -29,7 +29,7 @@ QString TtRssServiceEntryPoint::description() const {
 }
 
 QString TtRssServiceEntryPoint::author() const {
-  return QSL(APP_AUTHOR);
+  return QSL(APP_ENGINE_AUTHOR);
 }
 
 QIcon TtRssServiceEntryPoint::icon() const {

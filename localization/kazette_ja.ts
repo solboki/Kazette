@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>Kazette について</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>大規模言語モデルの支援を受けて開発:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>Anthropic の %1 を通じて使用</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>%1 のエンジンを基に構築、© 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>フリーソフトウェア、GPL 3 ライセンス。</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>ウェブサイトまたはフィードのアドレス</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>興味からフィードを探す…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>リンクをコピー</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>戻る (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>フィードを探す</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>興味のある分野を選ぶと、ワンクリックで購読できます。</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>言語</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>追加先</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>この言語には、選択した分野のおすすめがありません。</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>購読中</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>購読</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>ニュース</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>テクノロジー</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux とフリーソフトウェア</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>科学</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>環境</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>経済</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>文化</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>スポーツ</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>ゲーム</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>料理</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>健康</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>写真とデザイン</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>フォルダを選択してください。</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>追加できませんでした</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>購読</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>フィードを探す</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>更新</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud はこのアドレスでフィードを見つけられませんでした。</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>ドアベル</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>ボヨン</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>ファンファーレ</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>短いファンファーレ</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>おんどり</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>ひつじ</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>サウンドを選択</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>サウンド</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>新着記事 %n 件</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>通知はこのように表示されます。</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>開く</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Kazette を開く</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>終了</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>起動時に更新</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Kazette を使用していないときに通知</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>新着記事</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>サインインと更新の問題</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>新着記事をサウンドで知らせる</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>ファイルを選択…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>試聴</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>音量</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>例を表示</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>システムトレイ</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>新着記事があるときにアイコンを表示</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>アイコンの色</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>白</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>黒</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>ウィンドウ</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>閉じてもシステムトレイに常駐</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>ウィンドウを閉じても実行を続ける</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>フィードの更新は続きます。ウィンドウを再び表示するには Kazette をもう一度起動し、完全に終了するには Ctrl+Q を押してください。</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>エンジンの詳細設定…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette は Martin Rotter 氏の RSS Guard 5.3.1 エンジンを基に作られています。フリーソフトウェア、GPL 3 ライセンス。</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>更新中…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>フィードを探す (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>フィードを購読…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>フィードを探す…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>クラシックウィンドウ</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>Kazette について</translation>
     </message>
     <message>
         <source>Quit</source>

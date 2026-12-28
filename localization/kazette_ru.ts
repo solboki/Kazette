@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>О Kazette</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>Разработано с помощью большой языковой модели:</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>используется через %1 от Anthropic</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>Основано на движке %1, © 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>Свободное ПО, лицензия GPL 3.</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>Адрес сайта или канала</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>Подобрать каналы по интересам…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>Копировать ссылку</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>Назад (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>Подбор каналов</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>Выберите, что вам интересно, и подпишитесь одним щелчком.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Язык</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>Добавить в</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>Нет рекомендаций по этим интересам на этом языке.</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>Вы подписаны</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Подписаться</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>Новости</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>Технологии</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux и свободное ПО</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>Наука</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>Экология</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>Экономика</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>Культура</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>Спорт</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>Видеоигры</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>Кулинария</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Здоровье</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>Фотография и дизайн</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Выберите папку.</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>Не добавлено</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>Подписаться</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>Подбор каналов</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>Обновить</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud не нашёл канал по этому адресу.</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>Уведомление</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>Дверной звонок</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>Успех</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>Боинг</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>Фанфары</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>Короткие фанфары</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>Петух</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>Овца</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Тревога</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>Выберите звук</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>Звуки</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n новая статья</numerusform><numerusform>%n новые статьи</numerusform><numerusform>%n новых статей</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>Так выглядит уведомление.</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Открыть</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>Открыть Kazette</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Обновить</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Выход</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>Обновлять при запуске</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>Уведомления</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>Уведомлять, когда Kazette не используется</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>Новые статьи</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>Проблемы со входом и обновлением</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>Воспроизводить звук при появлении новых статей</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>Выбрать файл…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Прослушать</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Громкость</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>Показать пример</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Системный лоток</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>Показывать значок при наличии новых статей</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>Цвет значка</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Белый</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Чёрный</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>Окно</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>Оставаться в системном лотке при закрытии</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>Продолжать работу после закрытия окна</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>Каналы продолжают обновляться. Запустите Kazette снова, чтобы вернуть окно, или нажмите Ctrl+Q, чтобы полностью выйти.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>Дополнительные параметры движка…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Приложение Kazette основано на движке RSS Guard 5.3.1, автор — Martin Rotter. Свободное ПО, лицензия GPL 3.</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>Обновление…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>Подбор каналов (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Подписаться на канал…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>Подобрать каналы…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>Классическое окно</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>О Kazette</translation>
     </message>
     <message>
         <source>Quit</source>

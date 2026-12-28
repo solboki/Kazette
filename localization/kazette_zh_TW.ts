@@ -2,6 +2,29 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW" sourcelanguage="en">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>About Kazette</source>
+        <translation>關於 Kazette</translation>
+    </message>
+    <message>
+        <source>Developed with the help of a large language model:</source>
+        <translation>借助大型語言模型開發：</translation>
+    </message>
+    <message>
+        <source>used through %1, by Anthropic</source>
+        <translation>透過 Anthropic 的 %1 使用</translation>
+    </message>
+    <message>
+        <source>Built on the engine of %1, © 2011-2026 %2</source>
+        <translation>以 %1 引擎為基礎，© 2011-2026 %2</translation>
+    </message>
+    <message>
+        <source>Free software, GPL 3 license.</source>
+        <translation>自由軟體，GPL 3 授權。</translation>
+    </message>
+</context>
+<context>
     <name>AddAccountDialog</name>
     <message>
         <source>Add an account</source>
@@ -21,6 +44,10 @@
     <message>
         <source>Website or feed address</source>
         <translation>網站或文源網址</translation>
+    </message>
+    <message>
+        <source>Discover feeds by interest…</source>
+        <translation>依興趣探索文源…</translation>
     </message>
 </context>
 <context>
@@ -143,6 +170,100 @@
     <message>
         <source>Copy link</source>
         <translation>複製連結</translation>
+    </message>
+</context>
+<context>
+    <name>Discover</name>
+    <message>
+        <source>Back (Esc)</source>
+        <translation>返回 (Esc)</translation>
+    </message>
+    <message>
+        <source>Discover feeds</source>
+        <translation>探索文源</translation>
+    </message>
+    <message>
+        <source>Choose what interests you, then subscribe with one click.</source>
+        <translation>選擇您感興趣的內容，然後一鍵訂閱。</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>語言</translation>
+    </message>
+    <message>
+        <source>Add to</source>
+        <translation>加入到</translation>
+    </message>
+    <message>
+        <source>No suggestion for these interests in this language.</source>
+        <translation>沒有符合這些興趣的此語言建議。</translation>
+    </message>
+    <message>
+        <source>Subscribed</source>
+        <translation>已訂閱</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>訂閱</translation>
+    </message>
+</context>
+<context>
+    <name>Discovery</name>
+    <message>
+        <source>News</source>
+        <translation>新聞</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>科技</translation>
+    </message>
+    <message>
+        <source>Linux and free software</source>
+        <translation>Linux 與自由軟體</translation>
+    </message>
+    <message>
+        <source>Science</source>
+        <translation>科學</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>環境</translation>
+    </message>
+    <message>
+        <source>Economy</source>
+        <translation>經濟</translation>
+    </message>
+    <message>
+        <source>Culture</source>
+        <translation>文化</translation>
+    </message>
+    <message>
+        <source>Sports</source>
+        <translation>體育</translation>
+    </message>
+    <message>
+        <source>Video games</source>
+        <translation>電玩遊戲</translation>
+    </message>
+    <message>
+        <source>Cooking</source>
+        <translation>烹飪</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>健康</translation>
+    </message>
+    <message>
+        <source>Photography and design</source>
+        <translation>攝影與設計</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>請選擇資料夾。</translation>
+    </message>
+    <message>
+        <source>Not added</source>
+        <translation>未新增</translation>
     </message>
 </context>
 <context>
@@ -287,6 +408,10 @@
         <translation>訂閱</translation>
     </message>
     <message>
+        <source>Discover feeds</source>
+        <translation>探索文源</translation>
+    </message>
+    <message>
         <source>Refresh</source>
         <translation>重新整理</translation>
     </message>
@@ -358,6 +483,77 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud 在此網址找不到文源。</translation>
+    </message>
+</context>
+<context>
+    <name>Notifier</name>
+    <message>
+        <source>Notification</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Doorbell</source>
+        <translation>門鈴</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>Boing</source>
+        <translation>彈簧聲</translation>
+    </message>
+    <message>
+        <source>Fanfare</source>
+        <translation>號角</translation>
+    </message>
+    <message>
+        <source>Short fanfare</source>
+        <translation>短號角</translation>
+    </message>
+    <message>
+        <source>Rooster</source>
+        <translation>公雞</translation>
+    </message>
+    <message>
+        <source>Sheep</source>
+        <translation>綿羊</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>警示</translation>
+    </message>
+    <message>
+        <source>Choose a sound</source>
+        <translation>選擇音效</translation>
+    </message>
+    <message>
+        <source>Sounds</source>
+        <translation>音效</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new articles</source>
+        <translation><numerusform>%n 篇新文章</numerusform></translation>
+    </message>
+    <message>
+        <source>This is what a notification looks like.</source>
+        <translation>通知看起來就像這樣。</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>開啟</translation>
+    </message>
+    <message>
+        <source>Open Kazette</source>
+        <translation>開啟 Kazette</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>重新整理</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>離開</translation>
     </message>
 </context>
 <context>
@@ -569,12 +765,72 @@
         <translation>啟動時重新整理</translation>
     </message>
     <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Notify when Kazette is not in use</source>
+        <translation>未在使用 Kazette 時通知</translation>
+    </message>
+    <message>
+        <source>New articles</source>
+        <translation>新文章</translation>
+    </message>
+    <message>
+        <source>Sign-in and refresh problems</source>
+        <translation>登入與重新整理問題</translation>
+    </message>
+    <message>
+        <source>Play a sound for new articles</source>
+        <translation>有新文章時播放音效</translation>
+    </message>
+    <message>
+        <source>Choose a file…</source>
+        <translation>選擇檔案…</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>試聽</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>音量</translation>
+    </message>
+    <message>
+        <source>Show an example</source>
+        <translation>顯示範例</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>系統匣</translation>
+    </message>
+    <message>
+        <source>Show an icon when there are new articles</source>
+        <translation>有新文章時顯示圖示</translation>
+    </message>
+    <message>
+        <source>Icon color</source>
+        <translation>圖示顏色</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>白色</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>黑色</translation>
+    </message>
+    <message>
         <source>Window</source>
         <translation>視窗</translation>
     </message>
     <message>
-        <source>Stay in the system tray when closed</source>
-        <translation>關閉後保留在系統匣中</translation>
+        <source>Keep running when the window is closed</source>
+        <translation>關閉視窗後繼續執行</translation>
+    </message>
+    <message>
+        <source>Feeds are still refreshed. Launch Kazette again to bring the window back, press Ctrl+Q to really quit.</source>
+        <translation>文源仍會持續重新整理。再次啟動 Kazette 可重新顯示視窗，按 Ctrl+Q 可完全離開。</translation>
     </message>
     <message>
         <source>Language</source>
@@ -591,10 +847,6 @@
     <message>
         <source>Advanced engine settings…</source>
         <translation>進階引擎設定…</translation>
-    </message>
-    <message>
-        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
-        <translation>Kazette 以 Martin Rotter 開發的 RSS Guard 5.3.1 引擎為基礎。自由軟體，GPL 3 授權。</translation>
     </message>
 </context>
 <context>
@@ -620,8 +872,16 @@
         <translation>正在重新整理…</translation>
     </message>
     <message>
+        <source>Discover feeds (D)</source>
+        <translation>探索文源 (D)</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>訂閱文源…</translation>
+    </message>
+    <message>
+        <source>Discover feeds…</source>
+        <translation>探索文源…</translation>
     </message>
     <message>
         <source>Reload the subscription list</source>
@@ -646,6 +906,10 @@
     <message>
         <source>Classic window</source>
         <translation>傳統視窗</translation>
+    </message>
+    <message>
+        <source>About Kazette</source>
+        <translation>關於 Kazette</translation>
     </message>
     <message>
         <source>Quit</source>

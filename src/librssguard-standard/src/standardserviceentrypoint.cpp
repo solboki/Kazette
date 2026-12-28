@@ -26,7 +26,7 @@ QString StandardServiceEntryPoint::description() const {
 }
 
 QString StandardServiceEntryPoint::author() const {
-  return QSL(APP_AUTHOR);
+  return QSL(APP_ENGINE_AUTHOR);
 }
 
 QIcon StandardServiceEntryPoint::icon() const {

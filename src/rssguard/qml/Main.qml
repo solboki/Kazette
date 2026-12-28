@@ -12,8 +12,8 @@ QQC2.ApplicationWindow {
     property bool drawerOpen: false     // medium window: feeds slide over the list
     readonly property bool sidebarDocked: !medium && front.prefs.sidebarVisible && !focusMode
     readonly property bool typing: activeFocusItem instanceof TextInput || activeFocusItem instanceof TextEdit
-    readonly property bool dialogOpen: addFeed.visible || addAccount.visible || settings.visible || keys.visible
-    readonly property bool canUseKeys: front.hasAccounts && !typing && !dialogOpen && !reader.webMode
+    readonly property bool dialogOpen: addFeed.visible || addAccount.visible || settings.visible || keys.visible || about.visible
+    readonly property bool canUseKeys: front.hasAccounts && !typing && !dialogOpen && !reader.webMode && !discover.shown
 
     width: front.prefs.windowWidth
     height: front.prefs.windowHeight
@@ -24,7 +24,8 @@ QQC2.ApplicationWindow {
     title: front.article.title ? front.article.title + " — Kazette" : "Kazette"
     color: Kirigami.Theme.backgroundColor
 
-    onClosing: if (!front.hidesOnClose()) front.quit()
+    // Hidden before the first account, nothing would ever bring the window back to mind.
+    onClosing: if (!front.hasAccounts || !front.hidesOnClose()) front.quit()
     onVisibilityChanged: state => { if (state === Window.Maximized || state === Window.Windowed) front.prefs.maximized = state === Window.Maximized }
     onWidthChanged: saver.restart()
     onHeightChanged: saver.restart()
@@ -54,6 +55,8 @@ QQC2.ApplicationWindow {
             onAddFeedRequested: addFeed.open()
             onSettingsRequested: settings.open()
             onAddAccountRequested: addAccount.open()
+            onDiscoverRequested: discover.open()
+            onAboutRequested: about.open()
             onChosen: window.drawerOpen = false
         }
         MouseArea {
@@ -104,6 +107,8 @@ QQC2.ApplicationWindow {
 
     Welcome { id: welcome; anchors.fill: parent; visible: !front.hasAccounts }
 
+    Discover { id: discover; z: 5; anchors.fill: parent; onClosed: pane.view.forceActiveFocus() }
+
     // Short message, with a way back when it makes sense.
     Rectangle {
         id: toast
@@ -146,12 +151,14 @@ QQC2.ApplicationWindow {
             toastTimer.interval = canUndo ? 7000 : 3000
             toastTimer.restart()
         }
+        function onDiscoverSuggested() { discover.open() }
         function onSelectionChanged() { window.reading = false }
         // The hidden welcome page must not keep the keyboard.
         function onAccountsChanged() { if (front.hasAccounts && window.typing) pane.view.forceActiveFocus() }
     }
 
-    AddFeedDialog { id: addFeed }
+    AddFeedDialog { id: addFeed; onDiscoverRequested: discover.open() }
+    AboutDialog { id: about }
     AddAccountDialog { id: addAccount }
     SettingsDialog { id: settings }
     Kirigami.Dialog {
@@ -168,7 +175,7 @@ QQC2.ApplicationWindow {
                         "N", qsTr("Next unread"), "S", qsTr("Favorite"), "M", qsTr("Read / unread"), "T", qsTr("Full text"),
                         "O", qsTr("Open in browser"), "C", qsTr("Copy link"), "F", qsTr("Focus mode"),
                         "B", qsTr("Show or hide feeds"), "U", qsTr("Unread only"), qsTr("Shift+A"), qsTr("Mark all as read"),
-                        "Ctrl+F", qsTr("Search"), "Ctrl+N", qsTr("Subscribe"), "F5", qsTr("Refresh")]
+                        "Ctrl+F", qsTr("Search"), "Ctrl+N", qsTr("Subscribe"), "D", qsTr("Discover feeds"), "F5", qsTr("Refresh")]
                 delegate: QQC2.Label { required property string modelData; required property int index; text: modelData; font.weight: index % 2 ? Font.Normal : Font.DemiBold }
             }
         }
@@ -188,12 +195,13 @@ QQC2.ApplicationWindow {
     Key { sequence: "F"; enabled: window.canUseKeys && reader.hasArticle; onActivated: window.focusMode = !window.focusMode }
     Key { sequence: "B"; onActivated: window.toggleSidebar() }
     Key { sequence: "U"; onActivated: front.prefs.unreadOnly = !front.prefs.unreadOnly }
+    Key { sequence: "D"; onActivated: { window.drawerOpen = false; discover.open() } }
     Key { sequence: "Shift+A"; onActivated: front.markListRead() }
     Shortcut { sequence: "Escape"; enabled: !window.dialogOpen && !window.typing
-        onActivated: { if (window.drawerOpen) window.drawerOpen = false; else if (reader.webMode) reader.webMode = false; else if (window.focusMode) window.focusMode = false; else window.reading = false } }
-    Shortcut { sequences: [StandardKey.Find]; enabled: front.hasAccounts && !window.dialogOpen; onActivated: { window.focusMode = false; window.reading = false; pane.focusSearch() } }
+        onActivated: { if (discover.shown) discover.close(); else if (window.drawerOpen) window.drawerOpen = false; else if (reader.webMode) reader.webMode = false; else if (window.focusMode) window.focusMode = false; else window.reading = false } }
+    Shortcut { sequences: [StandardKey.Find]; enabled: front.hasAccounts && !discover.shown && !window.dialogOpen; onActivated: { window.focusMode = false; window.reading = false; pane.focusSearch() } }
     Shortcut { sequences: [StandardKey.Refresh]; enabled: front.hasAccounts; onActivated: front.refresh() }
-    Shortcut { sequences: [StandardKey.New]; enabled: front.hasAccounts; onActivated: addFeed.open() }
+    Shortcut { sequences: [StandardKey.New]; enabled: front.hasAccounts && !window.dialogOpen; onActivated: addFeed.open() }
     Shortcut { sequences: [StandardKey.Quit]; onActivated: front.quit() }
     Shortcut { sequence: "F1"; onActivated: keys.open() }
 }

@@ -8,6 +8,8 @@ Rectangle {
     signal addFeedRequested()
     signal settingsRequested()
     signal addAccountRequested()
+    signal discoverRequested()
+    signal aboutRequested()
     signal chosen()
 
     Kirigami.Theme.colorSet: Kirigami.Theme.Window
@@ -198,6 +200,7 @@ Rectangle {
                     elide: Text.ElideRight
                 }
                 Item { Layout.fillWidth: true; visible: !front.busy }
+                IconButton { Layout.rightMargin: -6; icon.name: "compass"; tip: qsTr("Discover feeds (D)"); onClicked: root.discoverRequested() }
             }
             Rectangle {
                 visible: front.busy
@@ -215,6 +218,7 @@ Rectangle {
         property bool canAddFolder: false
         onAboutToShow: canAddFolder = front.canAddFolder()
         QQC2.MenuItem { text: qsTr("Subscribe to a feed…"); icon.name: "list-add"; onTriggered: root.addFeedRequested() }
+        QQC2.MenuItem { text: qsTr("Discover feeds…"); icon.name: "compass"; onTriggered: root.discoverRequested() }
         QQC2.MenuItem { text: qsTr("Reload the subscription list"); icon.name: "folder-sync"; onTriggered: front.syncSubscriptions() }
         QQC2.MenuItem { text: qsTr("Add another account…"); icon.name: "list-add-user"; onTriggered: root.addAccountRequested() }
         QQC2.MenuItem { text: qsTr("New folder…"); icon.name: "folder-new"; enabled: mainMenu.canAddFolder; onTriggered: front.addFolder() }
@@ -227,6 +231,7 @@ Rectangle {
         }
         QQC2.MenuItem { text: qsTr("Settings…"); icon.name: "configure"; onTriggered: root.settingsRequested() }
         QQC2.MenuItem { text: qsTr("Classic window"); icon.name: "window"; onTriggered: front.showClassicWindow() }
+        QQC2.MenuItem { text: qsTr("About Kazette"); icon.name: "help-about"; onTriggered: root.aboutRequested() }
         QQC2.MenuSeparator {}
         QQC2.MenuItem { text: qsTr("Quit"); icon.name: "application-exit"; onTriggered: front.quit() }
     }

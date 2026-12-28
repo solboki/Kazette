@@ -1,10 +1,12 @@
-find_package(Qt6 REQUIRED COMPONENTS Quick QuickControls2 WebEngineQuick)
+find_package(Qt6 REQUIRED COMPONENTS DBus Quick QuickControls2 WebEngineQuick)
 
 set(SOURCES
   main.cpp
   front/articlehtml.cpp
   front/articlelist.cpp
+  front/discovery.cpp
   front/front.cpp
+  front/notifier.cpp
   front/readerscheme.cpp
   front/sidebarmodel.cpp)
 
@@ -32,6 +34,8 @@ endif()
 
 file(GLOB QML_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/qml/*.qml ${CMAKE_CURRENT_SOURCE_DIR}/qml/*.css ${CMAKE_CURRENT_SOURCE_DIR}/qml/icons/*.svg)
 qt_add_resources(app "kazette_qml" PREFIX "/kazette" BASE ${CMAKE_CURRENT_SOURCE_DIR}/qml FILES ${QML_FILES})
+qt_add_resources(app "kazette_discover" PREFIX "/kazette-discover" BASE ${CMAKE_CURRENT_SOURCE_DIR}/discover
+  FILES ${CMAKE_CURRENT_SOURCE_DIR}/discover/feeds.json)
 
 set_target_properties(app PROPERTIES
   OUTPUT_NAME ${CMAKE_PROJECT_NAME}
@@ -46,6 +50,7 @@ target_link_libraries(app PUBLIC
   Qt${QT_VERSION_MAJOR}::Core
   Qt${QT_VERSION_MAJOR}::Gui
   Qt${QT_VERSION_MAJOR}::Widgets
+  Qt6::DBus
   Qt6::Quick
   Qt6::QuickControls2
   Qt6::WebEngineQuick

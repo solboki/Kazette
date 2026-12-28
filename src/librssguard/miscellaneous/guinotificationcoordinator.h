@@ -9,6 +9,8 @@
 #include <QObject>
 #include <QPointer>
 
+#include <functional>
+
 class Application;
 class Feed;
 class FeedDownloadResults;
@@ -22,6 +24,12 @@ class GuiNotificationCoordinator : public QObject {
   public:
     explicit GuiNotificationCoordinator(Application* application);
     ~GuiNotificationCoordinator() override;
+
+    // The interface may show notifications itself: returns true when it took care of the message.
+    using Handler = std::function<bool(const Notification&, const GuiMessage&, const QList<GuiAction>&)>;
+    void setHandler(const Handler& handler) {
+      m_handler = handler;
+    }
 
     TrayIcon* trayIcon();
     void setMainForm();
@@ -40,6 +48,8 @@ class GuiNotificationCoordinator : public QObject {
     void onFeedUpdatesFinished(const FeedDownloadResults& results);
 
   private:
+    Handler m_handler;
+
     void showGuiMessageCore(Notification::Event event,
                             const GuiMessage& message,
                             const GuiMessageDestination& destination,

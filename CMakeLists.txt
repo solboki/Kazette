@@ -78,16 +78,21 @@ string(REGEX MATCH "[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" DATE ${CHANGELOG
 string(REGEX MATCH "[0-9][0-9][0-9][0-9]" YEAR ${DATE})
 
 set(APP_NAME "Kazette")
-set(APP_EMAIL "rotter.martinos@gmail.com")
-set(APP_AUTHOR "Martin Rotter")
-set(APP_COPYRIGHT "\\251 2011-${YEAR} ${APP_AUTHOR}")
+set(APP_EMAIL "solboki@solodki.fr")
+set(APP_AUTHOR "Boris Solodki")
+set(APP_ENGINE_AUTHOR "Martin Rotter") # RSS Guard, the engine of Kazette.
+set(APP_COPYRIGHT "\\251 2026 ${APP_AUTHOR}, 2011-${YEAR} ${APP_ENGINE_AUTHOR}")
+# Language model used to develop Kazette, shown in the "About" window.
+set(KAZETTE_LLM "Claude Opus 5.6 (claude-opus-5-6)")
+set(KAZETTE_LLM_TOOL "Claude Code 2.1.358")
 set(APP_REVERSE_NAME "local.kazette")
 set(APP_DONATE_URL "https://github.com/sponsors/martinrotter")
 set(APP_VERSION "5.3.1") # Version of the RSS Guard engine this fork is based on.
 string(REGEX MATCH "^[0-9]+" APP_VERSION_MAJOR "${APP_VERSION}")
 
-set(APP_URL "https://github.com/martinrotter/rssguard")
-set(APP_URL_ISSUES_NEW "https://github.com/martinrotter/rssguard/issues/new/choose")
+set(APP_URL "https://github.com/solboki/Kazette")
+set(APP_URL_ISSUES_NEW "https://github.com/solboki/Kazette/issues/new")
+set(APP_ENGINE_URL "https://github.com/martinrotter/rssguard") # Also the XML namespace of OPML exports, must not change.
 
 project(kazette VERSION ${APP_VERSION} LANGUAGES CXX C)
 
@@ -325,6 +330,10 @@ add_compile_definitions(
   APP_LOW_NAME="${APP_LOW_NAME}"
   APP_REVERSE_NAME="${APP_REVERSE_NAME}"
   APP_AUTHOR="${APP_AUTHOR}"
+  APP_ENGINE_AUTHOR="${APP_ENGINE_AUTHOR}"
+  APP_ENGINE_URL="${APP_ENGINE_URL}"
+  KAZETTE_LLM="${KAZETTE_LLM}"
+  KAZETTE_LLM_TOOL="${KAZETTE_LLM_TOOL}"
   APP_DONATE_URL="${APP_DONATE_URL}"
   APP_EMAIL="${APP_EMAIL}"
   APP_LOW_H_NAME=".${CMAKE_PROJECT_NAME}"

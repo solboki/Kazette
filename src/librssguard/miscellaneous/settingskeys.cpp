@@ -409,7 +409,7 @@ DKEY GUI::EnableNotifications = QSL("enable_notifications");
 DVALUE(bool) GUI::EnableNotificationsDef = true;
 
 DKEY GUI::UseToastNotifications = QSL("use_toast_notifications");
-DVALUE(bool) GUI::UseToastNotificationsDef = true;
+DVALUE(bool) GUI::UseToastNotificationsDef = false;
 
 DKEY GUI::ToastNotificationsPosition = QSL("toast_notifications_position");
 DVALUE(int)
@@ -485,7 +485,7 @@ DKEY GUI::UnreadNumbersOnWindow = QSL("show_unread_numbers_on_window");
 DVALUE(bool) GUI::UnreadNumbersOnWindowDef = true;
 
 DKEY GUI::UseTrayIcon = QSL("use_tray_icon");
-DVALUE(bool) GUI::UseTrayIconDef = true;
+DVALUE(bool) GUI::UseTrayIconDef = false;
 
 DKEY GUI::TabCloseMiddleClick = QSL("tab_close_mid_button");
 DVALUE(bool) GUI::TabCloseMiddleClickDef = true;
