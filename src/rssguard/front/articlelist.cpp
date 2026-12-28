@@ -9,6 +9,9 @@
 #include <librssguard/services/abstract/serviceroot.h>
 
 #include <QLocale>
+#include <QTimer>
+
+static constexpr int CLOCK_INTERVAL = 30 * 1000;
 
 ArticleList::ArticleList(SidebarModel* sidebar, QObject* parent)
   : QSortFilterProxyModel(parent), m_sidebar(sidebar), m_source(new MessagesModel(this)) {
@@ -20,6 +23,11 @@ ArticleList::ArticleList(SidebarModel* sidebar, QObject* parent)
     emit countChanged();
     emit stateChanged();
   });
+
+  // Ages and days go on while the list is on screen.
+  auto* clock = new QTimer(this);
+  connect(clock, &QTimer::timeout, this, &ArticleList::refreshDates);
+  clock->start(CLOCK_INTERVAL);
 }
 
 QHash<int, QByteArray> ArticleList::roleNames() const {
@@ -31,7 +39,7 @@ QHash<int, QByteArray> ArticleList::roleNames() const {
           {FeedIconRole, "feedIcon"},
           {AuthorRole, "author"},
           {WhenRole, "when"},
-          {SectionRole, "section"},
+          {HeaderRole, "header"},
           {ReadRole, "isRead"},
           {StarredRole, "isStarred"},
           {UrlRole, "url"}};
@@ -80,6 +88,12 @@ QString ArticleList::sectionOf(const QDateTime& date) {
   }
 
   return tr("Older");
+}
+
+void ArticleList::refreshDates() {
+  if (rowCount() > 0) {
+    emit dataChanged(index(0, 0), index(rowCount() - 1, 0), {WhenRole, HeaderRole});
+  }
 }
 
 const CleanArticle& ArticleList::digest(const Message& msg) const {
@@ -134,8 +148,11 @@ QVariant ArticleList::data(const QModelIndex& index, int role) const {
       return msg->m_author;
     case WhenRole:
       return relativeDate(msg->m_created);
-    case SectionRole:
-      return sectionOf(msg->m_created);
+    case HeaderRole: {
+      const QString section = sectionOf(msg->m_created);
+      const Message* previous = index.row() > 0 ? message(index.row() - 1) : nullptr;
+      return previous != nullptr && sectionOf(previous->m_created) == section ? QString() : section;
+    }
     case ReadRole:
       return msg->m_isRead;
     case StarredRole:
@@ -197,12 +214,16 @@ void ArticleList::load(RootItem* item, int keep_id) {
   }
 
   invalidateFilter();
+  // The first article of a day may have changed.
+  refreshDates();
   emit countChanged();
 }
 
 void ArticleList::setSearch(const QString& text) {
   m_search = text.trimmed();
   invalidateFilter();
+  // The first article of a day may have changed.
+  refreshDates();
   emit countChanged();
 }
 

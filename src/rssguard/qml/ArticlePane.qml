@@ -133,18 +133,6 @@ Rectangle {
             onContentYChanged: if (count > 0) keepY = contentY
             QQC2.ScrollBar.vertical: ThinScrollBar {}
 
-            section.property: "section"
-            section.delegate: QQC2.Label {
-                required property string section
-                text: section
-                leftPadding: 10
-                topPadding: 12
-                bottomPadding: 6
-                font.pixelSize: 11
-                font.weight: Font.DemiBold
-                opacity: 0.55
-            }
-
             delegate: Item {
                 id: card
                 required property int index
@@ -158,15 +146,30 @@ Rectangle {
                 required property bool isRead
                 required property bool isStarred
                 required property string url
+                // Day group that starts with this article. Part of the card, so that the list always counts its height.
+                required property string header
                 readonly property bool current: front.article.id === articleId
                 readonly property bool compact: front.prefs.compact
 
                 width: ListView.view.width - 16
-                height: content.implicitHeight + (compact ? 16 : 24)
+                height: headingHeight + content.implicitHeight + (compact ? 16 : 24)
+                readonly property real headingHeight: heading.visible ? heading.implicitHeight : 0
+
+                QQC2.Label {
+                    id: heading
+                    visible: text.length > 0
+                    text: card.header
+                    leftPadding: 10
+                    topPadding: 12
+                    bottomPadding: 6
+                    font.pixelSize: 11
+                    font.weight: Font.DemiBold
+                    opacity: 0.55
+                }
 
                 Rectangle {
                     anchors.fill: parent
-                    anchors.topMargin: 1
+                    anchors.topMargin: card.headingHeight + 1
                     anchors.bottomMargin: 1
                     radius: 10
                     color: card.current ? Qt.alpha(Kirigami.Theme.highlightColor, 0.16)
@@ -175,6 +178,7 @@ Rectangle {
                 MouseArea {
                     id: area
                     anchors.fill: parent
+                    anchors.topMargin: card.headingHeight
                     hoverEnabled: true
                     acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                     onClicked: event => {
@@ -195,7 +199,7 @@ Rectangle {
 
                 RowLayout {
                     id: content
-                    anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 10; rightMargin: 12 }
+                    anchors { left: parent.left; right: parent.right; top: parent.top; topMargin: card.headingHeight + (card.compact ? 8 : 12); leftMargin: 10; rightMargin: 12 }
                     spacing: 12
 
                     ColumnLayout {

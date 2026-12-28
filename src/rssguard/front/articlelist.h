@@ -28,7 +28,7 @@ class ArticleList : public QSortFilterProxyModel {
       FeedIconRole,
       AuthorRole,
       WhenRole,
-      SectionRole,
+      HeaderRole,
       ReadRole,
       StarredRole,
       UrlRole
@@ -72,6 +72,7 @@ class ArticleList : public QSortFilterProxyModel {
     bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const override;
 
   private:
+    void refreshDates();
     const CleanArticle& digest(const Message& msg) const;
 
     SidebarModel* m_sidebar;

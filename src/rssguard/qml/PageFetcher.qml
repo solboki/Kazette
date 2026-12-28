@@ -21,7 +21,12 @@ Item {
         settle.stop()
         if (!loader.item) return
         const id = articleId
-        loader.item.runJavaScript("(function(){const d=document.documentElement.cloneNode(true);"
+        loader.item.runJavaScript("(function(){"
+            // Messages the site keeps hidden (offers, sign-in panels) are not part of the article.
+            + "const all=(document.body.textContent||'').length;const walk=e=>{for(const c of Array.from(e.children)){"
+            + "if(/^(SCRIPT|NOSCRIPT|PICTURE|IMG|VIDEO|SOURCE|SVG)$/i.test(c.tagName))continue;const s=getComputedStyle(c);"
+            + "if((s.display==='none'||s.visibility==='hidden')&&c.textContent.length<all/3)c.remove();else walk(c)}};walk(document.body);"
+            + "const d=document.documentElement.cloneNode(true);"
             + "d.querySelectorAll('script:not([type=\"application/ld+json\"]),style,link[rel=stylesheet]').forEach(e=>e.remove());return d.outerHTML})()",
             WebEngineScript.ApplicationWorld, html => { if (id === root.articleId) root.done(html || "") })
     }

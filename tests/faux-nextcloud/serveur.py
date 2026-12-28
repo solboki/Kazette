@@ -62,7 +62,7 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/connexion":  # ouvre une session d'abonné
             self.send_response(200); self.send_header("Set-Cookie", "abonne=oui; Path=/"); self.send_header("Content-Type", "text/html"); self.end_headers(); return self.wfile.write(b"<h1>Bienvenue</h1>")
         if u.path.startswith("/article/") and "abonne=oui" in (self.headers.get("Cookie") or ""):  # la fin du texte vient d'un script
-            return self.send(200, f"""<html><head><title>Article</title></head><body><nav>menu</nav><article id=a><h1>Article abonné</h1>{P*8}</article>
+            return self.send(200, f"""<html><head><title>Article</title></head><body><nav>menu</nav><article id=a><h1>Article abonné</h1><div class=offre><p>MESSAGE-CACHE : cet article vous est offert, connectez-vous ou abonnez-vous pour le lire, puis inscrivez-vous.</p></div>{P*8}</article><style>.offre{{display:none}}</style>
 <script>setTimeout(()=>{{const p=document.createElement("p");p.textContent="TEXTE-RESERVE aux abonnés, assez long pour compter comme un vrai paragraphe de cet article, avec des virgules, et une fin.";a.append(p)}},400)</script></body></html>""".encode(), "text/html; charset=utf-8")
         if u.path.startswith("/article/"): return self.send(200, f"<html><head><title>Article</title></head><body><nav>menu</nav><article><h1>Article entier</h1>{'<p>TEXTE-ENTIER ' + P[3:]}{P*8}</article></body></html>".encode(), "text/html; charset=utf-8")
         api = "/index.php/apps/news/api/v1-3/"
