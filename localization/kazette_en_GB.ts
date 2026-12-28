@@ -55,6 +55,10 @@
         <source>%n new articles</source>
         <translation><numerusform>%n new article</numerusform><numerusform>%n new articles</numerusform></translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n unread</numerusform><numerusform>%n unread</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -74,6 +78,9 @@
 </context>
 <context>
     <name>SidebarModel</name>
+</context>
+<context>
+    <name>SignIn</name>
 </context>
 <context>
     <name>Welcome</name>

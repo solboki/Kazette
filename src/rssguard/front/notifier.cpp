@@ -61,12 +61,14 @@ Notifier::Notifier(QQmlPropertyMap* prefs, QObject* parent) : QObject(parent), m
   connect(reader, &FeedReader::feedUpdatesFinished, this, &Notifier::onFeedsUpdated);
   // Everything was read, maybe on another device: nothing new anymore.
   connect(reader->feedsModel(), &FeedsModel::messageCountsChanged, this, [this](int unread) {
+    m_unread = unread;
     if (unread == 0) {
-      clearNews();
+      m_news = 0;
     }
+    updateIcon();
   });
   connect(m_prefs, &QQmlPropertyMap::valueChanged, this, [this](const QString& key) {
-    if (key == QLatin1String("trayIcon") || key == QLatin1String("trayColor")) {
+    if (key == QLatin1String("trayMode") || key == QLatin1String("trayColor")) {
       if (m_icon != nullptr) {
         m_icon->setIcon(trayImage(m_prefs->value(QStringLiteral("trayColor")).toString()));
       }
@@ -123,6 +125,7 @@ Notifier::~Notifier() {
 
 void Notifier::setWindow(QQuickWindow* window) {
   m_window = window;
+  qApp->feedReader()->feedsModel()->notifyWithCounts();
   connect(window, &QWindow::activeChanged, this, [this]() {
     if (inUse()) {
       clearNews();
@@ -265,7 +268,8 @@ void Notifier::test() {
 // ---- New articles
 
 bool Notifier::inUse() const {
-  return m_window != nullptr && m_window->isVisible() && m_window->isActive();
+  // Any window of Kazette counts, such as the one with the suggested feeds.
+  return m_window != nullptr && m_window->isVisible() && QGuiApplication::focusWindow() != nullptr;
 }
 
 void Notifier::onFeedsUpdated(const FeedDownloadResults& results) {
@@ -396,7 +400,9 @@ bool Notifier::iconVisible() const {
 }
 
 void Notifier::updateIcon() {
-  const bool wanted = m_news > 0 && m_prefs->value(QStringLiteral("trayIcon")).toBool();
+  const QString mode = m_prefs->value(QStringLiteral("trayMode")).toString();
+  const int count = mode == QLatin1String("new") ? m_news : mode == QLatin1String("unread") ? m_unread : 0;
+  const bool wanted = count > 0;
 
   if (wanted == iconVisible() && !wanted) {
     return;
@@ -419,7 +425,8 @@ void Notifier::updateIcon() {
     });
   }
   if (wanted) {
-    m_icon->setToolTip(QStringLiteral(APP_NAME " — ") + tr("%n new articles", nullptr, m_news));
+    m_icon->setToolTip(QStringLiteral(APP_NAME " — ") +
+                       (mode == QLatin1String("new") ? tr("%n new articles", nullptr, count) : tr("%n unread", nullptr, count)));
   }
   m_icon->setVisible(wanted);
   emit iconVisibleChanged();

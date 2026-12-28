@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>Zurück (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>Feeds entdecken</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>Für diesen Artikel ist kein Volltext verfügbar</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>Von %1 abgemeldet</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>Beenden</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n ungelesen</numerusform><numerusform>%n ungelesen</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>Volltext abrufen (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>Bei %1 angemeldet</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>Abonniert? Bei %1 anmelden</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>Leertaste: lesen und weiter zum nächsten   ·   F1: Tastenkürzel</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>Erneut anmelden…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>Von %1 abmelden</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>Systemabschnitt der Kontrollleiste</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>Symbol anzeigen, wenn es neue Artikel gibt</translation>
+        <source>Show an icon</source>
+        <translation>Symbol anzeigen</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>Solange es ungelesene Artikel gibt</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>Wenn neue Artikel eintreffen</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>Schwarz</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>Websites mit Abonnement</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>Öffnen Sie einen Artikel und klicken Sie auf das Schloss, um sich bei der Website anzumelden. Danach wird der vollständige Text ihrer Artikel automatisch angezeigt.</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Abmelden</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>Label</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>Bei %1 anmelden</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Vorherige Seite</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stopp</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Neu laden</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>Melden Sie sich wie gewohnt an und bestätigen Sie dann. Kazette behält die Sitzung, nicht Ihr Passwort.</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>Ich bin angemeldet</translation>
     </message>
 </context>
 <context>

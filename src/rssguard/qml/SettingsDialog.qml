@@ -82,18 +82,47 @@ Kirigami.Dialog {
         }
 
         Kirigami.Heading { text: qsTr("System tray"); level: 4; Layout.topMargin: 14 }
-        QQC2.Switch { id: tray; text: qsTr("Show an icon when there are new articles"); checked: front.prefs.trayIcon; onToggled: front.prefs.trayIcon = checked }
         RowLayout {
-            Layout.leftMargin: 26
-            enabled: tray.checked
+            QQC2.Label { text: qsTr("Show an icon"); Layout.fillWidth: true }
+            QQC2.ComboBox {
+                id: tray
+                Layout.preferredWidth: 260
+                textRole: "t"
+                valueRole: "v"
+                model: [{ t: qsTr("While there are unread articles"), v: "unread" }, { t: qsTr("When new articles arrive"), v: "new" }, { t: qsTr("Never"), v: "never" }]
+                Component.onCompleted: currentIndex = Math.max(0, indexOfValue(front.prefs.trayMode))
+                onActivated: front.prefs.trayMode = currentValue
+            }
+        }
+        RowLayout {
+            enabled: front.prefs.trayMode !== "never"
             opacity: enabled ? 1 : 0.5
             QQC2.Label { text: qsTr("Icon color"); Layout.fillWidth: true }
             QQC2.ComboBox {
+                Layout.preferredWidth: 260
                 textRole: "t"
                 valueRole: "v"
                 model: [{ t: qsTr("Automatic"), v: "auto" }, { t: qsTr("White"), v: "white" }, { t: qsTr("Black"), v: "black" }]
                 Component.onCompleted: currentIndex = Math.max(0, indexOfValue(front.prefs.trayColor))
                 onActivated: front.prefs.trayColor = currentValue
+            }
+        }
+
+        Kirigami.Heading { text: qsTr("Sites with a subscription"); level: 4; Layout.topMargin: 14 }
+        QQC2.Label {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+            font.pixelSize: 12
+            opacity: 0.65
+            text: qsTr("Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.")
+        }
+        Repeater {
+            model: front.prefs.sites
+            delegate: RowLayout {
+                required property string modelData
+                Layout.fillWidth: true
+                QQC2.Label { text: parent.modelData; Layout.fillWidth: true; elide: Text.ElideRight }
+                QQC2.Button { text: qsTr("Sign out"); onClicked: front.disconnectSite(parent.modelData) }
             }
         }
 

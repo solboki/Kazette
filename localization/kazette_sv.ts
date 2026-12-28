@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>Tillbaka (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>Upptäck flöden</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>Fulltext är inte tillgänglig för den här artikeln</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>Utloggad från %1</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>Avsluta</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n oläst</numerusform><numerusform>%n olästa</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>Hämta fulltext (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>Inloggad på %1</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>Prenumerant? Logga in på %1</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>Blanksteg: läs och gå till nästa   ·   F1: snabbtangenter</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>Logga in igen…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>Logga ut från %1</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>Systembricka</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>Visa en ikon när det finns nya artiklar</translation>
+        <source>Show an icon</source>
+        <translation>Visa en ikon</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>Så länge det finns olästa artiklar</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>När det kommer nya artiklar</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>Svart</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>Webbplatser med prenumeration</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>Öppna en artikel och klicka på hänglåset för att logga in på dess webbplats. Därefter visas artiklarnas fullständiga text automatiskt.</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Logga ut</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>Etiketter</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>Logga in på %1</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Föregående sida</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stoppa</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Läs in igen</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>Logga in som vanligt och bekräfta sedan. Kazette sparar sessionen, inte ditt lösenord.</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>Jag är inloggad</translation>
     </message>
 </context>
 <context>

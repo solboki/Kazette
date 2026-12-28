@@ -16,6 +16,7 @@ Rectangle {
     signal next()
     signal toggleFocusMode()
     signal back()
+    signal signInRequested()
 
     Kirigami.Theme.colorSet: Kirigami.Theme.View
     Kirigami.Theme.inherit: false
@@ -114,6 +115,14 @@ Rectangle {
                 active: front.article.full === true
                 tip: front.article.full ? qsTr("Back to the feed content (T)") : qsTr("Get the full text (T)")
                 onClicked: front.toggleFullText()
+            }
+            IconButton {
+                id: siteButton
+                visible: root.hasLink
+                icon.name: front.article.connected ? "object-unlocked" : "object-locked"
+                active: front.article.connected === true
+                tip: front.article.connected ? qsTr("Signed in to %1").arg(front.article.site) : qsTr("Subscriber? Sign in to %1").arg(front.article.site ?? "")
+                onClicked: front.article.connected ? siteMenu.popup(this, 0, height + 4) : root.signInRequested()
             }
             IconButton {
                 icon.name: front.article.isStarred ? "starred-symbolic" : "non-starred-symbolic"
@@ -233,6 +242,12 @@ Rectangle {
         QQC2.Label { Layout.alignment: Qt.AlignHCenter; text: qsTr("Choose an article") }
         QQC2.Label { Layout.alignment: Qt.AlignHCenter; visible: front.articles.unread > 0; text: qsTr("%n unread", "", front.articles.unread); font.weight: Font.Bold }
         QQC2.Label { Layout.alignment: Qt.AlignHCenter; text: qsTr("Space: read and go to the next one   ·   F1: shortcuts"); font.pixelSize: 12 }
+    }
+
+    QQC2.Menu {
+        id: siteMenu
+        QQC2.MenuItem { text: qsTr("Sign in again…"); icon.name: "object-unlocked"; onTriggered: root.signInRequested() }
+        QQC2.MenuItem { text: qsTr("Sign out of %1").arg(front.article.site ?? ""); icon.name: "object-locked"; onTriggered: front.disconnectSite(front.article.site) }
     }
 
     QQC2.Menu {

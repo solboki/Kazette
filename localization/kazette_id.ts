@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>Kembali (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>Temukan feed</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>Teks lengkap tidak tersedia untuk artikel ini</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>Sudah keluar dari %1</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>Keluar</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n belum dibaca</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>Ambil teks lengkap (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>Sudah masuk ke %1</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>Pelanggan? Masuk ke %1</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>Spasi: baca dan lanjut ke berikutnya   ·   F1: pintasan</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>Masuk lagi…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>Keluar dari %1</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>Baki sistem</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>Tampilkan ikon saat ada artikel baru</translation>
+        <source>Show an icon</source>
+        <translation>Tampilkan ikon</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>Selama ada artikel yang belum dibaca</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>Saat artikel baru tiba</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>Hitam</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>Situs berlangganan</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>Buka artikel lalu klik gembok untuk masuk ke situsnya. Setelah itu, teks lengkap artikelnya ditampilkan secara otomatis.</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Keluar</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>Label</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>Masuk ke %1</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Halaman sebelumnya</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Hentikan</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Muat ulang</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>Masuk seperti biasa, lalu konfirmasi. Kazette menyimpan sesi, bukan kata sandi Anda.</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>Saya sudah masuk</translation>
     </message>
 </context>
 <context>

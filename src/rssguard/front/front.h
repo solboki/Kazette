@@ -107,6 +107,12 @@ class Front : public QObject {
     Q_INVOKABLE void toggleFullText();
     Q_INVOKABLE void toggleAlwaysFullText();
 
+    // Sites where the user signed in: their articles are always read in full, with that session.
+    Q_INVOKABLE QString siteOf(const QString& url) const;
+    Q_INVOKABLE void connectSite(const QString& url);
+    Q_INVOKABLE void disconnectSite(const QString& site);
+    Q_INVOKABLE void pageLoaded(int id, const QString& html);
+
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void refreshItem(const QString& key);
     Q_INVOKABLE void stopRefresh();
@@ -136,6 +142,7 @@ class Front : public QObject {
     void progressChanged();
     void engineSettingsChanged();
     void notify(const QString& text, bool can_undo);
+    void pageWanted(int id, const QString& url);
     // The account has no feed yet.
     void discoverSuggested();
 
@@ -151,6 +158,9 @@ class Front : public QObject {
     void refreshArticleState();
     void render();
     void fetchFull();
+    void extract(int id, const QUrl& url, const QString& html);
+    bool isConnected(const QString& url) const;
+    void setSites(QStringList sites);
     QString pageFor(const CleanArticle& article) const;
     QString fullTextKey() const;
     void pushStates();
@@ -176,6 +186,7 @@ class Front : public QObject {
     QString m_readerStyle;
     int m_revision = 0;
     QHash<int, QString> m_fullTexts;
+    QHash<int, QUrl> m_pages;
     bool m_showFull = false;
     bool m_loadingFull = false;
     QList<int> m_undoIds;

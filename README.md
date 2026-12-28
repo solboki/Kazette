@@ -10,12 +10,13 @@ Lecteur de flux RSS pour KDE Plasma, avec synchronisation Nextcloud News : une i
 
 - Trois colonnes (flux, articles, lecture), qui passent à deux puis à une quand la fenêtre rétrécit.
 - Lecture sans scripts ni pixels espions, texte complet récupéré sur le site, bascule vers la page web.
+- Sites avec abonnement : on se connecte une fois (cadenas), puis les articles s'affichent en entier. Seule la session est gardée, jamais le mot de passe.
 - Couleurs du thème Plasma, clair ou sombre.
 - Tout au clavier : `J`/`K`, `Espace`, `S`, `M`… et `F1` pour la liste.
 - Flux et dossiers avec du nouveau mis en relief, avec leur nombre d'articles non lus.
 - Tous les services de RSS Guard : flux locaux sans compte, Nextcloud News, Google Reader API (FreshRSS, Miniflux, Inoreader, The Old Reader, BazQux, Reedah…), Tiny Tiny RSS, Feedly, Gmail, Google Agenda et XMPP.
 - Pages « Découvrir » : près de 700 flux proposés par centres d'intérêt et par langue, abonnement en un clic.
-- Notifications du bureau et son au choix pour les nouveaux articles ; icône monochrome, blanche ou noire, dans la zone de notification seulement quand il y a du nouveau.
+- Notifications du bureau et son au choix pour les nouveaux articles ; icône monochrome, blanche ou noire, dans la zone de notification tant qu'il y a des non-lus (réglable).
 - Interface en 23 langues, celles de RSS Guard : langue du système par défaut, modifiable dans les réglages.
 
 ## Installation

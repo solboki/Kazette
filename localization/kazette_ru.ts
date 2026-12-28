@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>Назад (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>Подбор каналов</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>Полный текст этой статьи недоступен</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>Выполнен выход с %1</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>Выход</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n непрочитанная</numerusform><numerusform>%n непрочитанные</numerusform><numerusform>%n непрочитанных</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>Получить полный текст (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>Выполнен вход на %1</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>Есть подписка? Войти на %1</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>Пробел: читать и перейти к следующей   ·   F1: комбинации клавиш</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>Войти снова…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>Выйти с %1</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>Системный лоток</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>Показывать значок при наличии новых статей</translation>
+        <source>Show an icon</source>
+        <translation>Показывать значок</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>Пока есть непрочитанные статьи</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>При появлении новых статей</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>Чёрный</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>Сайты с подпиской</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>Откройте статью и нажмите на замок, чтобы войти на её сайт. После этого полный текст статей сайта показывается автоматически.</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Выйти</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>Метки</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>Войти на %1</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Предыдущая страница</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Остановить</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Обновить</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>Войдите как обычно, затем подтвердите. Kazette хранит сеанс, а не пароль.</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>Вход выполнен</translation>
     </message>
 </context>
 <context>

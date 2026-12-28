@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>Geri (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>Akış keşfet</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>Bu makalenin tam metni kullanılamıyor</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>%1 oturumu kapatıldı</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>Çık</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n okunmamış</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>Tam metni al (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>%1 sitesinde oturum açık</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>Abone misiniz? %1 sitesinde oturum açın</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>Boşluk: oku ve sonrakine geç   ·   F1: kısayollar</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>Yeniden oturum aç…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>%1 oturumunu kapat</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>Sistem tepsisi</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>Yeni makaleler olduğunda simge göster</translation>
+        <source>Show an icon</source>
+        <translation>Simge göster</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>Okunmamış makaleler olduğu sürece</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>Yeni makaleler geldiğinde</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>Siyah</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>Abonelik gerektiren siteler</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>Bir makale açın ve sitesinde oturum açmak için asma kilide tıklayın. Ardından makalelerinin tam metni otomatik olarak gösterilir.</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Oturumu kapat</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>Etiketler</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>%1 sitesinde oturum aç</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Önceki sayfa</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Durdur</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Yeniden yükle</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>Her zamanki gibi oturum açın, sonra onaylayın. Kazette parolanızı değil, oturumu saklar.</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>Oturum açtım</translation>
     </message>
 </context>
 <context>

@@ -3,41 +3,44 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 
-// Suggested feeds, by language and interest.
-Rectangle {
+// Suggested feeds, by language and interest, in a window of their own: closing it leaves Kazette open.
+QQC2.ApplicationWindow {
     id: page
-    property bool shown: false
     property var sections: []
     property string language
     readonly property var chosen: front.prefs.interests
-    signal closed()
 
-    visible: opacity > 0
-    opacity: shown ? 1 : 0
-    Behavior on opacity { NumberAnimation { duration: 140 } }
+    title: qsTr("Discover feeds") + " — Kazette"
+    width: 1120
+    height: 780
+    minimumWidth: 420
+    minimumHeight: 400
+    visible: false
+    transientParent: null
     Kirigami.Theme.colorSet: Kirigami.Theme.View
     Kirigami.Theme.inherit: false
     color: Kirigami.Theme.backgroundColor
 
     function open() {
+        if (visible) { raise(); requestActivate(); return }
         folder.model = front.folders()
         folder.currentIndex = 0
         language = front.prefs.discoverLanguage || front.discovery.defaultLanguage()
         languages.currentIndex = languages.indexOfValue(language)
         front.discovery.findSubscribed()
         fill()
-        shown = true
-        forceActiveFocus()
+        show()
+        raise()
+        requestActivate()
     }
-    function close() { shown = false; closed() }
     function fill() { sections = front.discovery.sections(language, chosen); flick.contentY = 0 }
     function toggle(code) {
         front.prefs.interests = chosen.includes(code) ? chosen.filter(c => c !== code) : chosen.concat([code])
         fill()
     }
 
-    // Nothing behind the page may react.
-    MouseArea { anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.AllButtons; onWheel: event => event.accepted = true }
+    Shortcut { sequences: ["Escape", StandardKey.Close]; onActivated: page.close() }
+    Shortcut { sequences: [StandardKey.Quit]; onActivated: front.quit() }
 
     Flickable {
         id: flick
@@ -53,11 +56,7 @@ Rectangle {
             width: Math.min(1080, flick.width - 40)
             spacing: 14
 
-            RowLayout {
-                spacing: 10
-                IconButton { icon.name: "go-previous"; tip: qsTr("Back (Esc)"); onClicked: page.close() }
-                QQC2.Label { Layout.fillWidth: true; text: qsTr("Discover feeds"); font.pixelSize: 24; font.weight: Font.Bold; elide: Text.ElideRight }
-            }
+            QQC2.Label { Layout.fillWidth: true; text: qsTr("Discover feeds"); font.pixelSize: 24; font.weight: Font.Bold; elide: Text.ElideRight }
             QQC2.Label {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap

@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>Terug (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>Feeds ontdekken</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>Volledige tekst niet beschikbaar voor dit artikel</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>Afgemeld bij %1</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>Afsluiten</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n ongelezen</numerusform><numerusform>%n ongelezen</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>Volledige tekst ophalen (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>Aangemeld bij %1</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>Abonnee? Aanmelden bij %1</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>Spatie: lezen en naar het volgende gaan   ·   F1: sneltoetsen</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>Opnieuw aanmelden…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>Afmelden bij %1</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>Systeemvak</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>Pictogram tonen wanneer er nieuwe artikelen zijn</translation>
+        <source>Show an icon</source>
+        <translation>Pictogram tonen</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>Zolang er ongelezen artikelen zijn</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>Wanneer er nieuwe artikelen zijn</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>Zwart</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>Websites met abonnement</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>Open een artikel en klik op het hangslot om u bij de website aan te melden. De volledige tekst van de artikelen wordt daarna automatisch getoond.</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Afmelden</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>Labels</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>Aanmelden bij %1</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Vorige pagina</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stoppen</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Herladen</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>Meld u aan zoals gewoonlijk en bevestig daarna. Kazette bewaart de sessie, niet uw wachtwoord.</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>Ik ben aangemeld</translation>
     </message>
 </context>
 <context>

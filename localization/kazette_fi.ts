@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>Takaisin (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>Löydä syötteitä</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>Koko teksti ei ole saatavilla tälle artikkelille</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>Kirjauduttu ulos sivustolta %1</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>Lopeta</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n lukematon</numerusform><numerusform>%n lukematonta</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>Nouda koko teksti (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>Kirjautunut sivustolle %1</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>Oletko tilaaja? Kirjaudu sivustolle %1</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>Välilyönti: lue ja siirry seuraavaan   ·   F1: pikanäppäimet</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>Kirjaudu uudelleen…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>Kirjaudu ulos sivustolta %1</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>Ilmoitusalue</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>Näytä kuvake, kun uusia artikkeleita on</translation>
+        <source>Show an icon</source>
+        <translation>Näytä kuvake</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>Kun lukemattomia artikkeleita on</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>Kun uusia artikkeleita saapuu</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>Musta</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>Tilausta vaativat sivustot</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>Avaa artikkeli ja napsauta lukkoa kirjautuaksesi sen sivustolle. Sen jälkeen artikkelien koko teksti näytetään automaattisesti.</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Kirjaudu ulos</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>Tunnisteet</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>Kirjaudu sivustolle %1</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Edellinen sivu</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Pysäytä</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Lataa uudelleen</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>Kirjaudu tavalliseen tapaan ja vahvista sitten. Kazette säilyttää istunnon, ei salasanaasi.</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>Olen kirjautunut</translation>
     </message>
 </context>
 <context>

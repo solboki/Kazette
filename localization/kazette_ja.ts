@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>戻る (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>フィードを探す</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>この記事の全文は取得できません</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>%1 からサインアウトしました</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>終了</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>未読 %n 件</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>全文を取得 (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>%1 にサインイン済み</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>購読者の方は %1 にサインイン</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>Space: 読んで次の記事へ   ·   F1: ショートカット</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>もう一度サインイン…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>%1 からサインアウト</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>システムトレイ</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>新着記事があるときにアイコンを表示</translation>
+        <source>Show an icon</source>
+        <translation>アイコンを表示</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>未読の記事がある間</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>新しい記事が届いたとき</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>黒</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>購読が必要なサイト</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>記事を開き、錠前のアイコンをクリックしてそのサイトにサインインします。以後、そのサイトの記事は全文が自動的に表示されます。</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>サインアウト</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>ラベル</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>%1 にサインイン</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>前のページ</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>再読み込み</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>いつもどおりサインインしてから確定してください。Kazette が保存するのはセッションで、パスワードではありません。</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>サインインしました</translation>
     </message>
 </context>
 <context>

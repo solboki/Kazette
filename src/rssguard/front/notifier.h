@@ -78,6 +78,7 @@ class Notifier : public QObject {
     QSystemTrayIcon* m_icon = nullptr;
     QMenu* m_menu = nullptr;
     int m_news = 0;
+    int m_unread = 0;
     uint m_popupId = 0;
     std::function<void()> m_popupAction;
 };

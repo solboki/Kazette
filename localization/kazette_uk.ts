@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>Назад (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>Знайти стрічки</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>Повний текст цієї статті недоступний</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>Виконано вихід з %1</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>Вийти</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n непрочитана</numerusform><numerusform>%n непрочитані</numerusform><numerusform>%n непрочитаних</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>Отримати повний текст (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>Виконано вхід на %1</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>Маєте передплату? Увійти на %1</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>Пробіл: читати й перейти до наступної   ·   F1: скорочення</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>Увійти знову…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>Вийти з %1</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>Системний лоток</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>Показувати піктограму, коли є нові статті</translation>
+        <source>Show an icon</source>
+        <translation>Показувати значок</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>Поки є непрочитані статті</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>Коли надходять нові статті</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>Чорний</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>Сайти з передплатою</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>Відкрийте статтю й натисніть на замок, щоб увійти на її сайт. Після цього повний текст статей сайту показується автоматично.</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Вийти</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>Мітки</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>Увійти на %1</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Попередня сторінка</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Зупинити</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Оновити</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>Увійдіть як зазвичай, а потім підтвердьте. Kazette зберігає сеанс, а не пароль.</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>Вхід виконано</translation>
     </message>
 </context>
 <context>

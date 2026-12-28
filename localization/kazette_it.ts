@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>Indietro (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>Scopri fonti</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>Testo completo non disponibile per questo articolo</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>Disconnesso da %1</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>Esci</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n non letto</numerusform><numerusform>%n non letti</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>Recupera il testo completo (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>Accesso effettuato a %1</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>Hai un abbonamento? Accedi a %1</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>Spazio: leggi e passa al successivo   ·   F1: scorciatoie</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>Accedi di nuovo…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>Esci da %1</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>Vassoio di sistema</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>Mostra un'icona quando ci sono nuovi articoli</translation>
+        <source>Show an icon</source>
+        <translation>Mostra un'icona</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>Finché ci sono articoli non letti</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>All'arrivo di nuovi articoli</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>Nero</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>Siti con abbonamento</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>Apri un articolo e fai clic sul lucchetto per accedere al suo sito. Il testo completo dei suoi articoli viene poi mostrato automaticamente.</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Esci</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>Etichette</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>Accedi a %1</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>Pagina precedente</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ferma</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Ricarica</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>Accedi come al solito, poi conferma. Kazette conserva la sessione, non la password.</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>Ho effettuato l'accesso</translation>
     </message>
 </context>
 <context>

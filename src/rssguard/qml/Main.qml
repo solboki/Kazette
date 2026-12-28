@@ -13,7 +13,7 @@ QQC2.ApplicationWindow {
     readonly property bool sidebarDocked: !medium && front.prefs.sidebarVisible && !focusMode
     readonly property bool typing: activeFocusItem instanceof TextInput || activeFocusItem instanceof TextEdit
     readonly property bool dialogOpen: addFeed.visible || addAccount.visible || settings.visible || keys.visible || about.visible
-    readonly property bool canUseKeys: front.hasAccounts && !typing && !dialogOpen && !reader.webMode && !discover.shown
+    readonly property bool canUseKeys: front.hasAccounts && !typing && !dialogOpen && !reader.webMode
 
     width: front.prefs.windowWidth
     height: front.prefs.windowHeight
@@ -25,7 +25,7 @@ QQC2.ApplicationWindow {
     color: Kirigami.Theme.backgroundColor
 
     // Hidden before the first account, nothing would ever bring the window back to mind.
-    onClosing: if (!front.hasAccounts || !front.hidesOnClose()) front.quit()
+    onClosing: { discover.close(); signIn.close(); if (!front.hasAccounts || !front.hidesOnClose()) front.quit() }
     onVisibilityChanged: state => { if (state === Window.Maximized || state === Window.Windowed) front.prefs.maximized = state === Window.Maximized }
     onWidthChanged: saver.restart()
     onHeightChanged: saver.restart()
@@ -91,6 +91,7 @@ QQC2.ApplicationWindow {
             onNext: pane.step(1)
             onToggleFocusMode: window.focusMode = !window.focusMode
             onBack: window.reading = false
+            onSignInRequested: signIn.open(front.article.url)
         }
 
         ColumnGrip {
@@ -107,7 +108,9 @@ QQC2.ApplicationWindow {
 
     Welcome { id: welcome; anchors.fill: parent; visible: !front.hasAccounts }
 
-    Discover { id: discover; z: 5; anchors.fill: parent; onClosed: pane.view.forceActiveFocus() }
+    Discover { id: discover }
+    SignIn { id: signIn }
+    PageFetcher { id: fetcher }
 
     // Short message, with a way back when it makes sense.
     Rectangle {
@@ -198,8 +201,8 @@ QQC2.ApplicationWindow {
     Key { sequence: "D"; onActivated: { window.drawerOpen = false; discover.open() } }
     Key { sequence: "Shift+A"; onActivated: front.markListRead() }
     Shortcut { sequence: "Escape"; enabled: !window.dialogOpen && !window.typing
-        onActivated: { if (discover.shown) discover.close(); else if (window.drawerOpen) window.drawerOpen = false; else if (reader.webMode) reader.webMode = false; else if (window.focusMode) window.focusMode = false; else window.reading = false } }
-    Shortcut { sequences: [StandardKey.Find]; enabled: front.hasAccounts && !discover.shown && !window.dialogOpen; onActivated: { window.focusMode = false; window.reading = false; pane.focusSearch() } }
+        onActivated: { if (window.drawerOpen) window.drawerOpen = false; else if (reader.webMode) reader.webMode = false; else if (window.focusMode) window.focusMode = false; else window.reading = false } }
+    Shortcut { sequences: [StandardKey.Find]; enabled: front.hasAccounts && !window.dialogOpen; onActivated: { window.focusMode = false; window.reading = false; pane.focusSearch() } }
     Shortcut { sequences: [StandardKey.Refresh]; enabled: front.hasAccounts; onActivated: front.refresh() }
     Shortcut { sequences: [StandardKey.New]; enabled: front.hasAccounts && !window.dialogOpen; onActivated: addFeed.open() }
     Shortcut { sequences: [StandardKey.Quit]; onActivated: front.quit() }

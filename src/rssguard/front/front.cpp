@@ -14,6 +14,7 @@
 #include <librssguard/gui/dialogs/formmain.h>
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/feedreader.h>
+#include <librssguard/miscellaneous/iofactory.h>
 #include <librssguard/miscellaneous/localization.h>
 #include <librssguard/miscellaneous/mutex.h>
 #include <librssguard/miscellaneous/settings.h>
@@ -29,8 +30,12 @@
 #include <QDialog>
 #include <QFile>
 #include <QGuiApplication>
+#include <QHostAddress>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLocale>
 #include <QNetworkAccessManager>
+#include <QNetworkCookie>
 #include <QNetworkDiskCache>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -41,7 +46,6 @@
 #include <QQuickWindow>
 #if defined(KAZETTE_TESTS)
 #include <QDialogButtonBox>
-#include <QJsonDocument>
 #include <QPushButton>
 #include <QKeySequence>
 #include <QQmlExpression>
@@ -49,6 +53,7 @@
 #endif
 #include <QStandardPaths>
 #include <QThreadPool>
+#include <QWebEngineCookieStore>
 #include <QWebEngineUrlScheme>
 #include <QWindow>
 
@@ -232,6 +237,8 @@ Front::Front(QObject* parent)
   m_readerProfile->installUrlSchemeHandler(ReaderScheme::NAME, m_scheme);
   m_webProfile->setStorageName(QStringLiteral("kazette-web"));
   m_webProfile->setOffTheRecord(false);
+  // Sessions of sites with a subscription last as long as the site allows.
+  m_webProfile->setPersistentCookiesPolicy(QQuickWebEngineProfile::ForcePersistentCookies);
 
   auto* reader = qApp->feedReader();
   auto* feeds = reader->feedsModel();
@@ -307,7 +314,8 @@ void Front::setupPrefs() {
                                 {"windowHeight", 840},
                                 {"maximized", false},
                                 {"background", true},
-                                {"trayIcon", true},
+                                {"trayMode", "unread"},
+                                {"sites", QStringList()},
                                 {"trayColor", "auto"},
                                 {"interests", QStringList()},
                                 {"discoverLanguage", QString()},
@@ -499,7 +507,8 @@ void Front::openRow(int row) {
 
   if (!same) {
     m_loadingFull = false;
-    m_showFull = m_prefs->value(QStringLiteral("alwaysFull")).toStringList().contains(fullTextKey());
+    m_showFull = m_prefs->value(QStringLiteral("alwaysFull")).toStringList().contains(fullTextKey()) ||
+                 isConnected(m_message.m_url);
     render();
 
     if (m_showFull && !m_fullTexts.contains(m_articleId)) {
@@ -539,6 +548,8 @@ void Front::render() {
   m_article = {{"id", m_articleId},
                {"title", title.isEmpty() ? tr("Untitled") : title},
                {"url", m_message.m_url},
+               {"site", siteOf(m_message.m_url)},
+               {"connected", isConnected(m_message.m_url)},
                {"feedTitle", m_message.m_feedTitle},
                {"isRead", m_message.m_isRead},
                {"isStarred", m_message.m_isImportant},
@@ -632,13 +643,43 @@ void Front::fetchFull() {
   m_loadingFull = true;
   emit articleChanged();
 
+  if (isConnected(m_message.m_url)) {
+    // The page is loaded with the session of the user, see PageFetcher.qml.
+    m_pages.insert(id, url);
+    emit pageWanted(id, url.toString());
+  }
+  else {
+    extract(id, url, {});
+  }
+}
+
+void Front::pageLoaded(int id, const QString& html) {
+  if (const QUrl url = m_pages.take(id); url.isValid()) {
+    // Without the page, the public version is better than nothing.
+    extract(id, url, html);
+  }
+}
+
+void Front::extract(int id, const QUrl& url, const QString& html) {
   QPointer<Front> self(this);
 
-  QThreadPool::globalInstance()->start([self, id, url]() {
+  QThreadPool::globalInstance()->start([self, id, url, html]() {
     QString text, error;
 
     try {
-      text = FeedReader::getFullArticle(nullptr, url, ArticleFetchFormat::ReadableHtml);
+      if (html.isEmpty()) {
+        text = FeedReader::getFullArticle(nullptr, url, ArticleFetchFormat::ReadableHtml);
+      }
+      else {
+        text = IOFactory::startProcessGetOutput(QCoreApplication::applicationDirPath() +
+                                                  QStringLiteral("/rssguard-article-extractor"),
+                                                {QStringLiteral("--format=html"), url.toString()},
+                                                QString::fromUtf8(QJsonDocument(QJsonObject{{"html", html}}).toJson()))
+                 .trimmed();
+        if (text.isEmpty()) {
+          throw ApplicationException(tr("Full text not available for this article"));
+        }
+      }
     }
     catch (...) {
       error = errorText(std::current_exception());
@@ -668,6 +709,84 @@ void Front::fetchFull() {
       },
       Qt::QueuedConnection);
   });
+}
+
+// ---- Sites with a subscription
+
+QString Front::siteOf(const QString& url) const {
+  const QString host = QUrl(url).host().toLower();
+  const QStringList parts = host.split(QLatin1Char('.'), Qt::SkipEmptyParts);
+
+  if (parts.size() <= 2 || !QHostAddress(host).isNull()) {
+    return host;
+  }
+
+  // "www.lemonde.fr" -> "lemonde.fr", "www.bbc.co.uk" -> "bbc.co.uk"
+  static const QSet<QString> second_level = {QStringLiteral("co"), QStringLiteral("com"), QStringLiteral("org"),
+                                             QStringLiteral("net"), QStringLiteral("gov"), QStringLiteral("gouv"),
+                                             QStringLiteral("edu"), QStringLiteral("ac"), QStringLiteral("or"),
+                                             QStringLiteral("ne"), QStringLiteral("go")};
+  const bool deep = parts.last().size() == 2 && second_level.contains(parts.at(parts.size() - 2));
+
+  return parts.mid(parts.size() - (deep ? 3 : 2)).join(QLatin1Char('.'));
+}
+
+bool Front::isConnected(const QString& url) const {
+  const QString site = siteOf(url);
+
+  return !site.isEmpty() && m_prefs->value(QStringLiteral("sites")).toStringList().contains(site);
+}
+
+void Front::setSites(QStringList sites) {
+  sites.sort();
+  m_prefs->insert(QStringLiteral("sites"), sites);
+  // Changes made from C++ are not announced by the map.
+  qApp->settings()->setValue(QString::fromLatin1(GROUP_NAME), QStringLiteral("sites"), sites);
+  m_fullTexts.clear();
+  m_pages.clear();
+  m_loadingFull = false;
+
+  if (m_articleId != 0) {
+    m_showFull = isConnected(m_message.m_url);
+    render();
+    if (m_showFull) {
+      fetchFull();
+    }
+  }
+}
+
+void Front::connectSite(const QString& url) {
+  QStringList sites = m_prefs->value(QStringLiteral("sites")).toStringList();
+  const QString site = siteOf(url);
+
+  if (!site.isEmpty() && !sites.contains(site)) {
+    sites << site;
+  }
+  setSites(sites);
+}
+
+void Front::disconnectSite(const QString& site) {
+  QStringList sites = m_prefs->value(QStringLiteral("sites")).toStringList();
+  QWebEngineCookieStore* store = m_webProfile->cookieStore();
+  auto* listener = new QObject(this);
+
+  // The store lists its cookies one by one.
+  connect(store, &QWebEngineCookieStore::cookieAdded, listener, [store, site](const QNetworkCookie& cookie) {
+    QString domain = cookie.domain().toLower();
+
+    if (domain.startsWith(QLatin1Char('.'))) {
+      domain = domain.mid(1);
+    }
+    if (domain == site || domain.endsWith(QLatin1Char('.') + site)) {
+      store->deleteCookie(cookie);
+    }
+  });
+  store->loadAllCookies();
+  QTimer::singleShot(3000, listener, &QObject::deleteLater);
+
+  sites.removeAll(site);
+  setSites(sites);
+  emit notify(tr("Signed out of %1").arg(site), false);
 }
 
 void Front::toggleFullText() {

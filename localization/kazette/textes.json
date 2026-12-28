@@ -196,11 +196,6 @@ false
 ],
 [
 "Discover",
-"Back (Esc)",
-false
-],
-[
-"Discover",
 "Discover feeds",
 false
 ],
@@ -332,6 +327,11 @@ false
 [
 "Front",
 "Full text not available for this article",
+false
+],
+[
+"Front",
+"Signed out of %1",
 false
 ],
 [
@@ -645,6 +645,11 @@ false
 false
 ],
 [
+"Notifier",
+"%n unread",
+true
+],
+[
 "Reader",
 "Back to the list",
 false
@@ -682,6 +687,16 @@ false
 [
 "Reader",
 "Get the full text (T)",
+false
+],
+[
+"Reader",
+"Signed in to %1",
+false
+],
+[
+"Reader",
+"Subscriber? Sign in to %1",
 false
 ],
 [
@@ -732,6 +747,16 @@ false
 [
 "Reader",
 "Space: read and go to the next one   ·   F1: shortcuts",
+false
+],
+[
+"Reader",
+"Sign in again…",
+false
+],
+[
+"Reader",
+"Sign out of %1",
 false
 ],
 [
@@ -946,7 +971,17 @@ false
 ],
 [
 "SettingsDialog",
-"Show an icon when there are new articles",
+"Show an icon",
+false
+],
+[
+"SettingsDialog",
+"While there are unread articles",
+false
+],
+[
+"SettingsDialog",
+"When new articles arrive",
 false
 ],
 [
@@ -962,6 +997,21 @@ false
 [
 "SettingsDialog",
 "Black",
+false
+],
+[
+"SettingsDialog",
+"Sites with a subscription",
+false
+],
+[
+"SettingsDialog",
+"Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.",
+false
+],
+[
+"SettingsDialog",
+"Sign out",
 false
 ],
 [
@@ -1177,6 +1227,36 @@ false
 [
 "SidebarModel",
 "Labels",
+false
+],
+[
+"SignIn",
+"Sign in to %1",
+false
+],
+[
+"SignIn",
+"Previous page",
+false
+],
+[
+"SignIn",
+"Stop",
+false
+],
+[
+"SignIn",
+"Reload",
+false
+],
+[
+"SignIn",
+"Sign in as usual, then confirm. Kazette keeps the session, not your password.",
+false
+],
+[
+"SignIn",
+"I am signed in",
 false
 ],
 [

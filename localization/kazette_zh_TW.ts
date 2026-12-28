@@ -175,10 +175,6 @@
 <context>
     <name>Discover</name>
     <message>
-        <source>Back (Esc)</source>
-        <translation>返回 (Esc)</translation>
-    </message>
-    <message>
         <source>Discover feeds</source>
         <translation>探索文源</translation>
     </message>
@@ -291,6 +287,10 @@
     <message>
         <source>Full text not available for this article</source>
         <translation>無法取得此文章的全文</translation>
+    </message>
+    <message>
+        <source>Signed out of %1</source>
+        <translation>已登出 %1</translation>
     </message>
     <message numerus="yes">
         <source>%n articles marked as read</source>
@@ -555,6 +555,10 @@
         <source>Quit</source>
         <translation>離開</translation>
     </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n 篇未讀</numerusform></translation>
+    </message>
 </context>
 <context>
     <name>Reader</name>
@@ -589,6 +593,14 @@
     <message>
         <source>Get the full text (T)</source>
         <translation>取得全文 (T)</translation>
+    </message>
+    <message>
+        <source>Signed in to %1</source>
+        <translation>已登入 %1</translation>
+    </message>
+    <message>
+        <source>Subscriber? Sign in to %1</source>
+        <translation>已訂閱？登入 %1</translation>
     </message>
     <message>
         <source>Remove from favorites (S)</source>
@@ -629,6 +641,14 @@
     <message>
         <source>Space: read and go to the next one   ·   F1: shortcuts</source>
         <translation>空白鍵：閱讀並前往下一篇   ·   F1：快捷鍵</translation>
+    </message>
+    <message>
+        <source>Sign in again…</source>
+        <translation>重新登入…</translation>
+    </message>
+    <message>
+        <source>Sign out of %1</source>
+        <translation>登出 %1</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -805,8 +825,16 @@
         <translation>系統匣</translation>
     </message>
     <message>
-        <source>Show an icon when there are new articles</source>
-        <translation>有新文章時顯示圖示</translation>
+        <source>Show an icon</source>
+        <translation>顯示圖示</translation>
+    </message>
+    <message>
+        <source>While there are unread articles</source>
+        <translation>有未讀文章時</translation>
+    </message>
+    <message>
+        <source>When new articles arrive</source>
+        <translation>有新文章時</translation>
     </message>
     <message>
         <source>Icon color</source>
@@ -819,6 +847,18 @@
     <message>
         <source>Black</source>
         <translation>黑色</translation>
+    </message>
+    <message>
+        <source>Sites with a subscription</source>
+        <translation>需要訂閱的網站</translation>
+    </message>
+    <message>
+        <source>Open an article and click the padlock to sign in to its site. The full text of its articles is then shown automatically.</source>
+        <translation>開啟一篇文章，點選掛鎖登入其網站。之後會自動顯示該網站文章的全文。</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>登出</translation>
     </message>
     <message>
         <source>Window</source>
@@ -997,6 +1037,33 @@
     <message>
         <source>Labels</source>
         <translation>標籤</translation>
+    </message>
+</context>
+<context>
+    <name>SignIn</name>
+    <message>
+        <source>Sign in to %1</source>
+        <translation>登入 %1</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>上一頁</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>重新載入</translation>
+    </message>
+    <message>
+        <source>Sign in as usual, then confirm. Kazette keeps the session, not your password.</source>
+        <translation>照常登入，然後確認。Kazette 只保存工作階段，不保存密碼。</translation>
+    </message>
+    <message>
+        <source>I am signed in</source>
+        <translation>我已登入</translation>
     </message>
 </context>
 <context>

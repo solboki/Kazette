@@ -46,7 +46,7 @@ void Notification::setSoundPath(const QString& sound_path) {
 void Notification::playSound(Application* app) const {
   if (!m_soundPath.isEmpty()) {
 #if !defined(Q_OS_OS2)
-    if (m_soundPath.endsWith(QSL(".wav"), Qt::CaseSensitivity::CaseInsensitive)) {
+    if (m_soundPath.startsWith(QSL(":")) && m_soundPath.endsWith(QSL(".wav"), Qt::CaseSensitivity::CaseInsensitive)) {
       qDebugNN << LOGSEC_CORE << "Using QSoundEffect to play notification sound.";
 
       QSoundEffect* play = new QSoundEffect(app);
