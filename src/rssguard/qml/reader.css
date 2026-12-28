@@ -1,0 +1,49 @@
+:root { --texte:#232629; --fond:#fff; --lien:#2980b9; --taille:18px; --largeur:720px;
+  --police:"Inter","Noto Sans",system-ui,sans-serif;
+  --doux:color-mix(in srgb,var(--texte) 62%,var(--fond));
+  --filet:color-mix(in srgb,var(--texte) 13%,var(--fond));
+  --bloc:color-mix(in srgb,var(--texte) 5%,var(--fond)); }
+* { box-sizing:border-box }
+html { background:var(--fond); color:var(--texte); font-size:var(--taille); -webkit-text-size-adjust:100% }
+body { margin:0; font-family:var(--police); line-height:1.65; overflow-wrap:break-word }
+article { max-width:calc(var(--largeur) + 4rem); margin:0 auto; padding:2.6rem 2rem 5rem }
+header { margin-bottom:2rem }
+.source { margin:0 0 .5rem; font-size:.78rem; font-weight:600; color:var(--lien) }
+h1 { margin:0; font-size:1.95rem; line-height:1.2; letter-spacing:-.018em; font-weight:700; text-wrap:balance }
+h1 a { color:inherit; text-decoration:none }
+h1 a:hover { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px }
+.meta { margin:.9rem 0 0; font-size:.8rem; color:var(--doux) }
+.meta i { margin:0 .5em; font-style:normal }
+main > :first-child, main > div:first-child > :first-child { margin-top:0 }
+p, ul, ol, dl, blockquote, figure, pre, .tableau, .lecteur { margin:0 0 1.25em }
+h2, h3, h4, h5, h6 { line-height:1.3; margin:2em 0 .6em; letter-spacing:-.01em }
+h2 { font-size:1.4rem } h3 { font-size:1.17rem } h4, h5, h6 { font-size:1rem }
+a { color:var(--lien); text-underline-offset:3px; text-decoration-thickness:1px;
+  text-decoration-color:color-mix(in srgb,var(--lien) 45%,transparent) }
+a:hover { text-decoration-color:currentColor }
+ul, ol { padding-left:1.4em } li { margin:.35em 0 } li::marker { color:var(--doux) }
+img, video { max-width:100%; height:auto; border-radius:10px; display:block; margin:1.4em auto }
+img.petite, p img.petite { display:inline-block; margin:0 .2em; vertical-align:middle; border-radius:4px }
+.couverture { width:100%; max-height:60vh; object-fit:cover; margin:0 0 2rem }
+figure img { margin:0 auto } figcaption { margin-top:.7em; font-size:.8rem; line-height:1.45; color:var(--doux); text-align:center }
+audio { width:100%; margin:0 0 1.5rem }
+blockquote { margin-left:0; margin-right:0; padding:.1em 0 .1em 1.2em; border-left:3px solid var(--filet); color:var(--doux) }
+blockquote > :last-child { margin-bottom:0 }
+code, kbd, samp { font-family:"JetBrains Mono","Hack","Noto Sans Mono",monospace; font-size:.86em; background:var(--bloc); padding:.15em .38em; border-radius:5px }
+pre { background:var(--bloc); padding:1em 1.2em; border-radius:10px; overflow-x:auto; line-height:1.5 }
+pre code { background:none; padding:0 }
+.tableau { overflow-x:auto } table { border-collapse:collapse; font-size:.88em; min-width:50% }
+th, td { padding:.55em .8em; border-bottom:1px solid var(--filet); text-align:left; vertical-align:top } th { font-weight:600 }
+hr { border:0; height:1px; background:var(--filet); margin:2.5em 0 }
+mark { background:color-mix(in srgb,#f6c343 45%,transparent); color:inherit; border-radius:3px }
+.lecteur { position:relative; display:block; overflow:hidden; border-radius:12px; background:var(--bloc); text-decoration:none; color:inherit }
+.lecteur img { width:100%; aspect-ratio:16/9; object-fit:cover; margin:0; border-radius:0 }
+.lecteur span { display:block; padding:.85em 1.1em; font-weight:600; font-size:.9rem }
+.lecteur small { display:block; font-weight:400; color:var(--doux) }
+.lecteur:hover span { color:var(--lien) }
+.piece { display:inline-block; margin:0 .5em 1em 0; padding:.45em .9em; border-radius:8px; background:var(--bloc); text-decoration:none; font-size:.85rem }
+footer { margin-top:3rem; padding-top:1.4rem; border-top:1px solid var(--filet); font-size:.85rem }
+footer a { text-decoration:none; font-weight:600 }
+::selection { background:color-mix(in srgb,var(--lien) 30%,transparent) }
+::-webkit-scrollbar { width:10px } ::-webkit-scrollbar-thumb { background:var(--filet); border-radius:5px; border:2px solid var(--fond) }
+@media (max-width:560px) { article { padding:1.6rem 1.2rem 4rem } h1 { font-size:1.55rem } }

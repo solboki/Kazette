@@ -11,6 +11,13 @@
 #include "miscellaneous/memorydiagnostics.h"
 #include "network-web/webfactory.h"
 #include "services/abstract/label.h"
+#include "front/front.h"
+#include "miscellaneous/settings.h"
+#include "miscellaneous/settingskeys.h"
+
+#include <QQuickStyle>
+#include <QQuickWindow>
+#include <QtWebEngineQuick>
 
 #if defined(ENABLE_MEDIAPLAYER_LIBMPV)
 #include <clocale>
@@ -140,6 +147,10 @@ int main(int argc, char* argv[]) {
   qDebugNN << LOGSEC_CORE << "Current UTC date/time is"
            << NONQUOTE_W_SPACE_DOT(QDateTime::currentDateTimeUtc().toString(Qt::DateFormat::ISODate));
 
+  // Kazette: both must happen before the application object exists.
+  Front::registerScheme();
+  QtWebEngineQuick::initialize();
+
   // Instantiate base application object.
   Application application(QSL(APP_LOW_NAME) + QSL(APP_VERSION_MAJOR), argc, argv, raw_cli_args);
 
@@ -160,6 +171,19 @@ int main(int argc, char* argv[]) {
   if (DatabaseCleaner::automaticCleanupTiming() == DatabaseCleaner::Timing::OnStartup) {
     application.showSplashMessage(Application::tr("Cleaning up database..."));
     DatabaseCleaner::runAutomatically(DatabaseCleaner::Timing::OnStartup);
+  }
+
+  // Kazette: follow the desktop instead of the skins of RSS Guard.
+  application.setStyleSheet(QString());
+  QApplication::setStyle(QSL("breeze"));
+  QQuickStyle::setStyle(QSL("org.kde.desktop"));
+  QQuickStyle::setFallbackStyle(QSL("Fusion"));
+
+  if (!application.settings()->contains(QSL("kazette"), QSL("initialized"))) {
+    application.settings()->setValue(QSL("kazette"), QSL("initialized"), true);
+    application.settings()->setValue(GROUP(Feeds), Feeds::AutoUpdateEnabled, true);
+    application.settings()->setValue(GROUP(Feeds), Feeds::AutoUpdateInterval, 30 * 60);
+    application.settings()->setValue(GROUP(Feeds), Feeds::FeedsUpdateOnStartup, true);
   }
 
   application.showSplashMessage(Application::tr("Registering application services..."));
@@ -199,9 +223,6 @@ int main(int argc, char* argv[]) {
   }
 #endif
 
-  application.showSplashMessage(Application::tr("Loading shortcuts..."));
-  qApp->loadDynamicShortcuts();
-  qApp->hideOrShowMainForm();
 
   application.showSplashMessage(Application::tr("Loading accounts and article filters..."));
   qApp->feedReader()->loadSavedMessageFilters();
@@ -217,6 +238,14 @@ int main(int argc, char* argv[]) {
 
   main_window.tabWidget()->feedMessageViewer()->respondToMainWindowResizes();
   main_window.tabWidget()->feedMessageViewer()->feedsView()->loadAllExpandStates();
+
+  // Declared after the main form: destroyed before it and before the engine.
+  Front front;
+
+  if (!front.show()) {
+    qCriticalNN << LOGSEC_CORE << "The QML interface cannot be loaded.";
+    return EXIT_FAILURE;
+  }
 
   qApp
     ->parseCmdArgumentsFromOtherInstance(qApp->cmdParser()->positionalArguments().join(QSL(ARGUMENTS_LIST_SEPARATOR)));

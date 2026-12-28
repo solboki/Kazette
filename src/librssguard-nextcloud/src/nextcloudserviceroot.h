@@ -35,6 +35,9 @@ class NextcloudServiceRoot : public ServiceRoot, public CacheForServiceRoot {
 
     NextcloudNetworkFactory* network() const;
 
+    // Kazette: subscription without the dialog. Returns error text or empty string.
+    Q_INVOKABLE QString addFeedDirectly(const QString& url, int folder_id);
+
   public slots:
     virtual void addNewFeed(RootItem* selected_item, const QString& url);
     virtual void requestSyncIn();

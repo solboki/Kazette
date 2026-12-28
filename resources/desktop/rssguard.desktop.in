@@ -1,7 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=@APPDATA_NAME@
+GenericName=News Reader
+GenericName[fr]=Lecteur de flux
 Comment=@APPDATA_SUMMARY@
+Comment[fr]=Lire ses flux RSS, avec synchronisation Nextcloud News
+Keywords=rss;atom;flux;nextcloud;news;actualités;
 Icon=@APP_REVERSE_NAME@
 Exec=@APP_LOW_NAME@ %U
 Categories=Feed;News;Network;Qt;

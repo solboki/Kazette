@@ -34,7 +34,7 @@ function(prepare_rssguard_plugin plugin_target_name)
   elseif((MINGW AND BUILD_MSYS2) OR (UNIX AND NOT APPLE AND NOT ANDROID))
     include (GNUInstallDirs)
     install(TARGETS ${plugin_target_name}
-      DESTINATION ${CMAKE_INSTALL_LIBDIR}/rssguard
+      DESTINATION ${CMAKE_INSTALL_LIBDIR}/${CMAKE_PROJECT_NAME}
     )
   elseif(APPLE)
     install(TARGETS ${plugin_target_name}

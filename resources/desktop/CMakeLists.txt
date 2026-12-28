@@ -1,6 +1,6 @@
 if(WEB_ARTICLE_VIEWER_WEBENGINE)
   set(APPDATA_NAME "${APP_NAME}")
-  set(APPDATA_SUMMARY "Simple, yet powerful news feed reader")
+  set(APPDATA_SUMMARY "News reader, based on the RSS Guard engine")
 else()
   set(APPDATA_NAME "${APP_NAME} Lite")
   set(APPDATA_SUMMARY "Simple, yet powerful news feed reader (without web browser)")

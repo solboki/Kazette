@@ -205,3 +205,24 @@ void NextcloudServiceRoot::addNewFeed(RootItem* selected_item, const QString& ur
   form_pointer->addEditFeed<NextcloudFeed>();
   qApp->feedUpdateLock()->unlock();
 }
+
+QString NextcloudServiceRoot::addFeedDirectly(const QString& url, int folder_id) {
+  try {
+    m_network->createFeed(url, folder_id, networkProxy());
+  }
+  catch (const NetworkException& ex) {
+    switch (ex.networkError()) {
+      case QNetworkReply::NetworkError::ContentConflictError:
+        return tr("Vous êtes déjà abonné à ce flux.");
+      case QNetworkReply::NetworkError::UnknownContentError:
+        return tr("Nextcloud n'a trouvé aucun flux à cette adresse.");
+      default:
+        return ex.message();
+    }
+  }
+  catch (const ApplicationException& ex) {
+    return ex.message();
+  }
+
+  return {};
+}

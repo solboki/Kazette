@@ -21,6 +21,10 @@ class NextcloudServiceEntryPoint : public QObject, public ServiceEntryPoint {
     virtual QString description() const;
     virtual QString author() const;
     virtual QIcon icon() const;
+
+    // Kazette: account setup without the dialog. Returns error text or empty string.
+    Q_INVOKABLE QString testAccount(const QString& url, const QString& username, const QString& password) const;
+    Q_INVOKABLE QObject* createAccount(const QString& url, const QString& username, const QString& password) const;
 };
 
 #endif // NEXTCLOUDSERVICEENTRYPOINT_H

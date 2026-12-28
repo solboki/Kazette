@@ -1,0 +1,159 @@
+// Kazette. For license of this file, see <project-root-folder>/LICENSE.md.
+#ifndef FRONT_H
+#define FRONT_H
+
+#include "articlehtml.h"
+
+#include <librssguard/core/feedsmodel.h>
+#include <librssguard/core/message.h>
+
+#include <QHash>
+#include <QObject>
+#include <QPointer>
+#include <QQuickWindow>
+#include <QSet>
+#include <QTimer>
+#include <QUrl>
+#include <QVariantMap>
+
+class ArticleList;
+class FeedDownloadResults;
+class QQmlApplicationEngine;
+class QQmlPropertyMap;
+class QQuickWebEngineProfile;
+class ReaderScheme;
+class RootItem;
+class ServiceRoot;
+class SidebarModel;
+
+// Everything the QML interface needs from the RSS Guard engine.
+class Front : public QObject {
+    Q_OBJECT
+    Q_PROPERTY(QObject* sidebar READ sidebar CONSTANT)
+    Q_PROPERTY(QObject* articles READ articles CONSTANT)
+    Q_PROPERTY(QObject* prefs READ prefs CONSTANT)
+    Q_PROPERTY(QObject* readerProfile READ readerProfile CONSTANT)
+    Q_PROPERTY(QObject* webProfile READ webProfile CONSTANT)
+    Q_PROPERTY(bool hasAccounts READ hasAccounts NOTIFY accountsChanged)
+    Q_PROPERTY(QString selectedKey READ selectedKey NOTIFY selectionChanged)
+    Q_PROPERTY(QString selectedTitle READ selectedTitle NOTIFY selectionChanged)
+    Q_PROPERTY(QVariantMap article READ article NOTIFY articleChanged)
+    Q_PROPERTY(QUrl readerUrl READ readerUrl NOTIFY readerUrlChanged)
+    Q_PROPERTY(QString readerStyle MEMBER m_readerStyle)
+    Q_PROPERTY(bool busy READ busy NOTIFY progressChanged)
+    Q_PROPERTY(double progress READ progress NOTIFY progressChanged)
+    Q_PROPERTY(bool loadingFull READ loadingFull NOTIFY articleChanged)
+    Q_PROPERTY(int autoUpdateMinutes READ autoUpdateMinutes WRITE setAutoUpdateMinutes NOTIFY engineSettingsChanged)
+    Q_PROPERTY(bool trayEnabled READ trayEnabled WRITE setTrayEnabled NOTIFY engineSettingsChanged)
+    Q_PROPERTY(bool updateOnStartup READ updateOnStartup WRITE setUpdateOnStartup NOTIFY engineSettingsChanged)
+
+  public:
+    explicit Front(QObject* parent = nullptr);
+    ~Front() override;
+
+    static void registerScheme();
+    bool show();
+    QQuickWindow* window() const { return m_window; }
+
+    QObject* sidebar() const;
+    QObject* articles() const;
+    QObject* prefs() const;
+    QObject* readerProfile() const;
+    QObject* webProfile() const;
+    bool hasAccounts() const;
+    QString selectedKey() const { return m_selectedKey; }
+    QString selectedTitle() const { return m_selectedTitle; }
+    QVariantMap article() const { return m_article; }
+    QUrl readerUrl() const { return m_readerUrl; }
+    bool busy() const { return m_busy; }
+    double progress() const { return m_progress; }
+    bool loadingFull() const { return m_loadingFull; }
+    int autoUpdateMinutes() const;
+    void setAutoUpdateMinutes(int minutes);
+    bool trayEnabled() const;
+    void setTrayEnabled(bool enabled);
+
+    // Closing the window may only hide it when an icon can bring it back.
+    Q_INVOKABLE bool hidesOnClose() const;
+    bool updateOnStartup() const;
+    void setUpdateOnStartup(bool enabled);
+
+    Q_INVOKABLE void select(const QString& key);
+    Q_INVOKABLE void reload();
+    Q_INVOKABLE void searchText(const QString& text);
+    Q_INVOKABLE void openRow(int row);
+    Q_INVOKABLE void closeArticle();
+    Q_INVOKABLE void toggleRead(int id);
+    Q_INVOKABLE void toggleStar(int id);
+    Q_INVOKABLE void markListRead();
+    Q_INVOKABLE void markItemRead(const QString& key);
+    Q_INVOKABLE void undoMarkRead();
+    Q_INVOKABLE void openExternally(const QString& url);
+    Q_INVOKABLE void copy(const QString& text);
+    Q_INVOKABLE void toggleFullText();
+    Q_INVOKABLE void toggleAlwaysFullText();
+
+    Q_INVOKABLE void refresh();
+    Q_INVOKABLE void refreshItem(const QString& key);
+    Q_INVOKABLE void stopRefresh();
+    Q_INVOKABLE void syncSubscriptions();
+
+    Q_INVOKABLE QString connectNextcloud(const QString& url, const QString& user, const QString& password);
+    Q_INVOKABLE void addOtherAccount();
+    Q_INVOKABLE QVariantList folders() const;
+    Q_INVOKABLE QString addFeed(const QString& url, const QString& folder_key);
+    Q_INVOKABLE void removeItem(const QString& key);
+    Q_INVOKABLE void editItem(const QString& key);
+    Q_INVOKABLE void showEngineSettings();
+    Q_INVOKABLE void showClassicWindow();
+    Q_INVOKABLE void quit();
+
+  signals:
+    void accountsChanged();
+    void selectionChanged();
+    void listReloaded(int current_id);
+    void articleChanged();
+    void readerUrlChanged();
+    void progressChanged();
+    void engineSettingsChanged();
+    void notify(const QString& text, bool can_undo);
+
+  private:
+    void setupPrefs();
+    void loadSelected(int keep_id);
+    void refreshArticleState();
+    void render();
+    void fetchFull();
+    QString pageFor(const CleanArticle& article) const;
+    QString fullTextKey() const;
+    void pushStates();
+    void onDataChange(RootItem* item, FeedsModel::ExternalDataChange change);
+
+    SidebarModel* m_sidebar;
+    ArticleList* m_articles;
+    QQmlPropertyMap* m_prefs;
+    ReaderScheme* m_scheme;
+    QQuickWebEngineProfile* m_readerProfile;
+    QQuickWebEngineProfile* m_webProfile;
+    QQmlApplicationEngine* m_engine = nullptr;
+    QPointer<QQuickWindow> m_window;
+
+    QString m_selectedKey;
+    QString m_selectedTitle;
+    Message m_message;
+    int m_articleId = 0;
+    QVariantMap m_article;
+    QUrl m_readerUrl;
+    QString m_readerStyle;
+    int m_revision = 0;
+    QHash<int, QString> m_fullTexts;
+    bool m_showFull = false;
+    bool m_loadingFull = false;
+    QList<int> m_undoIds;
+    bool m_busy = false;
+    double m_progress = 0;
+    bool m_fetchAfterSync = false;
+    QTimer m_pushTimer;
+};
+
+#endif

@@ -520,11 +520,7 @@ void FeedsModel::loadActivatedServiceAccounts() {
     }
   }
 
-  if (serviceRoots().isEmpty()) {
-    QTimer::singleShot(1000, qApp->mainForm(), []() {
-      qApp->mainForm()->showAddAccountDialog();
-    });
-  }
+  // Kazette: the front window has its own welcome page when there is no account.
 }
 
 void FeedsModel::stopServiceAccounts() {

@@ -1,5 +1,12 @@
+find_package(Qt6 REQUIRED COMPONENTS Quick QuickControls2 WebEngineQuick)
+
 set(SOURCES
-  main.cpp)
+  main.cpp
+  front/articlehtml.cpp
+  front/articlelist.cpp
+  front/front.cpp
+  front/readerscheme.cpp
+  front/sidebarmodel.cpp)
 
 if(WIN32)
   list(APPEND SOURCES
@@ -15,6 +22,16 @@ if(WIN32)
 endif()
 
 target_compile_definitions(app PRIVATE RSSGUARD_DLLSPEC=Q_DECL_IMPORT)
+target_include_directories(app PRIVATE ${CMAKE_SOURCE_DIR}/src)
+
+option(KAZETTE_TESTS "Enable scripted runs of the interface." OFF)
+if(KAZETTE_TESTS)
+  target_compile_definitions(app PRIVATE KAZETTE_TESTS)
+  target_link_libraries(app PRIVATE Qt6::GuiPrivate)
+endif()
+
+file(GLOB QML_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/qml/*.qml ${CMAKE_CURRENT_SOURCE_DIR}/qml/*.css ${CMAKE_CURRENT_SOURCE_DIR}/qml/icons/*.svg)
+qt_add_resources(app "kazette_qml" PREFIX "/kazette" BASE ${CMAKE_CURRENT_SOURCE_DIR}/qml FILES ${QML_FILES})
 
 set_target_properties(app PROPERTIES
   OUTPUT_NAME ${CMAKE_PROJECT_NAME}
@@ -29,6 +46,9 @@ target_link_libraries(app PUBLIC
   Qt${QT_VERSION_MAJOR}::Core
   Qt${QT_VERSION_MAJOR}::Gui
   Qt${QT_VERSION_MAJOR}::Widgets
+  Qt6::Quick
+  Qt6::QuickControls2
+  Qt6::WebEngineQuick
   rssguard
 )
 

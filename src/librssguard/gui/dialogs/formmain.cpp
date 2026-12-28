@@ -739,7 +739,22 @@ void FormMain::updateFeedButtonsAvailability() {
                                            (feed_selected || category_selected || service_selected));
 }
 
+// Kazette: the QML window replaces this one, which is kept for dialogs and rarely used tools.
+static QWindow* frontWindow() {
+  return qobject_cast<QWindow*>(qApp->property("frontWindow").value<QObject*>());
+}
+
 void FormMain::switchVisibility(bool force_hide) {
+  if (QWindow* front = frontWindow(); front != nullptr) {
+    if (force_hide || front->isActive()) {
+      front->hide();
+    }
+    else {
+      display();
+    }
+    return;
+  }
+
   if (force_hide || (isVisible() && !isMinimized())) {
     if (TrayIcon::isSystemTrayDesired() && qApp->trayIcon()->isAvailable()) {
       if (QApplication::activeModalWidget() != nullptr) {
@@ -763,6 +778,16 @@ void FormMain::switchVisibility(bool force_hide) {
 }
 
 void FormMain::display() {
+  if (QWindow* front = frontWindow(); front != nullptr) {
+    if (front->windowStates().testFlag(Qt::WindowState::WindowMinimized)) {
+      front->setWindowStates(front->windowStates() & ~Qt::WindowState::WindowMinimized);
+    }
+    front->setVisible(true);
+    front->raise();
+    front->requestActivate();
+    return;
+  }
+
   // Make sure window is not minimized.
   setWindowState((windowState() & ~Qt::WindowState::WindowMinimized) | Qt::WindowState::WindowActive);
 

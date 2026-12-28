@@ -1,0 +1,80 @@
+#!/usr/bin/python3 -I
+"""Faux serveur Nextcloud News (API v1-3) pour essayer Kazette sans toucher à un vrai compte.
+Identifiant : test, mot de passe : test. Usage : serveur.py [port]"""
+import base64, json, re, struct, sys, time, zlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
+
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8099
+BASE = f"http://127.0.0.1:{PORT}"
+AUTH = "Basic " + base64.b64encode(b"test:test").decode()
+now = int(time.time())
+
+folders = [{"id": 1, "name": "Actualités"}, {"id": 2, "name": "Linux et logiciels libres"}]
+feeds = [{"id": i, "url": f"{BASE}/flux/{i}", "title": t, "folderId": d, "faviconLink": f"{BASE}/icone/{i}.png" if i % 3 else None}
+         for i, (t, d) in enumerate([("Le Quotidien", 1), ("Courrier du soir", 1), ("Planète KDE", 2), ("Journal du noyau", 2),
+                                     ("Carnets de cuisine", None), ("Photographies", None)], 1)]
+TITRES = ["La nouvelle ligne de tramway ouvrira au printemps, avec six mois d'avance", "Pourquoi les bibliothèques restent ouvertes la nuit",
+          "Plasma : ce qui change dans la prochaine version", "Un correctif attendu pour la gestion de l'énergie",
+          "Tarte aux poires &amp; noisettes, la version rapide", "Lumière d'hiver sur la Loire", "Entretien : « Réparer coûte moins cher que remplacer »",
+          "Cinq outils libres pour trier ses photos"]
+P = "<p>Le projet avance plus vite que prévu. Les équipes ont travaillé tout l'été, et les premiers essais donnent des résultats encourageants pour la suite du calendrier.</p>"
+CORPS = (f'<p style="color:red" onclick="alert(1)">Premier paragraphe avec un <a href="/relatif">lien relatif</a>, du <b>gras</b> et du <code>code</code>.</p>'
+         f'<img src="{BASE}/image/%d.png" width="1200" height="700" alt="illustration"><script>document.title="PIRATE"</script>' + P * 3 +
+         '<h2>Un intertitre</h2><blockquote><p>Une citation assez longue pour occuper plus d’une ligne dans la colonne de lecture.</p></blockquote>' + P * 2 +
+         '<ul><li>Premier point</li><li>Second point</li></ul><pre><code>sudo dnf upgrade --refresh</code></pre>'
+         '<iframe src="https://www.youtube.com/embed/abcdefghijk"></iframe>'
+         f'<table><tr><th>Mois</th><th>Voyageurs</th></tr><tr><td>Mai</td><td>12 400</td></tr></table><img src="{BASE}/pixel.gif" width="1" height="1">' + P * 4)
+items = []
+for n in range(120):
+    f = n % 6 + 1
+    items.append({"id": n + 1, "guid": f"g{n}", "guidHash": f"h{n}", "url": f"{BASE}/article/{n+1}", "title": TITRES[n % 8] + (f" ({n // 8 + 1})" if n > 7 else ""),
+                  "author": "Camille Durand" if n % 2 else "", "pubDate": now - n * 2700 - 120, "body": CORPS % (n % 7) if n % 5 else P,
+                  "feedId": f, "unread": n % 3 != 2, "starred": n % 11 == 0, "lastModified": now, "enclosureMime": None, "enclosureLink": None})
+journal = []
+
+def png(n, w=600, h=350):
+    """Dégradé simple, sans dépendance."""
+    import colorsys
+    a, b = (colorsys.hls_to_rgb(((n * 51 + d) % 360) / 360, l, .55) for d, l in ((0, .72), (45, .38)))
+    lignes = b"".join(b"\0" + bytes(int(255 * (a[c] + (b[c] - a[c]) * (x / w + y / h) / 2)) for x in range(w) for c in range(3)) for y in range(h))
+    bloc = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+    return b"\x89PNG\r\n\x1a\n" + bloc(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + bloc(b"IDAT", zlib.compress(lignes)) + bloc(b"IEND", b"")
+images = [png(n) for n in range(7)]
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def send(self, code, body=b"", mime="application/json"):
+        if not isinstance(body, bytes): body = json.dumps(body).encode()
+        self.send_response(code); self.send_header("Content-Type", mime); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+    def handle_all(self):
+        u = urlparse(self.path); q = parse_qs(u.query); n = int(self.headers.get("Content-Length") or 0)
+        data = json.loads(self.rfile.read(n) or b"{}") if n else {}
+        journal.append([self.command, u.path, data])
+        if u.path == "/journal": return self.send(200, {"journal": journal, "items": [{k: i[k] for k in ("id", "unread", "starred")} for i in items], "feeds": feeds})
+        if m := re.match(r"/(image|icone)/(\d+)\.png", u.path): return self.send(200, images[int(m[2]) % 7], "image/png")
+        if u.path.startswith("/article/"): return self.send(200, f"<html><head><title>Article</title></head><body><nav>menu</nav><article><h1>Article entier</h1>{'<p>TEXTE-ENTIER ' + P[3:]}{P*8}</article></body></html>".encode(), "text/html; charset=utf-8")
+        api = "/index.php/apps/news/api/v1-3/"
+        if not u.path.startswith(api): return self.send(404)
+        if self.headers.get("Authorization") != AUTH: return self.send(401, {"message": "non"})
+        r = u.path[len(api):]
+        if r in ("status", "version"): return self.send(200, {"version": "28.1.0", "warnings": {}})
+        if r == "folders": return self.send(200, {"folders": folders})
+        if r == "feeds" and self.command == "GET": return self.send(200, {"feeds": feeds, "starredCount": 3})
+        if r == "feeds":
+            if any(f["url"] == data["url"] for f in feeds): return self.send(409, {"message": "existe"})
+            feeds.append({"id": max(f["id"] for f in feeds) + 1, "url": data["url"], "title": "Flux ajouté", "folderId": data["folderId"], "faviconLink": None}); return self.send(200, {"feeds": feeds[-1:]})
+        if (m := re.match(r"feeds/(\d+)$", r)) and self.command == "DELETE":
+            feeds[:] = [f for f in feeds if f["id"] != int(m[1])]; return self.send(200, {})
+        if r == "items": return self.send(200, {"items": [i for i in items if i["feedId"] == int(q["id"][0])]})
+        if m := re.match(r"items/(read|unread|star|unstar)/multiple", r):
+            ids = {int(x) for x in data.get("itemIds", data.get("items", []))}
+            for i in items:
+                if i["id"] in ids:
+                    if "read" in m[1]: i["unread"] = m[1] == "unread"
+                    else: i["starred"] = m[1] == "star"
+            return self.send(200, {})
+        self.send(404)
+    do_GET = do_POST = do_PUT = do_DELETE = handle_all
+
+ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()

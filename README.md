@@ -1,69 +1,36 @@
-# <img width="22px" src="https://github.com/martinrotter/rssguard/blob/master/resources/graphics/rssguard.png?raw=true" /> RSS Guard
+# Kazette
 
-[![Total downloads](https://img.shields.io/github/downloads/martinrotter/rssguard/total.svg?maxAge=360)](https://somsubhra.github.io/github-release-stats/?username=martinrotter&repository=rssguard&search=0)
-[![Version](https://img.shields.io/github/release/martinrotter/rssguard.svg?maxAge=360)](https://raw.githubusercontent.com/martinrotter/rssguard/master/resources/text/CHANGELOG)
-[![Packaging status](https://img.shields.io/repology/repositories/rssguard)](https://repology.org/project/rssguard/versions)
-[![Documentation status](https://readthedocs.org/projects/rssguard/badge/?version=latest)](https://rssguard.readthedocs.io)
-[![GitHub issues](https://img.shields.io/github/issues/martinrotter/rssguard.svg?maxAge=360)](https://github.com/martinrotter/rssguard/issues)
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/martinrotter)](https://github.com/sponsors/martinrotter)
+*A clean, modern three-column news reader for KDE Plasma, built on the RSS Guard engine.*
 
+Lecteur de flux RSS pour KDE Plasma, avec synchronisation Nextcloud News : une interface épurée en trois colonnes et une visionneuse d'articles moderne, en Qt 6 et Kirigami.
 
-### [Discord chat](https://discord.gg/7xbVMPPNqH) | [XMPP chat](xmpp:rss-guard@conference.movim.eu?join) | [Downloads](https://github.com/martinrotter/rssguard/releases) | [Development builds](https://github.com/martinrotter/rssguard/releases/tag/devbuild5) | [Docs](https://rssguard.readthedocs.io) | [Translations](https://rssguard.readthedocs.io/en/stable/contrib/localization.html)
+![Kazette](docs/kazette/kazette.png)
 
-**RSS Guard** is a fast, lightweight, and customizable feed reader designed for modern users.  
-It runs on **Windows**, **Linux**, **BSD**, **OS/2**, and **macOS**, and supports a wide range of feed formats including **RSS**, **ATOM**, **JSON**, **iCalendar**, and **Sitemap**.
+## Fonctions
 
-Beyond standard feeds, RSS Guard integrates seamlessly with many popular **online services**, such as:
+- Trois colonnes (flux, articles, lecture), qui passent à deux puis à une quand la fenêtre rétrécit.
+- Lecture sans scripts ni pixels espions, texte complet récupéré sur le site, bascule vers la page web.
+- Couleurs du thème Plasma, clair ou sombre.
+- Tout au clavier : `J`/`K`, `Espace`, `S`, `M`… et `F1` pour la liste.
+- Nextcloud News : abonnements, dossiers, lu/non lu et favoris synchronisés. Les autres services de RSS Guard restent accessibles.
 
-* [Feedly](https://feedly.com)
-* [Gmail](https://developers.google.com/gmail/api)
-* [Google Calendar](https://calendar.google.com)
-* Google Reader API services — [Bazqux](https://bazqux.com), [FreshRSS](https://freshrss.org), [Inoreader](https://www.inoreader.com), [Miniflux](https://miniflux.app), [Reedah](http://reedah.com), [The Old Reader](https://theoldreader.com), and others
-* [Nextcloud News](https://apps.nextcloud.com/apps/news)
-* [Tiny Tiny RSS](https://tt-rss.org)
-* [XMPP](https://xmpp.org)
+## Installation
 
----
+Sous Fedora et dérivées, avec `toolbox`. La compilation se fait dans un conteneur ; rien n'est ajouté au système, qui doit déjà fournir Qt 6 WebEngine et Kirigami.
 
-### 🎧 Podcasts and Media Playback
+```bash
+git clone --recurse-submodules https://github.com/solboki/Kazette.git kazette
+cd kazette
+./installer.sh             # installe dans ~/.local
+./installer.sh --retirer   # désinstalle, garde les données de ~/.config/kazette5
+```
 
-RSS Guard is also a capable **podcast player**.
-It can play both audio and video directly using its built-in **mpv**-based (or alternatively **ffmpeg**-based) media player — no external applications required.
+## Développement
 
----
+- `src/rssguard/front/` : contrôleur et modèles C++ ; `src/rssguard/qml/` : interface.
+- `src/librssguard*` : moteur et services de RSS Guard, à peine modifiés.
+- `tests/faux-nextcloud/serveur.py` : faux serveur Nextcloud News pour les essais.
 
-### 🌐 Gemini Protocol Support
+## Origine et licence
 
-RSS Guard includes native support for the [Gemini](https://geminiprotocol.net) protocol, allowing it to fetch and display feeds securely over Gemini connections.
-
----
-
-### <img src="resources/graphics/misc/xmpp.png" width="16"> XMPP Support
-
-RSS Guard includes basic support for the `XMPP` [PubSub](https://xmpp.org/extensions/xep-0060.html) protocol, allowing it to fetch real-time `ATOM` entries. It is also able to fetch real-time messages from single-user or multi-user chats.
-
----
-
-![RSS Guard Screenshot](https://raw.githubusercontent.com/martinrotter/rssguard/d1198081416301868b91cfb1e9159962f758b6c6/resources/graphics/official_pictures/main-window-linux.png)
-
----
-
-## 🤝 Contributing to RSS Guard
-
-We welcome all contributions — whether it’s fixing a typo, improving translations, or implementing new features.  
-To get started, please read the [CONTRIBUTING.md](CONTRIBUTING.md) guide.  
-Every contribution helps make RSS Guard better for everyone.
-
----
-
-## 🙏 Acknowledgments
-
-**Contributed graphics:**  
-* Flag icons — [IconDrawer](http://www.icondrawer.com)
-
----
-
-© 2011–2026 Martin Rotter. RSS Guard is open-source software licensed under the [GNU GPLv3](LICENSE.md).
-
-
-
+Kazette est un fork non officiel de [RSS Guard](https://github.com/martinrotter/rssguard) 5.3.1, de Martin Rotter, dont l'historique est conservé ici. Merci de ne pas lui signaler les défauts de Kazette. Licence GPL 3, voir [LICENSE.md](LICENSE.md). Icônes Breeze : KDE Visual Design Group, LGPL 3 ou ultérieure.
