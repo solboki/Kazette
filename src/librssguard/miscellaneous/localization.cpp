@@ -60,6 +60,12 @@ void Localization::loadActiveLanguage() {
                << "WAS NOT loaded successfully.";
   }
 
+  // Texts of the Kazette interface, kept apart from the catalogs of the engine.
+  if (auto* kazette_translator = new QTranslator(this);
+      kazette_translator->load(QLocale(desired_localization), QSL("kazette"), QSL("_"), APP_LANG_PATH)) {
+    QCoreApplication::installTranslator(kazette_translator);
+  }
+
   m_loadedLanguage = desired_localization;
   m_loadedLocale = QLocale(desired_localization);
 

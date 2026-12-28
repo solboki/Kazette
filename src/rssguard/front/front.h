@@ -45,6 +45,7 @@ class Front : public QObject {
     Q_PROPERTY(bool loadingFull READ loadingFull NOTIFY articleChanged)
     Q_PROPERTY(int autoUpdateMinutes READ autoUpdateMinutes WRITE setAutoUpdateMinutes NOTIFY engineSettingsChanged)
     Q_PROPERTY(bool trayEnabled READ trayEnabled WRITE setTrayEnabled NOTIFY engineSettingsChanged)
+    Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY engineSettingsChanged)
     Q_PROPERTY(bool updateOnStartup READ updateOnStartup WRITE setUpdateOnStartup NOTIFY engineSettingsChanged)
 
   public:
@@ -78,6 +79,11 @@ class Front : public QObject {
     bool updateOnStartup() const;
     void setUpdateOnStartup(bool enabled);
 
+    // Empty: same language as the system.
+    QString language() const;
+    void setLanguage(const QString& code);
+    Q_INVOKABLE QVariantList languages() const;
+
     Q_INVOKABLE void select(const QString& key);
     Q_INVOKABLE void reload();
     Q_INVOKABLE void searchText(const QString& text);
@@ -99,7 +105,12 @@ class Front : public QObject {
     Q_INVOKABLE void syncSubscriptions();
 
     Q_INVOKABLE QString connectNextcloud(const QString& url, const QString& user, const QString& password);
-    Q_INVOKABLE void addOtherAccount();
+    Q_INVOKABLE QVariantList services() const;
+    Q_INVOKABLE void addAccount(const QString& code);
+    Q_INVOKABLE bool canAddFolder() const;
+    Q_INVOKABLE void addFolder();
+    Q_INVOKABLE bool canEdit(const QString& key) const;
+    Q_INVOKABLE bool canRemove(const QString& key) const;
     Q_INVOKABLE QVariantList folders() const;
     Q_INVOKABLE QString addFeed(const QString& url, const QString& folder_key);
     Q_INVOKABLE void removeItem(const QString& key);
@@ -118,7 +129,12 @@ class Front : public QObject {
     void engineSettingsChanged();
     void notify(const QString& text, bool can_undo);
 
+  protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+
   private:
+    void createAccount(const QString& code);
+    ServiceRoot* folderAccount() const;
     void setupPrefs();
     void loadSelected(int keep_id);
     void refreshArticleState();

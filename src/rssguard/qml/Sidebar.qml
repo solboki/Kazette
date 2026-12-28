@@ -7,6 +7,7 @@ Rectangle {
     id: root
     signal addFeedRequested()
     signal settingsRequested()
+    signal addAccountRequested()
     signal chosen()
 
     Kirigami.Theme.colorSet: Kirigami.Theme.Window
@@ -32,7 +33,7 @@ Rectangle {
             }
             IconButton {
                 icon.name: "list-add"
-                tip: qsTr("S'abonner à un flux (Ctrl+N)")
+                tip: qsTr("Subscribe to a feed (Ctrl+N)")
                 onClicked: root.addFeedRequested()
             }
             IconButton {
@@ -69,6 +70,7 @@ Rectangle {
 
                 readonly property bool isHeader: type === "header"
                 readonly property bool foldable: type === "folder" || type === "account"
+                readonly property bool subscription: type === "feed" || foldable
                 readonly property bool selected: !isHeader && type !== "account" && front.selectedKey === key
 
                 width: ListView.view.width - 16
@@ -116,7 +118,7 @@ Rectangle {
                     RowLayout {
                         anchors.fill: parent
                         anchors.leftMargin: 8 + row.depth * 16
-                        anchors.rightMargin: 10
+                        anchors.rightMargin: 7
                         spacing: 9
 
                         Item {
@@ -150,8 +152,9 @@ Rectangle {
                             Layout.fillWidth: true
                             text: row.title
                             elide: Text.ElideRight
-                            font.weight: row.type === "folder" || row.type === "account" ? Font.DemiBold : Font.Normal
-                            opacity: row.type === "feed" && row.unread === 0 && !row.selected ? 0.65 : 1
+                            // Feeds and folders with something new stand out, the others step back.
+                            font.weight: row.unread > 0 && row.subscription ? Font.Bold : Font.Normal
+                            opacity: row.subscription && row.unread === 0 && !row.selected ? 0.55 : 1
                         }
                         Kirigami.Icon {
                             visible: row.error.length > 0
@@ -162,12 +165,9 @@ Rectangle {
                             QQC2.ToolTip.visible: errorHover.hovered
                             QQC2.ToolTip.text: row.error
                         }
-                        QQC2.Label {
-                            visible: row.unread > 0
-                            text: row.unread > 9999 ? "9999+" : row.unread
-                            font.pixelSize: 12
-                            font.features: ({ "tnum": 1 })
-                            opacity: 0.6
+                        CountBadge {
+                            count: row.unread
+                            strong: row.type === "folder" || row.type === "account"
                         }
                     }
                 }
@@ -186,13 +186,13 @@ Rectangle {
                 IconButton {
                     icon.name: front.busy ? "process-stop" : "view-refresh"
                     enabled: front.hasAccounts
-                    tip: front.busy ? qsTr("Arrêter") : qsTr("Actualiser (F5)")
+                    tip: front.busy ? qsTr("Stop") : qsTr("Refresh (F5)")
                     onClicked: front.busy ? front.stopRefresh() : front.refresh()
                 }
                 QQC2.Label {
                     Layout.fillWidth: true
                     visible: front.busy
-                    text: qsTr("Actualisation…")
+                    text: qsTr("Refreshing…")
                     font.pixelSize: 12
                     opacity: 0.65
                     elide: Text.ElideRight
@@ -212,20 +212,23 @@ Rectangle {
 
     QQC2.Menu {
         id: mainMenu
-        QQC2.MenuItem { text: qsTr("S'abonner à un flux…"); icon.name: "list-add"; onTriggered: root.addFeedRequested() }
-        QQC2.MenuItem { text: qsTr("Relire la liste des abonnements"); icon.name: "folder-sync"; onTriggered: front.syncSubscriptions() }
-        QQC2.MenuItem { text: qsTr("Ajouter un autre compte…"); icon.name: "list-add-user"; onTriggered: front.addOtherAccount() }
+        property bool canAddFolder: false
+        onAboutToShow: canAddFolder = front.canAddFolder()
+        QQC2.MenuItem { text: qsTr("Subscribe to a feed…"); icon.name: "list-add"; onTriggered: root.addFeedRequested() }
+        QQC2.MenuItem { text: qsTr("Reload the subscription list"); icon.name: "folder-sync"; onTriggered: front.syncSubscriptions() }
+        QQC2.MenuItem { text: qsTr("Add another account…"); icon.name: "list-add-user"; onTriggered: root.addAccountRequested() }
+        QQC2.MenuItem { text: qsTr("New folder…"); icon.name: "folder-new"; enabled: mainMenu.canAddFolder; onTriggered: front.addFolder() }
         QQC2.MenuSeparator {}
         QQC2.MenuItem {
-            text: qsTr("Masquer les flux sans nouveauté")
+            text: qsTr("Hide feeds with nothing new")
             checkable: true
             checked: front.prefs.sidebarOnlyUnread
             onTriggered: front.prefs.sidebarOnlyUnread = checked
         }
-        QQC2.MenuItem { text: qsTr("Réglages…"); icon.name: "configure"; onTriggered: root.settingsRequested() }
-        QQC2.MenuItem { text: qsTr("Fenêtre classique"); icon.name: "window"; onTriggered: front.showClassicWindow() }
+        QQC2.MenuItem { text: qsTr("Settings…"); icon.name: "configure"; onTriggered: root.settingsRequested() }
+        QQC2.MenuItem { text: qsTr("Classic window"); icon.name: "window"; onTriggered: front.showClassicWindow() }
         QQC2.MenuSeparator {}
-        QQC2.MenuItem { text: qsTr("Quitter"); icon.name: "application-exit"; onTriggered: front.quit() }
+        QQC2.MenuItem { text: qsTr("Quit"); icon.name: "application-exit"; onTriggered: front.quit() }
     }
 
     QQC2.Menu {
@@ -233,21 +236,24 @@ Rectangle {
         property string key
         property string type
         property string itemTitle
+        property bool canEdit: false
+        property bool canRemove: false
+        onAboutToShow: { canEdit = front.canEdit(key); canRemove = front.canRemove(key) }
         readonly property bool isAccount: type === "account" || type === "all"
-        QQC2.MenuItem { text: qsTr("Actualiser"); icon.name: "view-refresh"; onTriggered: front.refreshItem(itemMenu.key) }
-        QQC2.MenuItem { text: qsTr("Tout marquer comme lu"); icon.name: "mail-mark-read"; onTriggered: front.markItemRead(itemMenu.key) }
+        QQC2.MenuItem { text: qsTr("Refresh"); icon.name: "view-refresh"; onTriggered: front.refreshItem(itemMenu.key) }
+        QQC2.MenuItem { text: qsTr("Mark all as read"); icon.name: "mail-mark-read"; onTriggered: front.markItemRead(itemMenu.key) }
         QQC2.MenuSeparator {}
         QQC2.MenuItem {
-            text: itemMenu.isAccount ? qsTr("Modifier le compte…") : qsTr("Propriétés…")
+            text: itemMenu.isAccount ? qsTr("Edit account…") : qsTr("Properties…")
             icon.name: "document-edit"
-            enabled: itemMenu.isAccount || itemMenu.type === "feed"
+            enabled: itemMenu.canEdit
             onTriggered: front.editItem(itemMenu.key)
         }
         QQC2.MenuItem {
-            text: itemMenu.isAccount ? qsTr("Retirer le compte…") : qsTr("Se désabonner…")
+            text: itemMenu.isAccount ? qsTr("Remove account…") : itemMenu.type === "folder" ? qsTr("Remove folder…") : qsTr("Unsubscribe…")
             icon.name: "edit-delete"
-            enabled: itemMenu.isAccount || itemMenu.type === "feed"
-            onTriggered: { removal.key = itemMenu.key; removal.account = itemMenu.isAccount; removal.name = itemMenu.itemTitle; removal.open() }
+            enabled: itemMenu.canRemove
+            onTriggered: { removal.key = itemMenu.key; removal.account = itemMenu.isAccount; removal.folder = itemMenu.type === "folder"; removal.name = itemMenu.itemTitle; removal.open() }
         }
     }
 
@@ -256,13 +262,14 @@ Rectangle {
         property string key
         property string name
         property bool account
+        property bool folder
         parent: QQC2.Overlay.overlay
-        title: account ? qsTr("Retirer ce compte ?") : qsTr("Se désabonner ?")
-        subtitle: account ? qsTr("Les articles enregistrés sur cet ordinateur seront effacés. Rien ne change sur le serveur.")
-                          : qsTr("« %1 » sera aussi retiré de votre compte en ligne.").arg(name)
+        title: account ? qsTr("Remove this account?") : folder ? qsTr("Remove this folder and its feeds?") : qsTr("Unsubscribe?")
+        subtitle: account ? qsTr("Its feeds and articles saved on this computer will be erased. Nothing changes on the online service, if there is one.")
+                          : qsTr("“%1” will be removed from this account.").arg(name)
         standardButtons: Kirigami.Dialog.Cancel
         customFooterActions: Kirigami.Action {
-            text: removal.account ? qsTr("Retirer") : qsTr("Se désabonner")
+            text: removal.account || removal.folder ? qsTr("Remove") : qsTr("Unsubscribe")
             icon.name: "edit-delete"
             onTriggered: { removal.close(); front.removeItem(removal.key) }
         }

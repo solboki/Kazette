@@ -44,7 +44,7 @@ QString ArticleList::relativeDate(const QDateTime& date) {
   const QLocale locale;
 
   if (secs >= 0 && secs < 60) {
-    return tr("à l'instant");
+    return tr("just now");
   }
   if (secs >= 0 && secs < 3600) {
     return tr("%1 min").arg(secs / 60);
@@ -53,7 +53,7 @@ QString ArticleList::relativeDate(const QDateTime& date) {
     return local.time().toString(QStringLiteral("HH:mm"));
   }
   if (local.date() == now.date().addDays(-1)) {
-    return tr("hier");
+    return tr("yesterday");
   }
   if (secs >= 0 && local.date().daysTo(now.date()) < 7) {
     return locale.toString(local.date(), QStringLiteral("ddd"));
@@ -67,19 +67,19 @@ QString ArticleList::sectionOf(const QDateTime& date) {
   const qint64 days = date.toLocalTime().date().daysTo(QDate::currentDate());
 
   if (days <= 0) {
-    return tr("Aujourd'hui");
+    return tr("Today");
   }
   if (days == 1) {
-    return tr("Hier");
+    return tr("Yesterday");
   }
   if (days < 7) {
-    return tr("Ces derniers jours");
+    return tr("Last few days");
   }
   if (days < 31) {
-    return tr("Ces dernières semaines");
+    return tr("Last few weeks");
   }
 
-  return tr("Plus ancien");
+  return tr("Older");
 }
 
 const CleanArticle& ArticleList::digest(const Message& msg) const {
@@ -120,7 +120,7 @@ QVariant ArticleList::data(const QModelIndex& index, int role) const {
     case TitleRole:
     case Qt::DisplayRole: {
       const QString title = ArticleHtml::plainText(msg->m_title);
-      return title.isEmpty() ? tr("Sans titre") : title;
+      return title.isEmpty() ? tr("Untitled") : title;
     }
     case ExcerptRole:
       return digest(*msg).text;

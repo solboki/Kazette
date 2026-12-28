@@ -12,7 +12,7 @@ QQC2.ApplicationWindow {
     property bool drawerOpen: false     // medium window: feeds slide over the list
     readonly property bool sidebarDocked: !medium && front.prefs.sidebarVisible && !focusMode
     readonly property bool typing: activeFocusItem instanceof TextInput || activeFocusItem instanceof TextEdit
-    readonly property bool dialogOpen: addFeed.visible || settings.visible || keys.visible
+    readonly property bool dialogOpen: addFeed.visible || addAccount.visible || settings.visible || keys.visible
     readonly property bool canUseKeys: front.hasAccounts && !typing && !dialogOpen && !reader.webMode
 
     width: front.prefs.windowWidth
@@ -53,6 +53,7 @@ QQC2.ApplicationWindow {
             Behavior on x { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
             onAddFeedRequested: addFeed.open()
             onSettingsRequested: settings.open()
+            onAddAccountRequested: addAccount.open()
             onChosen: window.drawerOpen = false
         }
         MouseArea {
@@ -101,7 +102,7 @@ QQC2.ApplicationWindow {
         }
     }
 
-    Welcome { anchors.fill: parent; visible: !front.hasAccounts }
+    Welcome { id: welcome; anchors.fill: parent; visible: !front.hasAccounts }
 
     // Short message, with a way back when it makes sense.
     Rectangle {
@@ -127,7 +128,7 @@ QQC2.ApplicationWindow {
             QQC2.Label { id: toastText; color: Kirigami.Theme.textColor }
             QQC2.Label {
                 visible: toast.canUndo
-                text: qsTr("Annuler")
+                text: qsTr("Undo")
                 font.weight: Font.Bold
                 color: Kirigami.Theme.highlightColor
                 TapHandler { onTapped: { front.undoMarkRead(); toast.opacity = 0 } }
@@ -151,10 +152,11 @@ QQC2.ApplicationWindow {
     }
 
     AddFeedDialog { id: addFeed }
+    AddAccountDialog { id: addAccount }
     SettingsDialog { id: settings }
     Kirigami.Dialog {
         id: keys
-        title: qsTr("Raccourcis clavier")
+        title: qsTr("Keyboard shortcuts")
         padding: 20
         standardButtons: Kirigami.Dialog.Close
         GridLayout {
@@ -162,11 +164,11 @@ QQC2.ApplicationWindow {
             columnSpacing: 28
             rowSpacing: 7
             Repeater {
-                model: [qsTr("Espace"), qsTr("Descendre, puis article suivant"), "J / K", qsTr("Article suivant / précédent"),
-                        "N", qsTr("Prochain non lu"), "S", qsTr("Favori"), "M", qsTr("Lu / non lu"), "T", qsTr("Texte complet"),
-                        "O", qsTr("Ouvrir dans le navigateur"), "C", qsTr("Copier le lien"), "F", qsTr("Lecture seule"),
-                        "B", qsTr("Afficher ou masquer les flux"), "U", qsTr("Non lus seulement"), qsTr("Maj+A"), qsTr("Tout marquer comme lu"),
-                        "Ctrl+F", qsTr("Rechercher"), "Ctrl+N", qsTr("S'abonner"), "F5", qsTr("Actualiser")]
+                model: [qsTr("Space"), qsTr("Scroll down, then next article"), "J / K", qsTr("Next / previous article"),
+                        "N", qsTr("Next unread"), "S", qsTr("Favorite"), "M", qsTr("Read / unread"), "T", qsTr("Full text"),
+                        "O", qsTr("Open in browser"), "C", qsTr("Copy link"), "F", qsTr("Focus mode"),
+                        "B", qsTr("Show or hide feeds"), "U", qsTr("Unread only"), qsTr("Shift+A"), qsTr("Mark all as read"),
+                        "Ctrl+F", qsTr("Search"), "Ctrl+N", qsTr("Subscribe"), "F5", qsTr("Refresh")]
                 delegate: QQC2.Label { required property string modelData; required property int index; text: modelData; font.weight: index % 2 ? Font.Normal : Font.DemiBold }
             }
         }
@@ -177,7 +179,7 @@ QQC2.ApplicationWindow {
     Key { sequences: ["K", "Up"]; onActivated: pane.step(-1) }
     Key { sequence: "Space"; onActivated: reader.hasArticle ? reader.pageDown() : pane.nextUnread() }
     Key { sequence: "Shift+Space"; onActivated: reader.pageUp() }
-    Key { sequence: "N"; onActivated: if (!pane.nextUnread()) front.notify(qsTr("Plus rien à lire dans cette liste"), false) }
+    Key { sequence: "N"; onActivated: if (!pane.nextUnread()) front.notify(qsTr("Nothing left to read in this list"), false) }
     Key { sequence: "S"; enabled: window.canUseKeys && reader.hasArticle; onActivated: front.toggleStar(front.article.id) }
     Key { sequence: "M"; enabled: window.canUseKeys && reader.hasArticle; onActivated: front.toggleRead(front.article.id) }
     Key { sequence: "T"; enabled: window.canUseKeys && reader.hasLink; onActivated: front.toggleFullText() }

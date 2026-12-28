@@ -1,0 +1,887 @@
+[
+[
+"AddAccountDialog",
+"Add an account",
+false
+],
+[
+"AddFeedDialog",
+"Subscribe to a feed",
+false
+],
+[
+"AddFeedDialog",
+"Subscribe",
+false
+],
+[
+"AddFeedDialog",
+"Website or feed address",
+false
+],
+[
+"ArticleList",
+"just now",
+false
+],
+[
+"ArticleList",
+"%1 min",
+false
+],
+[
+"ArticleList",
+"yesterday",
+false
+],
+[
+"ArticleList",
+"Today",
+false
+],
+[
+"ArticleList",
+"Yesterday",
+false
+],
+[
+"ArticleList",
+"Last few days",
+false
+],
+[
+"ArticleList",
+"Last few weeks",
+false
+],
+[
+"ArticleList",
+"Older",
+false
+],
+[
+"ArticleList",
+"Untitled",
+false
+],
+[
+"ArticlePane",
+"Hide feeds (B)",
+false
+],
+[
+"ArticlePane",
+"Show feeds (B)",
+false
+],
+[
+"ArticlePane",
+"All read",
+false
+],
+[
+"ArticlePane",
+"%n unread",
+true
+],
+[
+"ArticlePane",
+"Search (Ctrl+F)",
+false
+],
+[
+"ArticlePane",
+"Show read articles too (U)",
+false
+],
+[
+"ArticlePane",
+"Unread only (U)",
+false
+],
+[
+"ArticlePane",
+"Mark all as read (Shift+A)",
+false
+],
+[
+"ArticlePane",
+"Search in this list",
+false
+],
+[
+"ArticlePane",
+"No results",
+false
+],
+[
+"ArticlePane",
+"Fetching articles…",
+false
+],
+[
+"ArticlePane",
+"You are up to date",
+false
+],
+[
+"ArticlePane",
+"No unread articles here.",
+false
+],
+[
+"ArticlePane",
+"Show read articles",
+false
+],
+[
+"ArticlePane",
+"Mark as unread",
+false
+],
+[
+"ArticlePane",
+"Mark as read",
+false
+],
+[
+"ArticlePane",
+"Remove from favorites",
+false
+],
+[
+"ArticlePane",
+"Add to favorites",
+false
+],
+[
+"ArticlePane",
+"Open in browser",
+false
+],
+[
+"ArticlePane",
+"Copy link",
+false
+],
+[
+"Front",
+"Unknown error",
+false
+],
+[
+"Front",
+"%n feeds could not be refreshed",
+true
+],
+[
+"Front",
+"Untitled",
+false
+],
+[
+"Front",
+"%1 min read",
+false
+],
+[
+"Front",
+"Read on %1",
+false
+],
+[
+"Front",
+"Full text not available for this article",
+false
+],
+[
+"Front",
+"%n articles marked as read",
+true
+],
+[
+"Front",
+"Copied",
+false
+],
+[
+"Front",
+"A refresh is in progress, try again in a moment",
+false
+],
+[
+"Front",
+"This address is not valid.",
+false
+],
+[
+"Front",
+"The Nextcloud News module cannot be found.",
+false
+],
+[
+"Front",
+"No folder",
+false
+],
+[
+"Front",
+"Choose a folder.",
+false
+],
+[
+"Front",
+"Subscription added",
+false
+],
+[
+"Front",
+"This item cannot be removed",
+false
+],
+[
+"Front",
+"Cannot remove: %1",
+false
+],
+[
+"Main",
+"Undo",
+false
+],
+[
+"Main",
+"Keyboard shortcuts",
+false
+],
+[
+"Main",
+"Space",
+false
+],
+[
+"Main",
+"Scroll down, then next article",
+false
+],
+[
+"Main",
+"Next / previous article",
+false
+],
+[
+"Main",
+"Next unread",
+false
+],
+[
+"Main",
+"Favorite",
+false
+],
+[
+"Main",
+"Read / unread",
+false
+],
+[
+"Main",
+"Full text",
+false
+],
+[
+"Main",
+"Open in browser",
+false
+],
+[
+"Main",
+"Copy link",
+false
+],
+[
+"Main",
+"Focus mode",
+false
+],
+[
+"Main",
+"Show or hide feeds",
+false
+],
+[
+"Main",
+"Unread only",
+false
+],
+[
+"Main",
+"Shift+A",
+false
+],
+[
+"Main",
+"Mark all as read",
+false
+],
+[
+"Main",
+"Search",
+false
+],
+[
+"Main",
+"Subscribe",
+false
+],
+[
+"Main",
+"Refresh",
+false
+],
+[
+"Main",
+"Nothing left to read in this list",
+false
+],
+[
+"NextcloudForm",
+"Server address, for example cloud.example.com",
+false
+],
+[
+"NextcloudForm",
+"User name",
+false
+],
+[
+"NextcloudForm",
+"App password",
+false
+],
+[
+"NextcloudForm",
+"Create it in Nextcloud: Personal settings → Security → Devices & sessions.",
+false
+],
+[
+"NextcloudForm",
+"Connecting…",
+false
+],
+[
+"NextcloudForm",
+"Connect",
+false
+],
+[
+"NextcloudForm",
+"Advanced options…",
+false
+],
+[
+"NextcloudServiceEntryPoint",
+"This server responds, but the News app does not seem to be installed.",
+false
+],
+[
+"NextcloudServiceEntryPoint",
+"Nextcloud News %1 is too old: version %2 or later is required.",
+false
+],
+[
+"NextcloudServiceEntryPoint",
+"User name or password refused. With two-factor authentication, an app password is required.",
+false
+],
+[
+"NextcloudServiceEntryPoint",
+"The News app cannot be found at this address.",
+false
+],
+[
+"NextcloudServiceEntryPoint",
+"Server not found. Check the address.",
+false
+],
+[
+"NextcloudServiceRoot",
+"You are already subscribed to this feed.",
+false
+],
+[
+"NextcloudServiceRoot",
+"Nextcloud found no feed at this address.",
+false
+],
+[
+"Reader",
+"Back to the list",
+false
+],
+[
+"Reader",
+"Previous article (K)",
+false
+],
+[
+"Reader",
+"Next article (J)",
+false
+],
+[
+"Reader",
+"%n unread",
+true
+],
+[
+"Reader",
+"Reader",
+false
+],
+[
+"Reader",
+"Web page",
+false
+],
+[
+"Reader",
+"Back to the feed content (T)",
+false
+],
+[
+"Reader",
+"Get the full text (T)",
+false
+],
+[
+"Reader",
+"Remove from favorites (S)",
+false
+],
+[
+"Reader",
+"Add to favorites (S)",
+false
+],
+[
+"Reader",
+"Mark as unread (M)",
+false
+],
+[
+"Reader",
+"Mark as read (M)",
+false
+],
+[
+"Reader",
+"Appearance",
+false
+],
+[
+"Reader",
+"Open in browser (O)",
+false
+],
+[
+"Reader",
+"Focus mode (F)",
+false
+],
+[
+"Reader",
+"Fetching the full text…",
+false
+],
+[
+"Reader",
+"Choose an article",
+false
+],
+[
+"Reader",
+"Space: read and go to the next one   ·   F1: shortcuts",
+false
+],
+[
+"Reader",
+"Copy",
+false
+],
+[
+"Reader",
+"Open link",
+false
+],
+[
+"Reader",
+"Copy link address",
+false
+],
+[
+"Reader",
+"Open image",
+false
+],
+[
+"Reader",
+"Size",
+false
+],
+[
+"Reader",
+"Width",
+false
+],
+[
+"Reader",
+"Font",
+false
+],
+[
+"Reader",
+"Sans",
+false
+],
+[
+"Reader",
+"Serif",
+false
+],
+[
+"Reader",
+"Always get the full text for this feed",
+false
+],
+[
+"ServiceList",
+"On this computer",
+false
+],
+[
+"ServiceList",
+"Feeds read directly from websites, without any account",
+false
+],
+[
+"ServiceList",
+"Your own server: folders, read and favorite articles stay in sync",
+false
+],
+[
+"ServiceList",
+"%1 and other compatible services",
+false
+],
+[
+"ServiceList",
+"Your own Tiny Tiny RSS server",
+false
+],
+[
+"ServiceList",
+"Your Feedly subscriptions",
+false
+],
+[
+"ServiceList",
+"E-mails shown as articles",
+false
+],
+[
+"ServiceList",
+"Calendar events and reminders",
+false
+],
+[
+"ServiceList",
+"Articles received instantly through XMPP (PubSub)",
+false
+],
+[
+"SettingsDialog",
+"Settings",
+false
+],
+[
+"SettingsDialog",
+"Article list",
+false
+],
+[
+"SettingsDialog",
+"Show thumbnails",
+false
+],
+[
+"SettingsDialog",
+"Compact layout",
+false
+],
+[
+"SettingsDialog",
+"Oldest first",
+false
+],
+[
+"SettingsDialog",
+"Updates",
+false
+],
+[
+"SettingsDialog",
+"Automatic",
+false
+],
+[
+"SettingsDialog",
+"Never",
+false
+],
+[
+"SettingsDialog",
+"Every 15 minutes",
+false
+],
+[
+"SettingsDialog",
+"Every 30 minutes",
+false
+],
+[
+"SettingsDialog",
+"Every hour",
+false
+],
+[
+"SettingsDialog",
+"Every 3 hours",
+false
+],
+[
+"SettingsDialog",
+"Refresh on startup",
+false
+],
+[
+"SettingsDialog",
+"Window",
+false
+],
+[
+"SettingsDialog",
+"Stay in the system tray when closed",
+false
+],
+[
+"SettingsDialog",
+"Language",
+false
+],
+[
+"SettingsDialog",
+"System language",
+false
+],
+[
+"SettingsDialog",
+"The new language is used the next time Kazette starts.",
+false
+],
+[
+"SettingsDialog",
+"Advanced engine settings…",
+false
+],
+[
+"SettingsDialog",
+"Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.",
+false
+],
+[
+"Sidebar",
+"Subscribe to a feed (Ctrl+N)",
+false
+],
+[
+"Sidebar",
+"Menu",
+false
+],
+[
+"Sidebar",
+"Stop",
+false
+],
+[
+"Sidebar",
+"Refresh (F5)",
+false
+],
+[
+"Sidebar",
+"Refreshing…",
+false
+],
+[
+"Sidebar",
+"Subscribe to a feed…",
+false
+],
+[
+"Sidebar",
+"Reload the subscription list",
+false
+],
+[
+"Sidebar",
+"Add another account…",
+false
+],
+[
+"Sidebar",
+"New folder…",
+false
+],
+[
+"Sidebar",
+"Hide feeds with nothing new",
+false
+],
+[
+"Sidebar",
+"Settings…",
+false
+],
+[
+"Sidebar",
+"Classic window",
+false
+],
+[
+"Sidebar",
+"Quit",
+false
+],
+[
+"Sidebar",
+"Refresh",
+false
+],
+[
+"Sidebar",
+"Mark all as read",
+false
+],
+[
+"Sidebar",
+"Edit account…",
+false
+],
+[
+"Sidebar",
+"Properties…",
+false
+],
+[
+"Sidebar",
+"Remove account…",
+false
+],
+[
+"Sidebar",
+"Remove folder…",
+false
+],
+[
+"Sidebar",
+"Unsubscribe…",
+false
+],
+[
+"Sidebar",
+"Remove this account?",
+false
+],
+[
+"Sidebar",
+"Remove this folder and its feeds?",
+false
+],
+[
+"Sidebar",
+"Unsubscribe?",
+false
+],
+[
+"Sidebar",
+"Its feeds and articles saved on this computer will be erased. Nothing changes on the online service, if there is one.",
+false
+],
+[
+"Sidebar",
+"“%1” will be removed from this account.",
+false
+],
+[
+"Sidebar",
+"Remove",
+false
+],
+[
+"Sidebar",
+"Unsubscribe",
+false
+],
+[
+"SidebarModel",
+"This feed could not be refreshed",
+false
+],
+[
+"SidebarModel",
+"All articles",
+false
+],
+[
+"SidebarModel",
+"Unread",
+false
+],
+[
+"SidebarModel",
+"Favorites",
+false
+],
+[
+"SidebarModel",
+"Subscriptions",
+false
+],
+[
+"SidebarModel",
+"Labels",
+false
+],
+[
+"Welcome",
+"Welcome to Kazette",
+false
+],
+[
+"Welcome",
+"Connect your Nextcloud News account.",
+false
+],
+[
+"Welcome",
+"Where are your feeds? You can add other accounts later.",
+false
+],
+[
+"Welcome",
+"Choose another service",
+false
+]
+]

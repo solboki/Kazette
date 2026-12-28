@@ -12,6 +12,7 @@
 #include <librssguard/gui/dialogs/formmain.h>
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/feedreader.h>
+#include <librssguard/miscellaneous/localization.h>
 #include <librssguard/miscellaneous/mutex.h>
 #include <librssguard/miscellaneous/settings.h>
 #include <librssguard/miscellaneous/settingskeys.h>
@@ -24,6 +25,7 @@
 #include <librssguard/services/abstract/serviceroot.h>
 
 #include <QClipboard>
+#include <QDialog>
 #include <QFile>
 #include <QGuiApplication>
 #include <QLocale>
@@ -37,7 +39,9 @@
 #include <QQuickWebEngineProfile>
 #include <QQuickWindow>
 #if defined(KAZETTE_TESTS)
+#include <QDialogButtonBox>
 #include <QJsonDocument>
+#include <QPushButton>
 #include <QKeySequence>
 #include <QQmlExpression>
 #include <qpa/qwindowsysteminterface.h>
@@ -45,11 +49,36 @@
 #include <QStandardPaths>
 #include <QThreadPool>
 #include <QWebEngineUrlScheme>
+#include <QWindow>
+
+#include <algorithm>
 
 namespace {
   constexpr char GROUP_NAME[] = "kazette";
 
   // Icons of feeds, straight from the engine.
+  class ServiceIconProvider : public QQuickImageProvider {
+    public:
+      ServiceIconProvider() : QQuickImageProvider(QQuickImageProvider::Pixmap) {}
+
+      QPixmap requestPixmap(const QString& id, QSize* size, const QSize& requested) override {
+        const int side = requested.width() > 0 ? requested.width() : 64;
+        QPixmap pixmap(side, side);
+
+        pixmap.fill(Qt::transparent);
+        for (const ServiceEntryPoint* service : qApp->feedReader()->feedServices()) {
+          if (service->code() == id && !service->icon().isNull()) {
+            pixmap = service->icon().pixmap(QSize(side, side), 1.0);
+            break;
+          }
+        }
+        if (size != nullptr) {
+          *size = pixmap.size();
+        }
+        return pixmap;
+      }
+  };
+
   class FeedIconProvider : public QQuickImageProvider {
     public:
       FeedIconProvider() : QQuickImageProvider(QQuickImageProvider::Pixmap) {}
@@ -126,6 +155,24 @@ namespace {
           QWindowSystemInterface::handleMouseEvent<QWindowSystemInterface::SynchronousDelivery>(window, at, global, Qt::NoButton, Qt::LeftButton, QEvent::MouseButtonRelease);
           return;
         }
+        if (step.startsWith(QLatin1Char('&'))) {
+          // Picture, then closing, of the dialog of the engine on screen.
+          QWidget* dialog = QApplication::activeModalWidget();
+          qWarning().noquote() << "ESSAI dialogue" << (dialog ? dialog->metaObject()->className() : "aucun")
+                               << (dialog && dialog->windowHandle() && dialog->windowHandle()->transientParent() == window);
+          if (dialog != nullptr) {
+            dialog->grab().save(step.mid(step.startsWith(QLatin1String("&+")) ? 2 : 1));
+            // "&+" validates the dialog instead.
+            auto* ok = dialog->findChild<QDialogButtonBox*>();
+            if (step.startsWith(QLatin1String("&+")) && ok != nullptr && ok->button(QDialogButtonBox::Ok) != nullptr) {
+              QMetaObject::invokeMethod(ok->button(QDialogButtonBox::Ok), "click", Qt::QueuedConnection);
+            }
+            else {
+              QMetaObject::invokeMethod(dialog, "reject", Qt::QueuedConnection);
+            }
+          }
+          return;
+        }
         QQmlExpression expression(qmlContext(window), window, step);
         const QVariant value = expression.evaluate();
         fprintf(stderr, "ESSAI %s => %s\n", qPrintable(step),
@@ -147,7 +194,7 @@ namespace {
       return QString::fromLocal8Bit(ex.what());
     }
     catch (...) {
-      return Front::tr("Erreur inconnue");
+      return Front::tr("Unknown error");
     }
   }
 } // namespace
@@ -201,7 +248,7 @@ Front::Front(QObject* parent)
     loadSelected(m_articleId);
 
     if (const auto failed = results.erroredFeeds().size(); failed > 0) {
-      emit notify(tr("%n flux n'ont pas pu être actualisés", nullptr, int(failed)), false);
+      emit notify(tr("%n feeds could not be refreshed", nullptr, int(failed)), false);
     }
   });
 
@@ -284,6 +331,7 @@ void Front::setupPrefs() {
 bool Front::show() {
   m_engine = new QQmlApplicationEngine();
   m_engine->addImageProvider(QStringLiteral("flux"), new FeedIconProvider());
+  m_engine->addImageProvider(QStringLiteral("services"), new ServiceIconProvider());
   m_engine->setNetworkAccessManagerFactory(new CachedNetwork());
   m_engine->rootContext()->setContextProperty(QStringLiteral("front"), this);
   m_engine->load(QUrl(QStringLiteral("qrc:/kazette/Main.qml")));
@@ -295,6 +343,7 @@ bool Front::show() {
   m_window = qobject_cast<QQuickWindow*>(m_engine->rootObjects().constFirst());
   // The engine raises this window instead of its own one, see FormMain::display().
   qApp->setProperty("frontWindow", QVariant::fromValue<QObject*>(m_window));
+  qApp->installEventFilter(this);
   m_sidebar->rebuild();
 #if defined(KAZETTE_TESTS)
   runTestScript(m_window);
@@ -446,7 +495,7 @@ void Front::render() {
   const QString title = ArticleHtml::plainText(m_message.m_title);
 
   m_article = {{"id", m_articleId},
-               {"title", title.isEmpty() ? tr("Sans titre") : title},
+               {"title", title.isEmpty() ? tr("Untitled") : title},
                {"url", m_message.m_url},
                {"feedTitle", m_message.m_feedTitle},
                {"isRead", m_message.m_isRead},
@@ -476,9 +525,11 @@ QString Front::pageFor(const CleanArticle& article) const {
     meta << ArticleHtml::plainText(m_message.m_author).toHtmlEscaped();
   }
 
-  meta << QLocale().toString(m_message.m_created.toLocalTime(), tr("d MMMM yyyy 'à' HH:mm"));
+  const QDateTime created = m_message.m_created.toLocalTime();
+  meta << QLocale().toString(created.date(), QLocale::LongFormat) + QStringLiteral(", ") +
+            QLocale().toString(created.time(), QLocale::ShortFormat);
   if (article.words > 80) {
-    meta << tr("%1 min de lecture").arg(minutes);
+    meta << tr("%1 min read").arg(minutes);
   }
 
   QString media, cover;
@@ -520,7 +571,7 @@ QString Front::pageFor(const CleanArticle& article) const {
   page += cover + media + "<main>" + article.html + "</main>";
 
   if (linked) {
-    page += "<footer><a href=\"" + href + "\">" + tr("Lire sur %1").arg(url.host()).toHtmlEscaped() + "&ensp;↗</a></footer>";
+    page += "<footer><a href=\"" + href + "\">" + tr("Read on %1").arg(url.host()).toHtmlEscaped() + "&ensp;↗</a></footer>";
   }
 
   return page + "</article></body></html>";
@@ -569,7 +620,7 @@ void Front::fetchFull() {
         self->m_loadingFull = false;
         if (!error.isEmpty()) {
           self->m_showFull = false;
-          emit self->notify(tr("Texte complet indisponible pour cet article"), false);
+          emit self->notify(tr("Full text not available for this article"), false);
         }
         self->render();
       },
@@ -632,9 +683,7 @@ void Front::markListRead() {
   m_undoIds = m_articles->setRead(m_articles->unreadIds(), true);
 
   if (!m_undoIds.isEmpty()) {
-    emit notify(m_undoIds.size() == 1 ? tr("1 article marqué comme lu")
-                                      : tr("%1 articles marqués comme lus").arg(m_undoIds.size()),
-                true);
+    emit notify(tr("%n articles marked as read", nullptr, int(m_undoIds.size())), true);
   }
 }
 
@@ -664,7 +713,7 @@ void Front::openExternally(const QString& url) {
 
 void Front::copy(const QString& text) {
   QGuiApplication::clipboard()->setText(text);
-  emit notify(tr("Copié"), false);
+  emit notify(tr("Copied"), false);
 }
 
 // ---- Updates
@@ -706,7 +755,7 @@ void Front::stopRefresh() {
 
 void Front::syncSubscriptions() {
   if (m_busy) {
-    emit notify(tr("Une actualisation est en cours, réessayez ensuite"), false);
+    emit notify(tr("A refresh is in progress, try again in a moment"), false);
     return;
   }
 
@@ -735,7 +784,7 @@ QString Front::connectNextcloud(const QString& url, const QString& user, const Q
   }
 
   if (!QUrl(address).isValid() || QUrl(address).host().isEmpty()) {
-    return tr("Cette adresse n'est pas valide.");
+    return tr("This address is not valid.");
   }
 
   for (ServiceEntryPoint* service : qApp->feedReader()->feedServices()) {
@@ -777,11 +826,108 @@ QString Front::connectNextcloud(const QString& url, const QString& user, const Q
     }
   }
 
-  return tr("Le module Nextcloud News est introuvable.");
+  return tr("The Nextcloud News module cannot be found.");
 }
 
-void Front::addOtherAccount() {
-  qApp->mainForm()->showAddAccountDialog();
+QVariantList Front::services() const {
+  // The most common choices first, any other service of the engine after them.
+  static const QStringList order = {QStringLiteral("std-rss"), QStringLiteral("nextcloud"), QStringLiteral("greader"),
+                                    QStringLiteral("tt-rss"),  QStringLiteral("feedly"),    QStringLiteral("gmail"),
+                                    QStringLiteral("gcalendar"), QStringLiteral("xmpp")};
+  auto rank = [](const ServiceEntryPoint* service) {
+    const auto pos = order.indexOf(service->code());
+    return pos < 0 ? order.size() : pos;
+  };
+  QList<ServiceEntryPoint*> points = qApp->feedReader()->feedServices();
+  QVariantList list;
+
+  std::stable_sort(points.begin(), points.end(), [&rank](const ServiceEntryPoint* a, const ServiceEntryPoint* b) {
+    return rank(a) < rank(b);
+  });
+
+  for (const ServiceEntryPoint* service : std::as_const(points)) {
+    list << QVariantMap{{"code", service->code()},
+                        {"name", service->name()},
+                        {"description", service->description().section(QLatin1Char('\n'), 0, 0)}};
+  }
+
+  return list;
+}
+
+void Front::addAccount(const QString& code) {
+  // The dialog of the service runs its own event loop: leave the click handler first.
+  QTimer::singleShot(0, this, [this, code]() {
+    createAccount(code);
+  });
+}
+
+void Front::createAccount(const QString& code) {
+  for (ServiceEntryPoint* service : qApp->feedReader()->feedServices()) {
+    if (service->code() != code) {
+      continue;
+    }
+
+    try {
+      if (ServiceRoot* root = service->createNewRoot(); root != nullptr) {
+        m_fetchAfterSync = root->isSyncable();
+        qApp->feedReader()->feedsModel()->addServiceAccount(root, true);
+      }
+    }
+    catch (...) {
+      emit notify(errorText(std::current_exception()), false);
+    }
+    return;
+  }
+}
+
+bool Front::eventFilter(QObject* watched, QEvent* event) {
+  // Dialogs of the engine belong to its hidden window: attach them to the visible one.
+  if (event->type() == QEvent::Show && watched->isWidgetType()) {
+    if (auto* dialog = qobject_cast<QDialog*>(watched);
+        dialog != nullptr && dialog->windowHandle() != nullptr && !qApp->mainForm()->isVisible()) {
+      dialog->windowHandle()->setTransientParent(m_window);
+    }
+  }
+
+  return QObject::eventFilter(watched, event);
+}
+
+ServiceRoot* Front::folderAccount() const {
+  // Account of the current selection, or else the first one where folders can be created.
+  const RootItem* item = m_sidebar->itemForKey(m_selectedKey);
+
+  if (item != nullptr && item->account() != nullptr && item->account()->supportsCategoryAdding()) {
+    return item->account();
+  }
+  for (ServiceRoot* root : qApp->feedReader()->feedsModel()->serviceRoots()) {
+    if (root->supportsCategoryAdding()) {
+      return root;
+    }
+  }
+
+  return nullptr;
+}
+
+bool Front::canAddFolder() const {
+  return folderAccount() != nullptr;
+}
+
+void Front::addFolder() {
+  if (ServiceRoot* root = folderAccount(); root != nullptr) {
+    RootItem* item = m_sidebar->itemForKey(m_selectedKey);
+    root->addNewCategory(item != nullptr && item->account() == root ? item : root);
+    m_sidebar->scheduleRebuild();
+  }
+}
+
+bool Front::canEdit(const QString& key) const {
+  const RootItem* item = m_sidebar->itemForKey(key);
+  return item != nullptr && item->canBeEdited();
+}
+
+bool Front::canRemove(const QString& key) const {
+  const RootItem* item = m_sidebar->itemForKey(key);
+  return item != nullptr && item->canBeDeleted();
 }
 
 QVariantList Front::folders() const {
@@ -794,7 +940,7 @@ QVariantList Front::folders() const {
     }
 
     list << QVariantMap{{"key", SidebarModel::keyOf(root)},
-                        {"title", roots.size() > 1 ? root->title() : tr("Aucun dossier")}};
+                        {"title", roots.size() > 1 ? root->title() : tr("No folder")}};
     for (Category* category : root->getSubTreeCategories()) {
       list << QVariantMap{{"key", SidebarModel::keyOf(category)}, {"title", category->title()}};
     }
@@ -808,7 +954,7 @@ QString Front::addFeed(const QString& url, const QString& folder_key) {
   QString address = url.trimmed();
 
   if (parent == nullptr) {
-    return tr("Choisissez un dossier.");
+    return tr("Choose a folder.");
   }
   if (!address.contains(QLatin1String("://"))) {
     address.prepend(QLatin1String("https://"));
@@ -823,7 +969,7 @@ QString Front::addFeed(const QString& url, const QString& folder_key) {
   }
 
   if (!qApp->feedUpdateLock()->tryLock()) {
-    return tr("Une actualisation est en cours, réessayez dans un instant.");
+    return tr("A refresh is in progress, try again in a moment");
   }
 
   QString error;
@@ -838,7 +984,7 @@ QString Front::addFeed(const QString& url, const QString& folder_key) {
   if (error.isEmpty()) {
     m_fetchAfterSync = true;
     root->requestSyncIn();
-    emit notify(tr("Abonnement ajouté"), false);
+    emit notify(tr("Subscription added"), false);
   }
 
   return error;
@@ -848,11 +994,11 @@ void Front::removeItem(const QString& key) {
   RootItem* item = m_sidebar->itemForKey(key);
 
   if (item == nullptr || !item->canBeDeleted()) {
-    emit notify(tr("Cet élément ne peut pas être supprimé"), false);
+    emit notify(tr("This item cannot be removed"), false);
     return;
   }
   if (!qApp->feedUpdateLock()->tryLock()) {
-    emit notify(tr("Une actualisation est en cours, réessayez ensuite"), false);
+    emit notify(tr("A refresh is in progress, try again in a moment"), false);
     return;
   }
 
@@ -863,7 +1009,7 @@ void Front::removeItem(const QString& key) {
     item->deleteItem();
   }
   catch (...) {
-    emit notify(tr("Suppression impossible : %1").arg(errorText(std::current_exception())), false);
+    emit notify(tr("Cannot remove: %1").arg(errorText(std::current_exception())), false);
   }
 
   qApp->feedUpdateLock()->unlock();
@@ -878,7 +1024,7 @@ void Front::editItem(const QString& key) {
     return;
   }
   if (!qApp->feedUpdateLock()->tryLock()) {
-    emit notify(tr("Une actualisation est en cours, réessayez ensuite"), false);
+    emit notify(tr("A refresh is in progress, try again in a moment"), false);
     return;
   }
 
@@ -930,6 +1076,41 @@ bool Front::updateOnStartup() const {
 void Front::setUpdateOnStartup(bool enabled) {
   qApp->settings()->setValue(GROUP(Feeds), Feeds::FeedsUpdateOnStartup, enabled);
   emit engineSettingsChanged();
+}
+
+QString Front::language() const {
+  return qApp->settings()->contains(GROUP(General), General::Language)
+           ? qApp->settings()->value(GROUP(General), SETTING(General::Language)).toString()
+           : QString();
+}
+
+void Front::setLanguage(const QString& code) {
+  if (code.isEmpty()) {
+    qApp->settings()->remove(GROUP(General), General::Language);
+  }
+  else {
+    qApp->settings()->setValue(GROUP(General), General::Language, code);
+  }
+  emit engineSettingsChanged();
+}
+
+QVariantList Front::languages() const {
+  QVariantList list;
+
+  for (const Language& language : qApp->localization()->installedLanguages()) {
+    const QLocale locale(language.m_code);
+    QString name = locale.nativeLanguageName();
+
+    if (!name.isEmpty()) {
+      name[0] = name.at(0).toUpper();
+    }
+    if (language.m_code.contains(QLatin1Char('_')) && !name.contains(QLatin1Char('('))) {
+      name += QStringLiteral(" (%1)").arg(locale.nativeTerritoryName());
+    }
+    list << QVariantMap{{"code", language.m_code}, {"name", name}};
+  }
+
+  return list;
 }
 
 void Front::showEngineSettings() {

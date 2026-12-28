@@ -213,9 +213,9 @@ QString NextcloudServiceRoot::addFeedDirectly(const QString& url, int folder_id)
   catch (const NetworkException& ex) {
     switch (ex.networkError()) {
       case QNetworkReply::NetworkError::ContentConflictError:
-        return tr("Vous êtes déjà abonné à ce flux.");
+        return tr("You are already subscribed to this feed.");
       case QNetworkReply::NetworkError::UnknownContentError:
-        return tr("Nextcloud n'a trouvé aucun flux à cette adresse.");
+        return tr("Nextcloud found no feed at this address.");
       default:
         return ex.message();
     }

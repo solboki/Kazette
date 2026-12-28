@@ -1,0 +1,757 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ru" sourcelanguage="en">
+<context>
+    <name>AddAccountDialog</name>
+    <message>
+        <source>Add an account</source>
+        <translation>Добавить учётную запись</translation>
+    </message>
+</context>
+<context>
+    <name>AddFeedDialog</name>
+    <message>
+        <source>Subscribe to a feed</source>
+        <translation>Подписаться на канал</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Подписаться</translation>
+    </message>
+    <message>
+        <source>Website or feed address</source>
+        <translation>Адрес сайта или канала</translation>
+    </message>
+</context>
+<context>
+    <name>ArticleList</name>
+    <message>
+        <source>just now</source>
+        <translation>только что</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 мин</translation>
+    </message>
+    <message>
+        <source>yesterday</source>
+        <translation>вчера</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Сегодня</translation>
+    </message>
+    <message>
+        <source>Yesterday</source>
+        <translation>Вчера</translation>
+    </message>
+    <message>
+        <source>Last few days</source>
+        <translation>Последние дни</translation>
+    </message>
+    <message>
+        <source>Last few weeks</source>
+        <translation>Последние недели</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Более старые</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation>Без названия</translation>
+    </message>
+</context>
+<context>
+    <name>ArticlePane</name>
+    <message>
+        <source>Hide feeds (B)</source>
+        <translation>Скрыть каналы (B)</translation>
+    </message>
+    <message>
+        <source>Show feeds (B)</source>
+        <translation>Показать каналы (B)</translation>
+    </message>
+    <message>
+        <source>All read</source>
+        <translation>Всё прочитано</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n непрочитанная</numerusform><numerusform>%n непрочитанные</numerusform><numerusform>%n непрочитанных</numerusform></translation>
+    </message>
+    <message>
+        <source>Search (Ctrl+F)</source>
+        <translation>Поиск (Ctrl+F)</translation>
+    </message>
+    <message>
+        <source>Show read articles too (U)</source>
+        <translation>Показать и прочитанные статьи (U)</translation>
+    </message>
+    <message>
+        <source>Unread only (U)</source>
+        <translation>Только непрочитанные (U)</translation>
+    </message>
+    <message>
+        <source>Mark all as read (Shift+A)</source>
+        <translation>Отметить всё как прочитанное (Shift+A)</translation>
+    </message>
+    <message>
+        <source>Search in this list</source>
+        <translation>Поиск в этом списке</translation>
+    </message>
+    <message>
+        <source>No results</source>
+        <translation>Ничего не найдено</translation>
+    </message>
+    <message>
+        <source>Fetching articles…</source>
+        <translation>Загрузка статей…</translation>
+    </message>
+    <message>
+        <source>You are up to date</source>
+        <translation>Вы всё прочитали</translation>
+    </message>
+    <message>
+        <source>No unread articles here.</source>
+        <translation>Здесь нет непрочитанных статей.</translation>
+    </message>
+    <message>
+        <source>Show read articles</source>
+        <translation>Показать прочитанные статьи</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Отметить как непрочитанное</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Отметить как прочитанное</translation>
+    </message>
+    <message>
+        <source>Remove from favorites</source>
+        <translation>Удалить из избранного</translation>
+    </message>
+    <message>
+        <source>Add to favorites</source>
+        <translation>Добавить в избранное</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>Открыть в браузере</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Копировать ссылку</translation>
+    </message>
+</context>
+<context>
+    <name>Front</name>
+    <message>
+        <source>Unknown error</source>
+        <translation>Неизвестная ошибка</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n feeds could not be refreshed</source>
+        <translation><numerusform>Не удалось обновить %n канал</numerusform><numerusform>Не удалось обновить %n канала</numerusform><numerusform>Не удалось обновить %n каналов</numerusform></translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation>Без названия</translation>
+    </message>
+    <message>
+        <source>%1 min read</source>
+        <translation>%1 мин чтения</translation>
+    </message>
+    <message>
+        <source>Read on %1</source>
+        <translation>Читать на %1</translation>
+    </message>
+    <message>
+        <source>Full text not available for this article</source>
+        <translation>Полный текст этой статьи недоступен</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n articles marked as read</source>
+        <translation><numerusform>%n статья отмечена как прочитанная</numerusform><numerusform>%n статьи отмечены как прочитанные</numerusform><numerusform>%n статей отмечено как прочитанные</numerusform></translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Скопировано</translation>
+    </message>
+    <message>
+        <source>A refresh is in progress, try again in a moment</source>
+        <translation>Выполняется обновление, повторите попытку чуть позже</translation>
+    </message>
+    <message>
+        <source>This address is not valid.</source>
+        <translation>Недопустимый адрес.</translation>
+    </message>
+    <message>
+        <source>The Nextcloud News module cannot be found.</source>
+        <translation>Не удалось найти модуль Nextcloud News.</translation>
+    </message>
+    <message>
+        <source>No folder</source>
+        <translation>Без папки</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Выберите папку.</translation>
+    </message>
+    <message>
+        <source>Subscription added</source>
+        <translation>Подписка добавлена</translation>
+    </message>
+    <message>
+        <source>This item cannot be removed</source>
+        <translation>Этот элемент нельзя удалить</translation>
+    </message>
+    <message>
+        <source>Cannot remove: %1</source>
+        <translation>Не удалось удалить: %1</translation>
+    </message>
+</context>
+<context>
+    <name>Main</name>
+    <message>
+        <source>Undo</source>
+        <translation>Отменить</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>Комбинации клавиш</translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation>Пробел</translation>
+    </message>
+    <message>
+        <source>Scroll down, then next article</source>
+        <translation>Прокрутить вниз, затем следующая статья</translation>
+    </message>
+    <message>
+        <source>Next / previous article</source>
+        <translation>Следующая / предыдущая статья</translation>
+    </message>
+    <message>
+        <source>Next unread</source>
+        <translation>Следующая непрочитанная</translation>
+    </message>
+    <message>
+        <source>Favorite</source>
+        <translation>Избранное</translation>
+    </message>
+    <message>
+        <source>Read / unread</source>
+        <translation>Прочитано / не прочитано</translation>
+    </message>
+    <message>
+        <source>Full text</source>
+        <translation>Полный текст</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>Открыть в браузере</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Копировать ссылку</translation>
+    </message>
+    <message>
+        <source>Focus mode</source>
+        <translation>Режим концентрации</translation>
+    </message>
+    <message>
+        <source>Show or hide feeds</source>
+        <translation>Показать или скрыть каналы</translation>
+    </message>
+    <message>
+        <source>Unread only</source>
+        <translation>Только непрочитанные</translation>
+    </message>
+    <message>
+        <source>Shift+A</source>
+        <translation>Shift+A</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Отметить всё как прочитанное</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Подписаться</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Обновить</translation>
+    </message>
+    <message>
+        <source>Nothing left to read in this list</source>
+        <translation>В этом списке больше нечего читать</translation>
+    </message>
+</context>
+<context>
+    <name>NextcloudForm</name>
+    <message>
+        <source>Server address, for example cloud.example.com</source>
+        <translation>Адрес сервера, например cloud.example.com</translation>
+    </message>
+    <message>
+        <source>User name</source>
+        <translation>Имя пользователя</translation>
+    </message>
+    <message>
+        <source>App password</source>
+        <translation>Пароль приложения</translation>
+    </message>
+    <message>
+        <source>Create it in Nextcloud: Personal settings → Security → Devices &amp; sessions.</source>
+        <translation>Создайте его в Nextcloud: Личные настройки → Безопасность → Устройства и сеансы.</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>Подключение…</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Подключиться</translation>
+    </message>
+    <message>
+        <source>Advanced options…</source>
+        <translation>Дополнительные параметры…</translation>
+    </message>
+</context>
+<context>
+    <name>NextcloudServiceEntryPoint</name>
+    <message>
+        <source>This server responds, but the News app does not seem to be installed.</source>
+        <translation>Сервер отвечает, но приложение News, по-видимому, не установлено.</translation>
+    </message>
+    <message>
+        <source>Nextcloud News %1 is too old: version %2 or later is required.</source>
+        <translation>Версия Nextcloud News %1 устарела: требуется %2 или более новая.</translation>
+    </message>
+    <message>
+        <source>User name or password refused. With two-factor authentication, an app password is required.</source>
+        <translation>Имя пользователя или пароль отклонены. При двухфакторной аутентификации требуется пароль приложения.</translation>
+    </message>
+    <message>
+        <source>The News app cannot be found at this address.</source>
+        <translation>Приложение News не найдено по этому адресу.</translation>
+    </message>
+    <message>
+        <source>Server not found. Check the address.</source>
+        <translation>Сервер не найден. Проверьте адрес.</translation>
+    </message>
+</context>
+<context>
+    <name>NextcloudServiceRoot</name>
+    <message>
+        <source>You are already subscribed to this feed.</source>
+        <translation>Вы уже подписаны на этот канал.</translation>
+    </message>
+    <message>
+        <source>Nextcloud found no feed at this address.</source>
+        <translation>Nextcloud не нашёл канал по этому адресу.</translation>
+    </message>
+</context>
+<context>
+    <name>Reader</name>
+    <message>
+        <source>Back to the list</source>
+        <translation>Назад к списку</translation>
+    </message>
+    <message>
+        <source>Previous article (K)</source>
+        <translation>Предыдущая статья (K)</translation>
+    </message>
+    <message>
+        <source>Next article (J)</source>
+        <translation>Следующая статья (J)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n непрочитанная</numerusform><numerusform>%n непрочитанные</numerusform><numerusform>%n непрочитанных</numerusform></translation>
+    </message>
+    <message>
+        <source>Reader</source>
+        <translation>Чтение</translation>
+    </message>
+    <message>
+        <source>Web page</source>
+        <translation>Веб-страница</translation>
+    </message>
+    <message>
+        <source>Back to the feed content (T)</source>
+        <translation>Вернуться к содержимому канала (T)</translation>
+    </message>
+    <message>
+        <source>Get the full text (T)</source>
+        <translation>Получить полный текст (T)</translation>
+    </message>
+    <message>
+        <source>Remove from favorites (S)</source>
+        <translation>Удалить из избранного (S)</translation>
+    </message>
+    <message>
+        <source>Add to favorites (S)</source>
+        <translation>Добавить в избранное (S)</translation>
+    </message>
+    <message>
+        <source>Mark as unread (M)</source>
+        <translation>Отметить как непрочитанное (M)</translation>
+    </message>
+    <message>
+        <source>Mark as read (M)</source>
+        <translation>Отметить как прочитанное (M)</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Внешний вид</translation>
+    </message>
+    <message>
+        <source>Open in browser (O)</source>
+        <translation>Открыть в браузере (O)</translation>
+    </message>
+    <message>
+        <source>Focus mode (F)</source>
+        <translation>Режим концентрации (F)</translation>
+    </message>
+    <message>
+        <source>Fetching the full text…</source>
+        <translation>Загрузка полного текста…</translation>
+    </message>
+    <message>
+        <source>Choose an article</source>
+        <translation>Выберите статью</translation>
+    </message>
+    <message>
+        <source>Space: read and go to the next one   ·   F1: shortcuts</source>
+        <translation>Пробел: читать и перейти к следующей   ·   F1: комбинации клавиш</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Копировать</translation>
+    </message>
+    <message>
+        <source>Open link</source>
+        <translation>Открыть ссылку</translation>
+    </message>
+    <message>
+        <source>Copy link address</source>
+        <translation>Копировать адрес ссылки</translation>
+    </message>
+    <message>
+        <source>Open image</source>
+        <translation>Открыть изображение</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Размер</translation>
+    </message>
+    <message>
+        <source>Width</source>
+        <translation>Ширина</translation>
+    </message>
+    <message>
+        <source>Font</source>
+        <translation>Шрифт</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>Без засечек</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>С засечками</translation>
+    </message>
+    <message>
+        <source>Always get the full text for this feed</source>
+        <translation>Всегда получать полный текст для этого канала</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceList</name>
+    <message>
+        <source>On this computer</source>
+        <translation>На этом компьютере</translation>
+    </message>
+    <message>
+        <source>Feeds read directly from websites, without any account</source>
+        <translation>Каналы загружаются прямо с сайтов, без учётной записи</translation>
+    </message>
+    <message>
+        <source>Your own server: folders, read and favorite articles stay in sync</source>
+        <translation>Ваш собственный сервер: папки, прочитанные и избранные статьи синхронизируются</translation>
+    </message>
+    <message>
+        <source>%1 and other compatible services</source>
+        <translation>%1 и другие совместимые службы</translation>
+    </message>
+    <message>
+        <source>Your own Tiny Tiny RSS server</source>
+        <translation>Ваш собственный сервер Tiny Tiny RSS</translation>
+    </message>
+    <message>
+        <source>Your Feedly subscriptions</source>
+        <translation>Ваши подписки Feedly</translation>
+    </message>
+    <message>
+        <source>E-mails shown as articles</source>
+        <translation>Электронные письма в виде статей</translation>
+    </message>
+    <message>
+        <source>Calendar events and reminders</source>
+        <translation>События и напоминания календаря</translation>
+    </message>
+    <message>
+        <source>Articles received instantly through XMPP (PubSub)</source>
+        <translation>Статьи, мгновенно получаемые через XMPP (PubSub)</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsDialog</name>
+    <message>
+        <source>Settings</source>
+        <translation>Настройка</translation>
+    </message>
+    <message>
+        <source>Article list</source>
+        <translation>Список статей</translation>
+    </message>
+    <message>
+        <source>Show thumbnails</source>
+        <translation>Показывать миниатюры</translation>
+    </message>
+    <message>
+        <source>Compact layout</source>
+        <translation>Компактный вид</translation>
+    </message>
+    <message>
+        <source>Oldest first</source>
+        <translation>Сначала старые</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Обновление</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматически</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Никогда</translation>
+    </message>
+    <message>
+        <source>Every 15 minutes</source>
+        <translation>Каждые 15 минут</translation>
+    </message>
+    <message>
+        <source>Every 30 minutes</source>
+        <translation>Каждые 30 минут</translation>
+    </message>
+    <message>
+        <source>Every hour</source>
+        <translation>Каждый час</translation>
+    </message>
+    <message>
+        <source>Every 3 hours</source>
+        <translation>Каждые 3 часа</translation>
+    </message>
+    <message>
+        <source>Refresh on startup</source>
+        <translation>Обновлять при запуске</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Окно</translation>
+    </message>
+    <message>
+        <source>Stay in the system tray when closed</source>
+        <translation>Оставаться в системном лотке при закрытии</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Язык</translation>
+    </message>
+    <message>
+        <source>System language</source>
+        <translation>Язык системы</translation>
+    </message>
+    <message>
+        <source>The new language is used the next time Kazette starts.</source>
+        <translation>Новый язык будет использован при следующем запуске Kazette.</translation>
+    </message>
+    <message>
+        <source>Advanced engine settings…</source>
+        <translation>Дополнительные параметры движка…</translation>
+    </message>
+    <message>
+        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
+        <translation>Приложение Kazette основано на движке RSS Guard 5.3.1, автор — Martin Rotter. Свободное ПО, лицензия GPL 3.</translation>
+    </message>
+</context>
+<context>
+    <name>Sidebar</name>
+    <message>
+        <source>Subscribe to a feed (Ctrl+N)</source>
+        <translation>Подписаться на канал (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Меню</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Остановить</translation>
+    </message>
+    <message>
+        <source>Refresh (F5)</source>
+        <translation>Обновить (F5)</translation>
+    </message>
+    <message>
+        <source>Refreshing…</source>
+        <translation>Обновление…</translation>
+    </message>
+    <message>
+        <source>Subscribe to a feed…</source>
+        <translation>Подписаться на канал…</translation>
+    </message>
+    <message>
+        <source>Reload the subscription list</source>
+        <translation>Перезагрузить список подписок</translation>
+    </message>
+    <message>
+        <source>Add another account…</source>
+        <translation>Добавить другую учётную запись…</translation>
+    </message>
+    <message>
+        <source>New folder…</source>
+        <translation>Создать папку…</translation>
+    </message>
+    <message>
+        <source>Hide feeds with nothing new</source>
+        <translation>Скрыть каналы без новых статей</translation>
+    </message>
+    <message>
+        <source>Settings…</source>
+        <translation>Настроить…</translation>
+    </message>
+    <message>
+        <source>Classic window</source>
+        <translation>Классическое окно</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Выход</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Обновить</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Отметить всё как прочитанное</translation>
+    </message>
+    <message>
+        <source>Edit account…</source>
+        <translation>Изменить учётную запись…</translation>
+    </message>
+    <message>
+        <source>Properties…</source>
+        <translation>Свойства…</translation>
+    </message>
+    <message>
+        <source>Remove account…</source>
+        <translation>Удалить учётную запись…</translation>
+    </message>
+    <message>
+        <source>Remove folder…</source>
+        <translation>Удалить папку…</translation>
+    </message>
+    <message>
+        <source>Unsubscribe…</source>
+        <translation>Отписаться…</translation>
+    </message>
+    <message>
+        <source>Remove this account?</source>
+        <translation>Удалить эту учётную запись?</translation>
+    </message>
+    <message>
+        <source>Remove this folder and its feeds?</source>
+        <translation>Удалить эту папку и её каналы?</translation>
+    </message>
+    <message>
+        <source>Unsubscribe?</source>
+        <translation>Отписаться?</translation>
+    </message>
+    <message>
+        <source>Its feeds and articles saved on this computer will be erased. Nothing changes on the online service, if there is one.</source>
+        <translation>Её каналы и статьи, сохранённые на этом компьютере, будут удалены. В онлайн-службе, если она используется, ничего не изменится.</translation>
+    </message>
+    <message>
+        <source>“%1” will be removed from this account.</source>
+        <translation>«%1» будет удалено из этой учётной записи.</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Unsubscribe</source>
+        <translation>Отписаться</translation>
+    </message>
+</context>
+<context>
+    <name>SidebarModel</name>
+    <message>
+        <source>This feed could not be refreshed</source>
+        <translation>Не удалось обновить этот канал</translation>
+    </message>
+    <message>
+        <source>All articles</source>
+        <translation>Все статьи</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Непрочитанные</translation>
+    </message>
+    <message>
+        <source>Favorites</source>
+        <translation>Избранное</translation>
+    </message>
+    <message>
+        <source>Subscriptions</source>
+        <translation>Подписки</translation>
+    </message>
+    <message>
+        <source>Labels</source>
+        <translation>Метки</translation>
+    </message>
+</context>
+<context>
+    <name>Welcome</name>
+    <message>
+        <source>Welcome to Kazette</source>
+        <translation>Добро пожаловать в Kazette</translation>
+    </message>
+    <message>
+        <source>Connect your Nextcloud News account.</source>
+        <translation>Подключите свою учётную запись Nextcloud News.</translation>
+    </message>
+    <message>
+        <source>Where are your feeds? You can add other accounts later.</source>
+        <translation>Где находятся ваши каналы? Другие учётные записи можно добавить позже.</translation>
+    </message>
+    <message>
+        <source>Choose another service</source>
+        <translation>Выбрать другую службу</translation>
+    </message>
+</context>
+</TS>

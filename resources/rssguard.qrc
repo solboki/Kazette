@@ -100,6 +100,29 @@
 
     <file>desktop/rssguard.desktop.in</file>
 
+    <file>../localization/kazette_cs.qm</file>
+    <file>../localization/kazette_da.qm</file>
+    <file>../localization/kazette_de.qm</file>
+    <file>../localization/kazette_en_GB.qm</file>
+    <file>../localization/kazette_en_US.qm</file>
+    <file>../localization/kazette_es.qm</file>
+    <file>../localization/kazette_fi.qm</file>
+    <file>../localization/kazette_fr.qm</file>
+    <file>../localization/kazette_gl.qm</file>
+    <file>../localization/kazette_id.qm</file>
+    <file>../localization/kazette_it.qm</file>
+    <file>../localization/kazette_ja.qm</file>
+    <file>../localization/kazette_lt.qm</file>
+    <file>../localization/kazette_nl.qm</file>
+    <file>../localization/kazette_pl.qm</file>
+    <file>../localization/kazette_pt_BR.qm</file>
+    <file>../localization/kazette_pt.qm</file>
+    <file>../localization/kazette_ru.qm</file>
+    <file>../localization/kazette_sv.qm</file>
+    <file>../localization/kazette_tr.qm</file>
+    <file>../localization/kazette_uk.qm</file>
+    <file>../localization/kazette_zh_CN.qm</file>
+    <file>../localization/kazette_zh_TW.qm</file>
     <file>../localization/rssguard_cs.qm</file>
     <file>../localization/rssguard_da.qm</file>
     <file>../localization/rssguard_de.qm</file>

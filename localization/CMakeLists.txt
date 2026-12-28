@@ -21,7 +21,7 @@ if(BUILD_WITH_QT6 AND UPDATE_TRANSLATIONS)
 endif()
 
 # Collect application and Qt catalogs without translation-update staging files.
-FILE(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/rssguard_*.ts ${CMAKE_CURRENT_SOURCE_DIR}/qtbase_*.ts)
+FILE(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/rssguard_*.ts ${CMAKE_CURRENT_SOURCE_DIR}/qtbase_*.ts ${CMAKE_CURRENT_SOURCE_DIR}/kazette_*.ts)
 
 set_source_files_properties(${TS_FILES} PROPERTIES OUTPUT_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}")
 

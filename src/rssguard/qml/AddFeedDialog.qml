@@ -5,7 +5,7 @@ import org.kde.kirigami as Kirigami
 
 Kirigami.Dialog {
     id: dialog
-    title: qsTr("S'abonner à un flux")
+    title: qsTr("Subscribe to a feed")
     preferredWidth: 440
     padding: 20
     standardButtons: Kirigami.Dialog.Cancel
@@ -20,7 +20,7 @@ Kirigami.Dialog {
     onOpened: address.forceActiveFocus()
 
     customFooterActions: Kirigami.Action {
-        text: qsTr("S'abonner")
+        text: qsTr("Subscribe")
         icon.name: "list-add"
         enabled: address.text.trim().length > 0
         onTriggered: dialog.submit()
@@ -28,7 +28,7 @@ Kirigami.Dialog {
 
     ColumnLayout {
         spacing: 10
-        QQC2.TextField { id: address; Layout.fillWidth: true; placeholderText: qsTr("Adresse du site ou du flux"); onAccepted: dialog.submit() }
+        QQC2.TextField { id: address; Layout.fillWidth: true; placeholderText: qsTr("Website or feed address"); onAccepted: dialog.submit() }
         QQC2.ComboBox { id: folder; Layout.fillWidth: true; textRole: "title"; valueRole: "key" }
         Kirigami.InlineMessage { id: problem; Layout.fillWidth: true; type: Kirigami.MessageType.Error; visible: text.length > 0 }
     }

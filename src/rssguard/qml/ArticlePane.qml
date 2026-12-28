@@ -58,7 +58,7 @@ Rectangle {
 
             IconButton {
                 icon.name: "sidebar-collapse-left"
-                tip: root.sidebarShown ? qsTr("Masquer les flux (B)") : qsTr("Afficher les flux (B)")
+                tip: root.sidebarShown ? qsTr("Hide feeds (B)") : qsTr("Show feeds (B)")
                 onClicked: root.toggleSidebar()
             }
             ColumnLayout {
@@ -74,8 +74,7 @@ Rectangle {
                 }
                 QQC2.Label {
                     Layout.fillWidth: true
-                    text: front.articles.unread === 0 ? qsTr("Tout est lu")
-                          : front.articles.unread === 1 ? qsTr("1 non lu") : qsTr("%1 non lus").arg(front.articles.unread)
+                    text: front.articles.unread === 0 ? qsTr("All read") : qsTr("%n unread", "", front.articles.unread)
                     font.pixelSize: 11
                     opacity: 0.6
                     elide: Text.ElideRight
@@ -84,19 +83,19 @@ Rectangle {
             IconButton {
                 icon.name: "search"
                 active: search.visible
-                tip: qsTr("Rechercher (Ctrl+F)")
+                tip: qsTr("Search (Ctrl+F)")
                 onClicked: search.visible ? search.dismiss() : root.focusSearch()
             }
             IconButton {
                 icon.name: "view-filter"
                 active: front.prefs.unreadOnly
-                tip: front.prefs.unreadOnly ? qsTr("Afficher aussi les articles lus (U)") : qsTr("Seulement les non lus (U)")
+                tip: front.prefs.unreadOnly ? qsTr("Show read articles too (U)") : qsTr("Unread only (U)")
                 onClicked: front.prefs.unreadOnly = !front.prefs.unreadOnly
             }
             IconButton {
                 icon.name: "mail-mark-read"
                 enabled: front.articles.unread > 0
-                tip: qsTr("Tout marquer comme lu (Maj+A)")
+                tip: qsTr("Mark all as read (Shift+A)")
                 onClicked: front.markListRead()
             }
         }
@@ -108,7 +107,7 @@ Rectangle {
             Layout.leftMargin: 12
             Layout.rightMargin: 12
             Layout.bottomMargin: 8
-            placeholderText: qsTr("Rechercher dans cette liste")
+            placeholderText: qsTr("Search in this list")
             function dismiss() { text = ""; visible = false; front.searchText(""); list.forceActiveFocus() }
             onTextChanged: searchDelay.restart()
             Keys.onEscapePressed: dismiss()
@@ -298,11 +297,11 @@ Rectangle {
                 width: parent.width - 60
                 visible: list.count === 0 && front.hasAccounts
                 icon.name: search.text.length > 0 ? "search" : front.busy ? "view-refresh" : "checkmark"
-                text: search.text.length > 0 ? qsTr("Aucun résultat") : front.busy ? qsTr("Récupération des articles…") : qsTr("Vous êtes à jour")
-                explanation: search.text.length === 0 && !front.busy && front.prefs.unreadOnly ? qsTr("Aucun article non lu ici.") : ""
+                text: search.text.length > 0 ? qsTr("No results") : front.busy ? qsTr("Fetching articles…") : qsTr("You are up to date")
+                explanation: search.text.length === 0 && !front.busy && front.prefs.unreadOnly ? qsTr("No unread articles here.") : ""
                 helpfulAction: Kirigami.Action {
                     enabled: search.text.length === 0 && !front.busy && front.prefs.unreadOnly
-                    text: qsTr("Afficher les articles lus")
+                    text: qsTr("Show read articles")
                     onTriggered: front.prefs.unreadOnly = false
                 }
             }
@@ -315,10 +314,10 @@ Rectangle {
         property string url
         property bool isRead
         property bool isStarred
-        QQC2.MenuItem { text: menu.isRead ? qsTr("Marquer comme non lu") : qsTr("Marquer comme lu"); icon.name: "mail-mark-read"; onTriggered: front.toggleRead(menu.articleId) }
-        QQC2.MenuItem { text: menu.isStarred ? qsTr("Retirer des favoris") : qsTr("Ajouter aux favoris"); icon.name: "starred-symbolic"; onTriggered: front.toggleStar(menu.articleId) }
+        QQC2.MenuItem { text: menu.isRead ? qsTr("Mark as unread") : qsTr("Mark as read"); icon.name: "mail-mark-read"; onTriggered: front.toggleRead(menu.articleId) }
+        QQC2.MenuItem { text: menu.isStarred ? qsTr("Remove from favorites") : qsTr("Add to favorites"); icon.name: "starred-symbolic"; onTriggered: front.toggleStar(menu.articleId) }
         QQC2.MenuSeparator {}
-        QQC2.MenuItem { text: qsTr("Ouvrir dans le navigateur"); icon.name: "internet-services"; enabled: menu.url.length > 0; onTriggered: front.openExternally(menu.url) }
-        QQC2.MenuItem { text: qsTr("Copier le lien"); icon.name: "edit-copy"; enabled: menu.url.length > 0; onTriggered: front.copy(menu.url) }
+        QQC2.MenuItem { text: qsTr("Open in browser"); icon.name: "internet-services"; enabled: menu.url.length > 0; onTriggered: front.openExternally(menu.url) }
+        QQC2.MenuItem { text: qsTr("Copy link"); icon.name: "edit-copy"; enabled: menu.url.length > 0; onTriggered: front.copy(menu.url) }
     }
 }

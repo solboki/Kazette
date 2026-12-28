@@ -1,0 +1,757 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="pt" sourcelanguage="en">
+<context>
+    <name>AddAccountDialog</name>
+    <message>
+        <source>Add an account</source>
+        <translation>Adicionar uma conta</translation>
+    </message>
+</context>
+<context>
+    <name>AddFeedDialog</name>
+    <message>
+        <source>Subscribe to a feed</source>
+        <translation>Subscrever um canal</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Subscrever</translation>
+    </message>
+    <message>
+        <source>Website or feed address</source>
+        <translation>Endereço da página Web ou do canal</translation>
+    </message>
+</context>
+<context>
+    <name>ArticleList</name>
+    <message>
+        <source>just now</source>
+        <translation>agora mesmo</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>yesterday</source>
+        <translation>ontem</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Hoje</translation>
+    </message>
+    <message>
+        <source>Yesterday</source>
+        <translation>Ontem</translation>
+    </message>
+    <message>
+        <source>Last few days</source>
+        <translation>Últimos dias</translation>
+    </message>
+    <message>
+        <source>Last few weeks</source>
+        <translation>Últimas semanas</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Mais antigos</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation>Sem título</translation>
+    </message>
+</context>
+<context>
+    <name>ArticlePane</name>
+    <message>
+        <source>Hide feeds (B)</source>
+        <translation>Esconder os canais (B)</translation>
+    </message>
+    <message>
+        <source>Show feeds (B)</source>
+        <translation>Mostrar os canais (B)</translation>
+    </message>
+    <message>
+        <source>All read</source>
+        <translation>Tudo lido</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n por ler</numerusform><numerusform>%n por ler</numerusform></translation>
+    </message>
+    <message>
+        <source>Search (Ctrl+F)</source>
+        <translation>Procurar (Ctrl+F)</translation>
+    </message>
+    <message>
+        <source>Show read articles too (U)</source>
+        <translation>Mostrar também os artigos lidos (U)</translation>
+    </message>
+    <message>
+        <source>Unread only (U)</source>
+        <translation>Apenas por ler (U)</translation>
+    </message>
+    <message>
+        <source>Mark all as read (Shift+A)</source>
+        <translation>Marcar tudo como lido (Shift+A)</translation>
+    </message>
+    <message>
+        <source>Search in this list</source>
+        <translation>Procurar nesta lista</translation>
+    </message>
+    <message>
+        <source>No results</source>
+        <translation>Sem resultados</translation>
+    </message>
+    <message>
+        <source>Fetching articles…</source>
+        <translation>A obter os artigos…</translation>
+    </message>
+    <message>
+        <source>You are up to date</source>
+        <translation>Está em dia</translation>
+    </message>
+    <message>
+        <source>No unread articles here.</source>
+        <translation>Não há artigos por ler aqui.</translation>
+    </message>
+    <message>
+        <source>Show read articles</source>
+        <translation>Mostrar os artigos lidos</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>Marcar como por ler</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marcar como lido</translation>
+    </message>
+    <message>
+        <source>Remove from favorites</source>
+        <translation>Remover dos favoritos</translation>
+    </message>
+    <message>
+        <source>Add to favorites</source>
+        <translation>Adicionar aos favoritos</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>Abrir no navegador</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Copiar a ligação</translation>
+    </message>
+</context>
+<context>
+    <name>Front</name>
+    <message>
+        <source>Unknown error</source>
+        <translation>Erro desconhecido</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n feeds could not be refreshed</source>
+        <translation><numerusform>Não foi possível atualizar %n canal</numerusform><numerusform>Não foi possível atualizar %n canais</numerusform></translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation>Sem título</translation>
+    </message>
+    <message>
+        <source>%1 min read</source>
+        <translation>%1 min de leitura</translation>
+    </message>
+    <message>
+        <source>Read on %1</source>
+        <translation>Ler em %1</translation>
+    </message>
+    <message>
+        <source>Full text not available for this article</source>
+        <translation>O texto completo não está disponível para este artigo</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n articles marked as read</source>
+        <translation><numerusform>%n artigo marcado como lido</numerusform><numerusform>%n artigos marcados como lidos</numerusform></translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <source>A refresh is in progress, try again in a moment</source>
+        <translation>Há uma atualização em curso, tente de novo dentro de momentos</translation>
+    </message>
+    <message>
+        <source>This address is not valid.</source>
+        <translation>Este endereço não é válido.</translation>
+    </message>
+    <message>
+        <source>The Nextcloud News module cannot be found.</source>
+        <translation>Não foi possível encontrar o módulo Nextcloud News.</translation>
+    </message>
+    <message>
+        <source>No folder</source>
+        <translation>Sem pasta</translation>
+    </message>
+    <message>
+        <source>Choose a folder.</source>
+        <translation>Escolha uma pasta.</translation>
+    </message>
+    <message>
+        <source>Subscription added</source>
+        <translation>Subscrição adicionada</translation>
+    </message>
+    <message>
+        <source>This item cannot be removed</source>
+        <translation>Não é possível remover este item</translation>
+    </message>
+    <message>
+        <source>Cannot remove: %1</source>
+        <translation>Não é possível remover: %1</translation>
+    </message>
+</context>
+<context>
+    <name>Main</name>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>Atalhos de teclado</translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation>Espaço</translation>
+    </message>
+    <message>
+        <source>Scroll down, then next article</source>
+        <translation>Deslocar para baixo, depois artigo seguinte</translation>
+    </message>
+    <message>
+        <source>Next / previous article</source>
+        <translation>Artigo seguinte / anterior</translation>
+    </message>
+    <message>
+        <source>Next unread</source>
+        <translation>Seguinte por ler</translation>
+    </message>
+    <message>
+        <source>Favorite</source>
+        <translation>Favorito</translation>
+    </message>
+    <message>
+        <source>Read / unread</source>
+        <translation>Lido / por ler</translation>
+    </message>
+    <message>
+        <source>Full text</source>
+        <translation>Texto completo</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>Abrir no navegador</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Copiar a ligação</translation>
+    </message>
+    <message>
+        <source>Focus mode</source>
+        <translation>Modo de concentração</translation>
+    </message>
+    <message>
+        <source>Show or hide feeds</source>
+        <translation>Mostrar ou esconder os canais</translation>
+    </message>
+    <message>
+        <source>Unread only</source>
+        <translation>Apenas por ler</translation>
+    </message>
+    <message>
+        <source>Shift+A</source>
+        <translation>Shift+A</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marcar tudo como lido</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Procurar</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Subscrever</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atualizar</translation>
+    </message>
+    <message>
+        <source>Nothing left to read in this list</source>
+        <translation>Não resta nada para ler nesta lista</translation>
+    </message>
+</context>
+<context>
+    <name>NextcloudForm</name>
+    <message>
+        <source>Server address, for example cloud.example.com</source>
+        <translation>Endereço do servidor, por exemplo cloud.example.com</translation>
+    </message>
+    <message>
+        <source>User name</source>
+        <translation>Nome de utilizador</translation>
+    </message>
+    <message>
+        <source>App password</source>
+        <translation>Senha de aplicação</translation>
+    </message>
+    <message>
+        <source>Create it in Nextcloud: Personal settings → Security → Devices &amp; sessions.</source>
+        <translation>Crie-a no Nextcloud: Definições pessoais → Segurança → Dispositivos e sessões.</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>A ligar…</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Ligar</translation>
+    </message>
+    <message>
+        <source>Advanced options…</source>
+        <translation>Opções avançadas…</translation>
+    </message>
+</context>
+<context>
+    <name>NextcloudServiceEntryPoint</name>
+    <message>
+        <source>This server responds, but the News app does not seem to be installed.</source>
+        <translation>Este servidor responde, mas a aplicação News não parece estar instalada.</translation>
+    </message>
+    <message>
+        <source>Nextcloud News %1 is too old: version %2 or later is required.</source>
+        <translation>O Nextcloud News %1 é demasiado antigo: é necessária a versão %2 ou posterior.</translation>
+    </message>
+    <message>
+        <source>User name or password refused. With two-factor authentication, an app password is required.</source>
+        <translation>Nome de utilizador ou senha recusados. Com a autenticação de dois fatores, é necessária uma senha de aplicação.</translation>
+    </message>
+    <message>
+        <source>The News app cannot be found at this address.</source>
+        <translation>Não foi possível encontrar a aplicação News neste endereço.</translation>
+    </message>
+    <message>
+        <source>Server not found. Check the address.</source>
+        <translation>Servidor não encontrado. Verifique o endereço.</translation>
+    </message>
+</context>
+<context>
+    <name>NextcloudServiceRoot</name>
+    <message>
+        <source>You are already subscribed to this feed.</source>
+        <translation>Já subscreveu este canal.</translation>
+    </message>
+    <message>
+        <source>Nextcloud found no feed at this address.</source>
+        <translation>O Nextcloud não encontrou nenhum canal neste endereço.</translation>
+    </message>
+</context>
+<context>
+    <name>Reader</name>
+    <message>
+        <source>Back to the list</source>
+        <translation>Voltar à lista</translation>
+    </message>
+    <message>
+        <source>Previous article (K)</source>
+        <translation>Artigo anterior (K)</translation>
+    </message>
+    <message>
+        <source>Next article (J)</source>
+        <translation>Artigo seguinte (J)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation><numerusform>%n por ler</numerusform><numerusform>%n por ler</numerusform></translation>
+    </message>
+    <message>
+        <source>Reader</source>
+        <translation>Leitura</translation>
+    </message>
+    <message>
+        <source>Web page</source>
+        <translation>Página Web</translation>
+    </message>
+    <message>
+        <source>Back to the feed content (T)</source>
+        <translation>Voltar ao conteúdo do canal (T)</translation>
+    </message>
+    <message>
+        <source>Get the full text (T)</source>
+        <translation>Obter o texto completo (T)</translation>
+    </message>
+    <message>
+        <source>Remove from favorites (S)</source>
+        <translation>Remover dos favoritos (S)</translation>
+    </message>
+    <message>
+        <source>Add to favorites (S)</source>
+        <translation>Adicionar aos favoritos (S)</translation>
+    </message>
+    <message>
+        <source>Mark as unread (M)</source>
+        <translation>Marcar como por ler (M)</translation>
+    </message>
+    <message>
+        <source>Mark as read (M)</source>
+        <translation>Marcar como lido (M)</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Aparência</translation>
+    </message>
+    <message>
+        <source>Open in browser (O)</source>
+        <translation>Abrir no navegador (O)</translation>
+    </message>
+    <message>
+        <source>Focus mode (F)</source>
+        <translation>Modo de concentração (F)</translation>
+    </message>
+    <message>
+        <source>Fetching the full text…</source>
+        <translation>A obter o texto completo…</translation>
+    </message>
+    <message>
+        <source>Choose an article</source>
+        <translation>Escolha um artigo</translation>
+    </message>
+    <message>
+        <source>Space: read and go to the next one   ·   F1: shortcuts</source>
+        <translation>Espaço: ler e passar ao seguinte   ·   F1: atalhos</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Open link</source>
+        <translation>Abrir a ligação</translation>
+    </message>
+    <message>
+        <source>Copy link address</source>
+        <translation>Copiar o endereço da ligação</translation>
+    </message>
+    <message>
+        <source>Open image</source>
+        <translation>Abrir a imagem</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <source>Width</source>
+        <translation>Largura</translation>
+    </message>
+    <message>
+        <source>Font</source>
+        <translation>Tipo de letra</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>Sans</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>Serif</translation>
+    </message>
+    <message>
+        <source>Always get the full text for this feed</source>
+        <translation>Obter sempre o texto completo deste canal</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceList</name>
+    <message>
+        <source>On this computer</source>
+        <translation>Neste computador</translation>
+    </message>
+    <message>
+        <source>Feeds read directly from websites, without any account</source>
+        <translation>Canais lidos diretamente das páginas Web, sem qualquer conta</translation>
+    </message>
+    <message>
+        <source>Your own server: folders, read and favorite articles stay in sync</source>
+        <translation>O seu próprio servidor: as pastas e os artigos lidos e favoritos mantêm-se sincronizados</translation>
+    </message>
+    <message>
+        <source>%1 and other compatible services</source>
+        <translation>%1 e outros serviços compatíveis</translation>
+    </message>
+    <message>
+        <source>Your own Tiny Tiny RSS server</source>
+        <translation>O seu próprio servidor Tiny Tiny RSS</translation>
+    </message>
+    <message>
+        <source>Your Feedly subscriptions</source>
+        <translation>As suas subscrições do Feedly</translation>
+    </message>
+    <message>
+        <source>E-mails shown as articles</source>
+        <translation>Mensagens de correio mostradas como artigos</translation>
+    </message>
+    <message>
+        <source>Calendar events and reminders</source>
+        <translation>Eventos e lembretes do calendário</translation>
+    </message>
+    <message>
+        <source>Articles received instantly through XMPP (PubSub)</source>
+        <translation>Artigos recebidos instantaneamente por XMPP (PubSub)</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsDialog</name>
+    <message>
+        <source>Settings</source>
+        <translation>Configurações</translation>
+    </message>
+    <message>
+        <source>Article list</source>
+        <translation>Lista de artigos</translation>
+    </message>
+    <message>
+        <source>Show thumbnails</source>
+        <translation>Mostrar miniaturas</translation>
+    </message>
+    <message>
+        <source>Compact layout</source>
+        <translation>Disposição compacta</translation>
+    </message>
+    <message>
+        <source>Oldest first</source>
+        <translation>Mais antigos primeiro</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Atualização</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automática</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nunca</translation>
+    </message>
+    <message>
+        <source>Every 15 minutes</source>
+        <translation>A cada 15 minutos</translation>
+    </message>
+    <message>
+        <source>Every 30 minutes</source>
+        <translation>A cada 30 minutos</translation>
+    </message>
+    <message>
+        <source>Every hour</source>
+        <translation>A cada hora</translation>
+    </message>
+    <message>
+        <source>Every 3 hours</source>
+        <translation>A cada 3 horas</translation>
+    </message>
+    <message>
+        <source>Refresh on startup</source>
+        <translation>Atualizar no arranque</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Janela</translation>
+    </message>
+    <message>
+        <source>Stay in the system tray when closed</source>
+        <translation>Manter na bandeja do sistema ao fechar</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Idioma</translation>
+    </message>
+    <message>
+        <source>System language</source>
+        <translation>Idioma do sistema</translation>
+    </message>
+    <message>
+        <source>The new language is used the next time Kazette starts.</source>
+        <translation>O novo idioma será usado da próxima vez que o Kazette arrancar.</translation>
+    </message>
+    <message>
+        <source>Advanced engine settings…</source>
+        <translation>Configurações avançadas do motor…</translation>
+    </message>
+    <message>
+        <source>Kazette is built on the RSS Guard 5.3.1 engine by Martin Rotter. Free software, GPL 3 license.</source>
+        <translation>O Kazette baseia-se no motor do RSS Guard 5.3.1, de Martin Rotter. Software livre, licença GPL 3.</translation>
+    </message>
+</context>
+<context>
+    <name>Sidebar</name>
+    <message>
+        <source>Subscribe to a feed (Ctrl+N)</source>
+        <translation>Subscrever um canal (Ctrl+N)</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message>
+        <source>Refresh (F5)</source>
+        <translation>Atualizar (F5)</translation>
+    </message>
+    <message>
+        <source>Refreshing…</source>
+        <translation>A atualizar…</translation>
+    </message>
+    <message>
+        <source>Subscribe to a feed…</source>
+        <translation>Subscrever um canal…</translation>
+    </message>
+    <message>
+        <source>Reload the subscription list</source>
+        <translation>Recarregar a lista de subscrições</translation>
+    </message>
+    <message>
+        <source>Add another account…</source>
+        <translation>Adicionar outra conta…</translation>
+    </message>
+    <message>
+        <source>New folder…</source>
+        <translation>Nova pasta…</translation>
+    </message>
+    <message>
+        <source>Hide feeds with nothing new</source>
+        <translation>Esconder os canais sem novidades</translation>
+    </message>
+    <message>
+        <source>Settings…</source>
+        <translation>Configurações…</translation>
+    </message>
+    <message>
+        <source>Classic window</source>
+        <translation>Janela clássica</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Sair</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atualizar</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marcar tudo como lido</translation>
+    </message>
+    <message>
+        <source>Edit account…</source>
+        <translation>Editar a conta…</translation>
+    </message>
+    <message>
+        <source>Properties…</source>
+        <translation>Propriedades…</translation>
+    </message>
+    <message>
+        <source>Remove account…</source>
+        <translation>Remover a conta…</translation>
+    </message>
+    <message>
+        <source>Remove folder…</source>
+        <translation>Remover a pasta…</translation>
+    </message>
+    <message>
+        <source>Unsubscribe…</source>
+        <translation>Cancelar a subscrição…</translation>
+    </message>
+    <message>
+        <source>Remove this account?</source>
+        <translation>Remover esta conta?</translation>
+    </message>
+    <message>
+        <source>Remove this folder and its feeds?</source>
+        <translation>Remover esta pasta e os seus canais?</translation>
+    </message>
+    <message>
+        <source>Unsubscribe?</source>
+        <translation>Cancelar a subscrição?</translation>
+    </message>
+    <message>
+        <source>Its feeds and articles saved on this computer will be erased. Nothing changes on the online service, if there is one.</source>
+        <translation>Os seus canais e artigos guardados neste computador serão apagados. Nada muda no serviço em linha, se existir.</translation>
+    </message>
+    <message>
+        <source>“%1” will be removed from this account.</source>
+        <translation>“%1” será removido desta conta.</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Unsubscribe</source>
+        <translation>Cancelar a subscrição</translation>
+    </message>
+</context>
+<context>
+    <name>SidebarModel</name>
+    <message>
+        <source>This feed could not be refreshed</source>
+        <translation>Não foi possível atualizar este canal</translation>
+    </message>
+    <message>
+        <source>All articles</source>
+        <translation>Todos os artigos</translation>
+    </message>
+    <message>
+        <source>Unread</source>
+        <translation>Por ler</translation>
+    </message>
+    <message>
+        <source>Favorites</source>
+        <translation>Favoritos</translation>
+    </message>
+    <message>
+        <source>Subscriptions</source>
+        <translation>Subscrições</translation>
+    </message>
+    <message>
+        <source>Labels</source>
+        <translation>Etiquetas</translation>
+    </message>
+</context>
+<context>
+    <name>Welcome</name>
+    <message>
+        <source>Welcome to Kazette</source>
+        <translation>Damos-lhe as boas-vindas ao Kazette</translation>
+    </message>
+    <message>
+        <source>Connect your Nextcloud News account.</source>
+        <translation>Ligue a sua conta do Nextcloud News.</translation>
+    </message>
+    <message>
+        <source>Where are your feeds? You can add other accounts later.</source>
+        <translation>Onde estão os seus canais? Pode adicionar outras contas mais tarde.</translation>
+    </message>
+    <message>
+        <source>Choose another service</source>
+        <translation>Escolher outro serviço</translation>
+    </message>
+</context>
+</TS>

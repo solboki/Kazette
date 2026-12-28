@@ -139,7 +139,7 @@ void SidebarModel::append(QList<Row>& rows, RootItem* item, const QString& type,
       case Feed::Status::OtherError:
       case Feed::Status::SqlError:
       case Feed::Status::FilteringError:
-        row.error = feed->statusString().isEmpty() ? tr("Ce flux n'a pas pu être actualisé") : feed->statusString();
+        row.error = feed->statusString().isEmpty() ? tr("This feed could not be refreshed") : feed->statusString();
         break;
       default:
         break;
@@ -194,25 +194,28 @@ void SidebarModel::rebuild() {
       }
     }
 
-    append(rows, root, QStringLiteral("all"), tr("Tous les articles"), 0);
+    append(rows, root, QStringLiteral("all"), tr("All articles"), 0);
 
     if (root->unreadNode() != nullptr) {
-      append(rows, root->unreadNode(), QStringLiteral("unread"), tr("Non lus"), 0);
+      append(rows, root->unreadNode(), QStringLiteral("unread"), tr("Unread"), 0);
     }
     if (root->importantNode() != nullptr) {
-      append(rows, root->importantNode(), QStringLiteral("starred"), tr("Favoris"), 0);
+      append(rows, root->importantNode(), QStringLiteral("starred"), tr("Favorites"), 0);
     }
 
     Row header;
     header.key = keyOf(root) + QStringLiteral("#flux");
     header.type = QStringLiteral("header");
-    header.title = tr("Abonnements");
+    header.title = tr("Subscriptions");
     rows.append(header);
     appendChildren(rows, root, 0);
+    if (rows.constLast().key == header.key) {
+      rows.removeLast();
+    }
 
     if (root->labelsNode() != nullptr && !root->labelsNode()->labels().isEmpty()) {
       header.key = keyOf(root) + QStringLiteral("#etiquettes");
-      header.title = tr("Étiquettes");
+      header.title = tr("Labels");
       rows.append(header);
 
       for (Label* label : root->labelsNode()->labels()) {

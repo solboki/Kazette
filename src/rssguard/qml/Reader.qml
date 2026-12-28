@@ -68,9 +68,15 @@ Rectangle {
             Layout.rightMargin: 10
             spacing: 2
 
-            IconButton { visible: root.narrow; icon.name: "go-previous"; tip: qsTr("Retour à la liste"); onClicked: root.back() }
-            IconButton { icon.name: "go-up"; tip: qsTr("Article précédent (K)"); onClicked: root.previous() }
-            IconButton { icon.name: "go-down"; tip: qsTr("Article suivant (J)"); onClicked: root.next() }
+            IconButton { visible: root.narrow; icon.name: "go-previous"; tip: qsTr("Back to the list"); onClicked: root.back() }
+            IconButton { icon.name: "go-up"; tip: qsTr("Previous article (K)"); onClicked: root.previous() }
+            IconButton { icon.name: "go-down"; tip: qsTr("Next article (J)"); onClicked: root.next() }
+            CountBadge {
+                visible: count > 0 && root.width > 640
+                count: front.articles.unread
+                text: qsTr("%n unread", "", count)
+                Layout.leftMargin: 6
+            }
             Item { Layout.fillWidth: true }
 
             // Reading / original page switch.
@@ -84,7 +90,7 @@ Rectangle {
                     id: modes
                     anchors.centerIn: parent
                     Repeater {
-                        model: [{ t: qsTr("Lecture"), w: false }, { t: qsTr("Page web"), w: true }]
+                        model: [{ t: qsTr("Reader"), w: false }, { t: qsTr("Web page"), w: true }]
                         delegate: Rectangle {
                             required property var modelData
                             readonly property bool on: root.webMode === modelData.w
@@ -106,24 +112,24 @@ Rectangle {
                 icon.name: "view-list-text"
                 enabled: !front.loadingFull
                 active: front.article.full === true
-                tip: front.article.full ? qsTr("Revenir au contenu du flux (T)") : qsTr("Récupérer le texte complet (T)")
+                tip: front.article.full ? qsTr("Back to the feed content (T)") : qsTr("Get the full text (T)")
                 onClicked: front.toggleFullText()
             }
             IconButton {
                 icon.name: front.article.isStarred ? "starred-symbolic" : "non-starred-symbolic"
                 active: front.article.isStarred === true
                 activeColor: Kirigami.Theme.neutralTextColor
-                tip: front.article.isStarred ? qsTr("Retirer des favoris (S)") : qsTr("Ajouter aux favoris (S)")
+                tip: front.article.isStarred ? qsTr("Remove from favorites (S)") : qsTr("Add to favorites (S)")
                 onClicked: front.toggleStar(front.article.id)
             }
             IconButton {
                 icon.name: front.article.isRead ? "mail-mark-unread" : "mail-mark-read"
-                tip: front.article.isRead ? qsTr("Marquer comme non lu (M)") : qsTr("Marquer comme lu (M)")
+                tip: front.article.isRead ? qsTr("Mark as unread (M)") : qsTr("Mark as read (M)")
                 onClicked: front.toggleRead(front.article.id)
             }
-            IconButton { icon.name: "format-font-size-more"; tip: qsTr("Affichage"); onClicked: display.open(); id: displayButton }
-            IconButton { visible: root.hasLink; icon.name: "internet-services"; tip: qsTr("Ouvrir dans le navigateur (O)"); onClicked: front.openExternally(front.article.url) }
-            IconButton { visible: !root.narrow; icon.name: root.focusMode ? "view-restore" : "view-fullscreen"; active: root.focusMode; tip: qsTr("Lecture seule (F)"); onClicked: root.toggleFocusMode() }
+            IconButton { icon.name: "format-font-size-more"; tip: qsTr("Appearance"); onClicked: display.open(); id: displayButton }
+            IconButton { visible: root.hasLink; icon.name: "internet-services"; tip: qsTr("Open in browser (O)"); onClicked: front.openExternally(front.article.url) }
+            IconButton { visible: !root.narrow; icon.name: root.focusMode ? "view-restore" : "view-fullscreen"; active: root.focusMode; tip: qsTr("Focus mode (F)"); onClicked: root.toggleFocusMode() }
         }
 
         // Position in the article, or activity.
@@ -198,7 +204,7 @@ Rectangle {
                     anchors.centerIn: parent
                     spacing: 8
                     QQC2.BusyIndicator { width: 20; height: 20; running: front.loadingFull; anchors.verticalCenter: parent.verticalCenter }
-                    QQC2.Label { text: qsTr("Récupération du texte complet…"); anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12 }
+                    QQC2.Label { text: qsTr("Fetching the full text…"); anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12 }
                 }
             }
 
@@ -224,8 +230,9 @@ Rectangle {
         spacing: 14
         opacity: 0.5
         Glyph { Layout.alignment: Qt.AlignHCenter; name: "news-subscribe"; implicitWidth: 56; implicitHeight: 56 }
-        QQC2.Label { Layout.alignment: Qt.AlignHCenter; text: qsTr("Choisissez un article") }
-        QQC2.Label { Layout.alignment: Qt.AlignHCenter; text: qsTr("Espace : lire et passer au suivant   ·   F1 : raccourcis"); font.pixelSize: 12 }
+        QQC2.Label { Layout.alignment: Qt.AlignHCenter; text: qsTr("Choose an article") }
+        QQC2.Label { Layout.alignment: Qt.AlignHCenter; visible: front.articles.unread > 0; text: qsTr("%n unread", "", front.articles.unread); font.weight: Font.Bold }
+        QQC2.Label { Layout.alignment: Qt.AlignHCenter; text: qsTr("Space: read and go to the next one   ·   F1: shortcuts"); font.pixelSize: 12 }
     }
 
     QQC2.Menu {
@@ -233,10 +240,10 @@ Rectangle {
         property string link
         property string image
         property string selection
-        QQC2.MenuItem { text: qsTr("Copier"); icon.name: "edit-copy"; enabled: contextMenu.selection.length > 0; onTriggered: front.copy(contextMenu.selection) }
-        QQC2.MenuItem { text: qsTr("Ouvrir le lien"); icon.name: "internet-services"; enabled: contextMenu.link.length > 0; onTriggered: front.openExternally(contextMenu.link) }
-        QQC2.MenuItem { text: qsTr("Copier l'adresse du lien"); icon.name: "edit-link"; enabled: contextMenu.link.length > 0; onTriggered: front.copy(contextMenu.link) }
-        QQC2.MenuItem { text: qsTr("Ouvrir l'image"); icon.name: "view-preview"; enabled: contextMenu.image.length > 0; onTriggered: front.openExternally(contextMenu.image) }
+        QQC2.MenuItem { text: qsTr("Copy"); icon.name: "edit-copy"; enabled: contextMenu.selection.length > 0; onTriggered: front.copy(contextMenu.selection) }
+        QQC2.MenuItem { text: qsTr("Open link"); icon.name: "internet-services"; enabled: contextMenu.link.length > 0; onTriggered: front.openExternally(contextMenu.link) }
+        QQC2.MenuItem { text: qsTr("Copy link address"); icon.name: "edit-link"; enabled: contextMenu.link.length > 0; onTriggered: front.copy(contextMenu.link) }
+        QQC2.MenuItem { text: qsTr("Open image"); icon.name: "view-preview"; enabled: contextMenu.image.length > 0; onTriggered: front.openExternally(contextMenu.image) }
     }
 
     QQC2.Popup {
@@ -248,24 +255,24 @@ Rectangle {
         contentItem: ColumnLayout {
             spacing: 12
             RowLayout {
-                QQC2.Label { text: qsTr("Taille"); Layout.fillWidth: true }
+                QQC2.Label { text: qsTr("Size"); Layout.fillWidth: true }
                 QQC2.ToolButton { icon.name: "format-font-size-less"; enabled: front.prefs.fontSize > 13; onClicked: front.prefs.fontSize-- }
                 QQC2.Label { text: front.prefs.fontSize; horizontalAlignment: Text.AlignHCenter; Layout.preferredWidth: 26 }
                 QQC2.ToolButton { icon.name: "format-font-size-more"; enabled: front.prefs.fontSize < 30; onClicked: front.prefs.fontSize++ }
             }
             RowLayout {
-                QQC2.Label { text: qsTr("Largeur"); Layout.fillWidth: true }
+                QQC2.Label { text: qsTr("Width"); Layout.fillWidth: true }
                 QQC2.Slider { from: 520; to: 1100; stepSize: 20; value: front.prefs.lineWidth; onMoved: front.prefs.lineWidth = value; Layout.preferredWidth: 150 }
             }
             RowLayout {
-                QQC2.Label { text: qsTr("Police"); Layout.fillWidth: true }
+                QQC2.Label { text: qsTr("Font"); Layout.fillWidth: true }
                 QQC2.Button { text: qsTr("Sans"); checkable: true; autoExclusive: true; checked: front.prefs.fontFamily !== "serif"; onClicked: front.prefs.fontFamily = "sans" }
                 QQC2.Button { text: qsTr("Serif"); font.family: "Noto Serif"; checkable: true; autoExclusive: true; checked: front.prefs.fontFamily === "serif"; onClicked: front.prefs.fontFamily = "serif" }
             }
             Kirigami.Separator { Layout.fillWidth: true; visible: root.hasLink }
             QQC2.Switch {
                 visible: root.hasLink
-                text: qsTr("Toujours le texte complet pour ce flux")
+                text: qsTr("Always get the full text for this feed")
                 checked: front.article.alwaysFull === true
                 onClicked: front.toggleAlwaysFullText()
             }
