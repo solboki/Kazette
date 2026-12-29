@@ -248,5 +248,20 @@
 "Sites with a subscription": "需要订阅的网站",
 "Subscriber? Sign in to %1": "已订阅？登录 %1",
 "When new articles arrive": "有新文章时",
-"While there are unread articles": "有未读文章时"
+"While there are unread articles": "有未读文章时",
+"Cannot add the folder: %1": "无法添加文件夹：%1",
+"Cannot move: %1": "无法移动：%1",
+"Move to “%1”": "移动到“%1”",
+"Name of the new folder": "新文件夹的名称",
+"New folder": "新建文件夹",
+"New folder with “%1”": "与“%1”新建文件夹",
+"OK": "确定",
+"Rename folder…": "重命名文件夹…",
+"Rename the folder": "重命名文件夹",
+"Take out of its folder": "移出文件夹",
+"There is already a folder with this name.": "已有同名文件夹。",
+"This account does not allow it": "此账户不允许这样做",
+"This folder is not empty.": "此文件夹不为空。",
+"“%1” is now in “%2”": "“%1”现在位于“%2”中",
+"“%1” is out of its folder": "“%1”已移出文件夹"
 }

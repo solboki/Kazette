@@ -297,12 +297,32 @@
         <translation><numerusform>%n článek označen jako přečtený</numerusform><numerusform>%n články označeny jako přečtené</numerusform><numerusform>%n článků označeno jako přečtené</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Zkopírováno</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Probíhá aktualizace, zkuste to za chvíli znovu</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Nelze přesunout: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Tento účet to neumožňuje</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nová složka</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>„%1“ už není ve složce</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>„%1“ je nyní v „%2“</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Zkopírováno</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Modul Nextcloud News nebyl nalezen.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Složku nelze přidat: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud na této adrese nenašel žádný kanál.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Složka s tímto názvem už existuje.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Tato složka není prázdná.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Objevovat kanály (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Přesunout do „%1“</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Nová složka s „%1“</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Vyjmout ze složky</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Název nové složky</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Přejmenovat složku</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Přihlásit se k odběru kanálu…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Označit vše jako přečtené</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Přejmenovat složku…</translation>
     </message>
     <message>
         <source>Edit account…</source>

@@ -8,6 +8,7 @@
 #include "src/nextcloudnetworkfactory.h"
 #include "src/nextcloudserviceentrypoint.h"
 
+#include <librssguard/database/databasefactory.h>
 #include <librssguard/database/databasequeries.h>
 #include <librssguard/definitions/definitions.h>
 #include <librssguard/exceptions/feedfetchexception.h>
@@ -15,6 +16,8 @@
 #include <librssguard/miscellaneous/application.h>
 #include <librssguard/miscellaneous/mutex.h>
 #include <librssguard/miscellaneous/textfactory.h>
+
+#include <memory>
 
 NextcloudServiceRoot::NextcloudServiceRoot(RootItem* parent)
   : ServiceRoot(parent), m_network(new NextcloudNetworkFactory()) {
@@ -219,6 +222,97 @@ QString NextcloudServiceRoot::addFeedDirectly(const QString& url, int folder_id)
       default:
         return ex.message();
     }
+  }
+  catch (const ApplicationException& ex) {
+    return ex.message();
+  }
+
+  return {};
+}
+
+QString NextcloudServiceRoot::moveFeed(RootItem* feed, RootItem* folder) {
+  try {
+    m_network->moveFeed(feed->customId(),
+                        folder->kind() == RootItem::Kind::Category ? folder->customNumericId() : 0,
+                        networkProxy());
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::createOverwriteFeed(db, feed->toFeed(), accountId(), folder->id());
+    });
+    requestItemReassignment(feed, folder);
+  }
+  catch (const ApplicationException& ex) {
+    return ex.message();
+  }
+
+  return {};
+}
+
+QString NextcloudServiceRoot::createFolder(const QString& title, RootItem* parent) {
+  Q_UNUSED(parent) // Folders of Nextcloud News have no subfolder.
+
+  try {
+    auto folder = std::make_unique<Category>();
+
+    folder->setTitle(title);
+    folder->setCustomId(QString::number(m_network->createFolder(title, networkProxy())));
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::createOverwriteCategory(db, folder.get(), accountId(), id());
+    });
+    requestItemReassignment(folder.release(), this);
+  }
+  catch (const NetworkException& ex) {
+    return ex.networkError() == QNetworkReply::NetworkError::ContentConflictError
+             ? tr("There is already a folder with this name.")
+             : ex.message();
+  }
+  catch (const ApplicationException& ex) {
+    return ex.message();
+  }
+
+  return {};
+}
+
+QString NextcloudServiceRoot::renameFolder(RootItem* folder, const QString& title) {
+  const QString old_title = folder->title();
+
+  try {
+    m_network->renameFolder(folder->customId(), title, networkProxy());
+    folder->setTitle(title);
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::createOverwriteCategory(db, folder->toCategory(), accountId(), folder->parent()->id());
+    });
+    itemChanged({folder});
+  }
+  catch (const NetworkException& ex) {
+    return ex.networkError() == QNetworkReply::NetworkError::ContentConflictError
+             ? tr("There is already a folder with this name.")
+             : ex.message();
+  }
+  catch (const ApplicationException& ex) {
+    folder->setTitle(old_title);
+    return ex.message();
+  }
+
+  return {};
+}
+
+QString NextcloudServiceRoot::removeEmptyFolder(RootItem* folder) {
+  try {
+    // Nextcloud also deletes the feeds of the folder: another device may have added some.
+    const std::unique_ptr<RootItem> server(m_network->feedsCategories(networkProxy()));
+
+    for (const RootItem* item : server->childItems()) {
+      if (item->kind() == RootItem::Kind::Category && item->customId() == folder->customId() &&
+          item->childCount() > 0) {
+        return tr("This folder is not empty.");
+      }
+    }
+
+    m_network->deleteFolder(folder->customId(), networkProxy());
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::deleteCategory(db, folder->toCategory());
+    });
+    requestItemRemoval(folder, false);
   }
   catch (const ApplicationException& ex) {
     return ex.message();

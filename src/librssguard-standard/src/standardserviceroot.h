@@ -72,6 +72,14 @@ class StandardServiceRoot : public ServiceRoot {
   public slots:
     // Subscribes without any dialog to an address which is known to be a feed. Returns an error or nothing.
     QString addKnownFeed(const QString& url, const QString& title, int folder_id);
+
+    // Kazette: organization of feeds. Folders are given by item, the account itself being the top level.
+    // Return an error text or an empty string.
+    QString moveFeed(RootItem* feed, RootItem* folder);
+    QString createFolder(const QString& title, RootItem* parent);
+    QString renameFolder(RootItem* folder, const QString& title);
+    QString removeEmptyFolder(RootItem* folder);
+
     void addNewFeed(RootItem* selected_item, const QString& url = QString());
     void addNewCategory(RootItem* selected_item);
 

@@ -554,6 +554,7 @@ func renderReadablePage(page []byte, pageURL *url.URL, plainText bool) (string, 
 	}
 
 	baseURL, _ := documentBase(dom.QuerySelector(doc, "head"), pageURL)
+	removeAds(doc)
 	parser := readability.NewParser()
 	article, err := parser.ParseAndMutate(doc, baseURL)
 	if err != nil {

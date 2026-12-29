@@ -142,7 +142,7 @@ QQC2.ApplicationWindow {
                 text: qsTr("Undo")
                 font.weight: Font.Bold
                 color: Kirigami.Theme.highlightColor
-                TapHandler { onTapped: { front.undoMarkRead(); toast.opacity = 0 } }
+                TapHandler { onTapped: { toast.opacity = 0; front.undo() } }
                 HoverHandler { cursorShape: Qt.PointingHandCursor }
             }
         }

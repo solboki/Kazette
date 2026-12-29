@@ -341,12 +341,37 @@ true
 ],
 [
 "Front",
-"Copied",
+"A refresh is in progress, try again in a moment",
 false
 ],
 [
 "Front",
-"A refresh is in progress, try again in a moment",
+"Cannot move: %1",
+false
+],
+[
+"Front",
+"This account does not allow it",
+false
+],
+[
+"Front",
+"New folder",
+false
+],
+[
+"Front",
+"“%1” is out of its folder",
+false
+],
+[
+"Front",
+"“%1” is now in “%2”",
+false
+],
+[
+"Front",
+"Copied",
 false
 ],
 [
@@ -357,6 +382,11 @@ false
 [
 "Front",
 "The Nextcloud News module cannot be found.",
+false
+],
+[
+"Front",
+"Cannot add the folder: %1",
 false
 ],
 [
@@ -557,6 +587,16 @@ false
 [
 "NextcloudServiceRoot",
 "Nextcloud found no feed at this address.",
+false
+],
+[
+"NextcloudServiceRoot",
+"There is already a folder with this name.",
+false
+],
+[
+"NextcloudServiceRoot",
+"This folder is not empty.",
 false
 ],
 [
@@ -1081,6 +1121,36 @@ false
 ],
 [
 "Sidebar",
+"Move to “%1”",
+false
+],
+[
+"Sidebar",
+"New folder with “%1”",
+false
+],
+[
+"Sidebar",
+"Take out of its folder",
+false
+],
+[
+"Sidebar",
+"Name of the new folder",
+false
+],
+[
+"Sidebar",
+"Rename the folder",
+false
+],
+[
+"Sidebar",
+"OK",
+false
+],
+[
+"Sidebar",
 "Subscribe to a feed…",
 false
 ],
@@ -1137,6 +1207,11 @@ false
 [
 "Sidebar",
 "Mark all as read",
+false
+],
+[
+"Sidebar",
+"Rename folder…",
 false
 ],
 [

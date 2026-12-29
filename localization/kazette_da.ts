@@ -297,12 +297,32 @@
         <translation><numerusform>%n artikel markeret som læst</numerusform><numerusform>%n artikler markeret som læst</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Kopieret</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>En opdatering er i gang, prøv igen om lidt</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Kan ikke flytte: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Denne konto tillader det ikke</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Ny mappe</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>“%1” er taget ud af sin mappe</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>“%1” er nu i “%2”</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Kopieret</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Nextcloud News-modulet blev ikke fundet.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Mappen kan ikke tilføjes: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud fandt ingen nyhedskilde på denne adresse.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Der findes allerede en mappe med dette navn.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Denne mappe er ikke tom.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Find nyhedskilder (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Flyt til “%1”</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Ny mappe med “%1”</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Tag ud af mappen</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Navn på den nye mappe</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Omdøb mappen</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Abonnér på en nyhedskilde…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Markér alle som læst</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Omdøb mappe…</translation>
     </message>
     <message>
         <source>Edit account…</source>

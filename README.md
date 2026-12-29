@@ -11,6 +11,8 @@ Lecteur de flux RSS pour KDE Plasma, avec synchronisation Nextcloud News : une i
 - Trois colonnes (flux, articles, lecture), qui passent à deux puis à une quand la fenêtre rétrécit.
 - Lecture sans scripts ni pixels espions, texte complet récupéré sur le site, bascule vers la page web.
 - Sites avec abonnement : on se connecte une fois (cadenas), puis les articles s'affichent en entier. Seule la session est gardée, jamais le mot de passe.
+- Glisser-déposer des flux : dans un dossier, hors d'un dossier, ou sur un autre flux pour créer un dossier (Nextcloud News et comptes locaux), avec annulation.
+- Texte complet débarrassé des publicités, encarts de partenaires et rubriques du site.
 - Couleurs du thème Plasma, clair ou sombre.
 - Tout au clavier : `J`/`K`, `Espace`, `S`, `M`… et `F1` pour la liste.
 - Flux et dossiers avec du nouveau mis en relief, avec leur nombre d'articles non lus.

@@ -256,5 +256,20 @@
  "Sites with a subscription": "Weby s předplatným",
  "Subscriber? Sign in to %1": "Máte předplatné? Přihlásit se k %1",
  "When new articles arrive": "Když přijdou nové články",
- "While there are unread articles": "Dokud existují nepřečtené články"
+ "While there are unread articles": "Dokud existují nepřečtené články",
+ "Cannot add the folder: %1": "Složku nelze přidat: %1",
+ "Cannot move: %1": "Nelze přesunout: %1",
+ "Move to “%1”": "Přesunout do „%1“",
+ "Name of the new folder": "Název nové složky",
+ "New folder": "Nová složka",
+ "New folder with “%1”": "Nová složka s „%1“",
+ "OK": "OK",
+ "Rename folder…": "Přejmenovat složku…",
+ "Rename the folder": "Přejmenovat složku",
+ "Take out of its folder": "Vyjmout ze složky",
+ "There is already a folder with this name.": "Složka s tímto názvem už existuje.",
+ "This account does not allow it": "Tento účet to neumožňuje",
+ "This folder is not empty.": "Tato složka není prázdná.",
+ "“%1” is now in “%2”": "„%1“ je nyní v „%2“",
+ "“%1” is out of its folder": "„%1“ už není ve složce"
 }

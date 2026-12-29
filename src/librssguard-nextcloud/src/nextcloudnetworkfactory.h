@@ -48,6 +48,13 @@ class NextcloudNetworkFactory {
     // Feed operations.
     void deleteFeed(const QString& feed_id, const QNetworkProxy& custom_proxy);
     void createFeed(const QString& url, int parent_id, const QNetworkProxy& custom_proxy);
+    // Folder 0 is the top level.
+    void moveFeed(const QString& feed_id, int folder_id, const QNetworkProxy& custom_proxy);
+
+    // Folder operations.
+    int createFolder(const QString& title, const QNetworkProxy& custom_proxy);
+    void renameFolder(const QString& folder_id, const QString& title, const QNetworkProxy& custom_proxy);
+    void deleteFolder(const QString& folder_id, const QNetworkProxy& custom_proxy);
     void obtainIcons(const QList<Feed*>& feeds, const QNetworkProxy& custom_proxy);
 
     // Get messages for given feed.
@@ -65,6 +72,11 @@ class NextcloudNetworkFactory {
                                       const QNetworkProxy& custom_proxy);
 
   private:
+    QByteArray sendRequest(const QString& url,
+                           QNetworkAccessManager::Operation operation,
+                           const QJsonObject& json,
+                           const QNetworkProxy& custom_proxy);
+
     QString m_url;
     QString m_fixedUrl;
     bool m_downloadOnlyUnreadMessages;

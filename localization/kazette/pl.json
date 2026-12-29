@@ -256,5 +256,20 @@
  "Sites with a subscription": "Strony z prenumeratą",
  "Subscriber? Sign in to %1": "Masz prenumeratę? Zaloguj się do %1",
  "When new articles arrive": "Gdy pojawią się nowe artykuły",
- "While there are unread articles": "Dopóki są nieprzeczytane artykuły"
+ "While there are unread articles": "Dopóki są nieprzeczytane artykuły",
+ "Cannot add the folder: %1": "Nie można dodać folderu: %1",
+ "Cannot move: %1": "Nie można przenieść: %1",
+ "Move to “%1”": "Przenieś do „%1”",
+ "Name of the new folder": "Nazwa nowego folderu",
+ "New folder": "Nowy folder",
+ "New folder with “%1”": "Nowy folder z „%1”",
+ "OK": "OK",
+ "Rename folder…": "Zmień nazwę folderu…",
+ "Rename the folder": "Zmień nazwę folderu",
+ "Take out of its folder": "Wyjmij z folderu",
+ "There is already a folder with this name.": "Folder o tej nazwie już istnieje.",
+ "This account does not allow it": "To konto na to nie pozwala",
+ "This folder is not empty.": "Ten folder nie jest pusty.",
+ "“%1” is now in “%2”": "„%1” jest teraz w „%2”",
+ "“%1” is out of its folder": "„%1” nie jest już w folderze"
 }

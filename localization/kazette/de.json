@@ -252,5 +252,20 @@
 "Sites with a subscription": "Websites mit Abonnement",
 "Subscriber? Sign in to %1": "Abonniert? Bei %1 anmelden",
 "When new articles arrive": "Wenn neue Artikel eintreffen",
-"While there are unread articles": "Solange es ungelesene Artikel gibt"
+"While there are unread articles": "Solange es ungelesene Artikel gibt",
+"Cannot add the folder: %1": "Ordner kann nicht hinzugefügt werden: %1",
+"Cannot move: %1": "Verschieben nicht möglich: %1",
+"Move to “%1”": "Nach „%1“ verschieben",
+"Name of the new folder": "Name des neuen Ordners",
+"New folder": "Neuer Ordner",
+"New folder with “%1”": "Neuer Ordner mit „%1“",
+"OK": "OK",
+"Rename folder…": "Ordner umbenennen…",
+"Rename the folder": "Ordner umbenennen",
+"Take out of its folder": "Aus dem Ordner nehmen",
+"There is already a folder with this name.": "Es gibt bereits einen Ordner mit diesem Namen.",
+"This account does not allow it": "Dieses Konto lässt das nicht zu",
+"This folder is not empty.": "Dieser Ordner ist nicht leer.",
+"“%1” is now in “%2”": "„%1“ ist jetzt in „%2“",
+"“%1” is out of its folder": "„%1“ ist nicht mehr im Ordner"
 }

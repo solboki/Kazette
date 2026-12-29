@@ -248,5 +248,20 @@
 "Sites with a subscription": "需要訂閱的網站",
 "Subscriber? Sign in to %1": "已訂閱？登入 %1",
 "When new articles arrive": "有新文章時",
-"While there are unread articles": "有未讀文章時"
+"While there are unread articles": "有未讀文章時",
+"Cannot add the folder: %1": "無法新增資料夾：%1",
+"Cannot move: %1": "無法移動：%1",
+"Move to “%1”": "移至「%1」",
+"Name of the new folder": "新資料夾的名稱",
+"New folder": "新資料夾",
+"New folder with “%1”": "與「%1」建立新資料夾",
+"OK": "確定",
+"Rename folder…": "重新命名資料夾…",
+"Rename the folder": "重新命名資料夾",
+"Take out of its folder": "移出資料夾",
+"There is already a folder with this name.": "已有同名的資料夾。",
+"This account does not allow it": "此帳號不允許這麼做",
+"This folder is not empty.": "此資料夾不是空的。",
+"“%1” is now in “%2”": "「%1」現在位於「%2」中",
+"“%1” is out of its folder": "「%1」已移出資料夾"
 }

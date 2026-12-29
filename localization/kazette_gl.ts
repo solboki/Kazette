@@ -297,12 +297,32 @@
         <translation><numerusform>%n artigo marcado como lido</numerusform><numerusform>%n artigos marcados como lidos</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Copiado</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Hai unha actualización en curso, ténteo de novo nun momento</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Non se pode mover: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Esta conta non o permite</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Cartafol novo</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>«%1» está fóra do seu cartafol</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>«%1» está agora en «%2»</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Non se atopa o módulo Nextcloud News.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Non se pode engadir o cartafol: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud non atopou ningunha fonte neste enderezo.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Xa hai un cartafol con este nome.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Este cartafol non está baleiro.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Descubrir fontes (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Mover a «%1»</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Cartafol novo con «%1»</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Sacar do seu cartafol</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Nome do cartafol novo</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Renomear o cartafol</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Aceptar</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Subscribirse a unha fonte…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Marcar todo como lido</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Renomear o cartafol…</translation>
     </message>
     <message>
         <source>Edit account…</source>

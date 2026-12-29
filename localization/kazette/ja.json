@@ -248,5 +248,20 @@
 "Sites with a subscription": "購読が必要なサイト",
 "Subscriber? Sign in to %1": "購読者の方は %1 にサインイン",
 "When new articles arrive": "新しい記事が届いたとき",
-"While there are unread articles": "未読の記事がある間"
+"While there are unread articles": "未読の記事がある間",
+"Cannot add the folder: %1": "フォルダーを追加できません: %1",
+"Cannot move: %1": "移動できません: %1",
+"Move to “%1”": "「%1」に移動",
+"Name of the new folder": "新しいフォルダーの名前",
+"New folder": "新しいフォルダー",
+"New folder with “%1”": "「%1」と新しいフォルダーを作成",
+"OK": "OK",
+"Rename folder…": "フォルダー名を変更…",
+"Rename the folder": "フォルダー名を変更",
+"Take out of its folder": "フォルダーから出す",
+"There is already a folder with this name.": "同じ名前のフォルダーがすでにあります。",
+"This account does not allow it": "このアカウントではできません",
+"This folder is not empty.": "このフォルダーは空ではありません。",
+"“%1” is now in “%2”": "「%1」を「%2」に移動しました",
+"“%1” is out of its folder": "「%1」をフォルダーから出しました"
 }

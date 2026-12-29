@@ -297,12 +297,32 @@
         <translation><numerusform>%n artikel markerad som läst</numerusform><numerusform>%n artiklar markerade som lästa</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Kopierat</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>En uppdatering pågår, försök igen om en stund</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Det går inte att flytta: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Kontot tillåter inte detta</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Ny mapp</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>”%1” har tagits ut ur sin mapp</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>”%1” finns nu i ”%2”</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Kopierat</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Modulen Nextcloud News hittades inte.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Det går inte att lägga till mappen: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud hittade inget flöde på den här adressen.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Det finns redan en mapp med det här namnet.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Mappen är inte tom.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Upptäck flöden (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Flytta till ”%1”</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Ny mapp med ”%1”</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Ta ut ur mappen</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Namn på den nya mappen</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Byt namn på mappen</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Prenumerera på ett flöde…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Markera alla som lästa</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Byt namn på mappen…</translation>
     </message>
     <message>
         <source>Edit account…</source>

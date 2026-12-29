@@ -55,6 +55,8 @@ Rectangle {
             rightMargin: 8
             bottomMargin: 12
             boundsBehavior: Flickable.StopAtBounds
+            // The mouse moves feeds; the wheel and the scroll bar move the list.
+            acceptedButtons: Qt.NoButton
             reuseItems: true
             QQC2.ScrollBar.vertical: ThinScrollBar {}
 
@@ -77,6 +79,7 @@ Rectangle {
 
                 width: ListView.view.width - 16
                 height: isHeader ? 38 : 34
+                opacity: moving.source === key && type === "feed" ? 0.4 : 1
 
                 QQC2.Label {
                     visible: row.isHeader
@@ -94,7 +97,9 @@ Rectangle {
                     anchors.bottomMargin: 1
                     radius: 8
                     color: row.selected ? Qt.alpha(Kirigami.Theme.highlightColor, 0.18)
-                                        : Qt.alpha(Kirigami.Theme.textColor, mouse.containsMouse ? 0.06 : 0)
+                                        : Qt.alpha(Kirigami.Theme.textColor, mouse.containsMouse && !moving.source ? 0.06 : 0)
+                    border.width: moving.effect.length > 0 && moving.target === row.key && moving.effect !== "top" ? 2 : 0
+                    border.color: Kirigami.Theme.highlightColor
 
                     MouseArea {
                         id: mouse
@@ -213,6 +218,143 @@ Rectangle {
         }
     }
 
+    // Feeds can be dragged into a folder, onto another feed (new folder with both) or out of their folder.
+    QtObject {
+        id: moving
+        property string source
+        property string title
+        property string iconUrl
+        property string target
+        property string targetTitle
+        property string effect
+
+        function begin(at) {
+            const p = view.mapFromItem(root, at.x, at.y)
+            const row = view.contains(p) ? view.itemAt(p.x + view.contentX, p.y + view.contentY) : null
+            if (!row || row.type !== "feed" || !front.canMove(row.key)) return
+            source = row.key
+            title = row.title
+            iconUrl = row.iconUrl
+        }
+        function update(at) {
+            if (!source) return
+            const p = view.mapFromItem(root, at.x, at.y)
+            let found = "none", name = ""
+            if (view.contains(p)) {
+                const row = view.itemAt(p.x + view.contentX, p.y + view.contentY)
+                // The title "Subscriptions" and the empty space below the list are the top level.
+                if (!row) found = p.y + view.contentY > view.contentHeight + view.originY ? "" : "none"
+                else if (row.type === "header") found = row.key.endsWith("#flux") ? row.key.slice(0, -5) : "none"
+                else if (row.type === "feed" || row.type === "folder") { found = row.key; name = row.title }
+            }
+            if (found === target && effect.length > 0) return
+            target = found
+            targetTitle = name
+            effect = found === "none" ? "" : front.dropEffect(source, found)
+        }
+        function drop() {
+            const from = source, to = target, valid = effect.length > 0
+            reset()
+            if (valid) front.dropFeed(from, to)
+        }
+        function reset() { source = ""; target = ""; effect = "" }
+    }
+    DragHandler {
+        id: drag
+        target: null
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
+        onActiveChanged: {
+            if (active) { moving.begin(centroid.pressPosition); moving.update(centroid.position) }
+            else moving.drop()
+        }
+        onCentroidChanged: if (active) moving.update(centroid.position)
+        onCanceled: moving.reset()
+    }
+    Shortcut { sequence: "Escape"; enabled: moving.source.length > 0; onActivated: moving.reset() }
+    // Near an edge, the list follows.
+    Timer {
+        running: moving.source.length > 0
+        interval: 16
+        repeat: true
+        onTriggered: {
+            const y = view.mapFromItem(root, 0, drag.centroid.position.y).y
+            const step = y < 30 ? -6 : y > view.height - 30 ? 6 : 0
+            const last = Math.max(view.originY, view.originY + view.contentHeight + view.bottomMargin - view.height)
+            const next = Math.max(view.originY, Math.min(last, view.contentY + step))
+            if (step !== 0 && next !== view.contentY) { view.contentY = next; moving.update(drag.centroid.position) }
+        }
+    }
+    Rectangle {
+        parent: QQC2.Overlay.overlay
+        visible: moving.source.length > 0
+        readonly property point at: root.mapToItem(parent, drag.centroid.position.x, drag.centroid.position.y)
+        x: at.x + 14
+        y: at.y + 10
+        width: ghost.implicitWidth + 22
+        height: ghost.implicitHeight + 14
+        radius: 9
+        color: Kirigami.Theme.backgroundColor
+        border.color: moving.effect.length > 0 ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.2)
+        RowLayout {
+            id: ghost
+            anchors.centerIn: parent
+            spacing: 8
+            FeedBadge { Layout.preferredWidth: 18; Layout.preferredHeight: 18; name: moving.title; iconUrl: moving.iconUrl }
+            ColumnLayout {
+                spacing: 0
+                QQC2.Label { Layout.maximumWidth: 260; text: moving.title; textFormat: Text.PlainText; elide: Text.ElideRight; font.weight: Font.DemiBold }
+                QQC2.Label {
+                    Layout.maximumWidth: 260
+                    visible: moving.effect.length > 0
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    font.pixelSize: 12
+                    opacity: 0.7
+                    text: moving.effect === "folder" ? qsTr("Move to “%1”").arg(moving.targetTitle)
+                        : moving.effect === "group" ? qsTr("New folder with “%1”").arg(moving.targetTitle) : qsTr("Take out of its folder")
+                }
+            }
+        }
+    }
+
+    Connections {
+        target: front
+        function onFolderCreated(key, title) { naming.ask(key, title, true) }
+    }
+    Kirigami.PromptDialog {
+        id: naming
+        property string key
+        property bool fresh
+        parent: QQC2.Overlay.overlay
+        title: fresh ? qsTr("Name of the new folder") : qsTr("Rename the folder")
+        standardButtons: Kirigami.Dialog.Cancel
+        customFooterActions: Kirigami.Action {
+            text: qsTr("OK")
+            icon.name: "dialog-ok-apply"
+            enabled: nameField.text.trim().length > 0
+            onTriggered: naming.confirm()
+        }
+        function ask(folder, name, isNew) {
+            key = folder
+            fresh = isNew
+            nameField.text = name
+            problem.text = ""
+            open()
+            nameField.forceActiveFocus()
+            nameField.selectAll()
+        }
+        function confirm() {
+            if (nameField.text.trim().length === 0) return
+            problem.text = front.renameFolder(key, nameField.text)
+            if (problem.text.length === 0) close()
+        }
+        ColumnLayout {
+            spacing: 8
+            QQC2.TextField { id: nameField; Layout.fillWidth: true; onAccepted: naming.confirm() }
+            QQC2.Label { id: problem; Layout.fillWidth: true; visible: text.length > 0; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Kirigami.Theme.negativeTextColor }
+        }
+    }
+
     QQC2.Menu {
         id: mainMenu
         property bool canAddFolder: false
@@ -243,11 +385,20 @@ Rectangle {
         property string itemTitle
         property bool canEdit: false
         property bool canRemove: false
-        onAboutToShow: { canEdit = front.canEdit(key); canRemove = front.canRemove(key) }
+        property bool canRename: false
+        onAboutToShow: { canEdit = front.canEdit(key); canRemove = front.canRemove(key); canRename = front.canRename(key) }
         readonly property bool isAccount: type === "account" || type === "all"
         QQC2.MenuItem { text: qsTr("Refresh"); icon.name: "view-refresh"; onTriggered: front.refreshItem(itemMenu.key) }
         QQC2.MenuItem { text: qsTr("Mark all as read"); icon.name: "mail-mark-read"; onTriggered: front.markItemRead(itemMenu.key) }
         QQC2.MenuSeparator {}
+        QQC2.MenuItem {
+            text: qsTr("Rename folder…")
+            icon.name: "edit-rename"
+            visible: itemMenu.type === "folder"
+            height: visible ? implicitHeight : 0
+            enabled: itemMenu.canRename
+            onTriggered: naming.ask(itemMenu.key, itemMenu.itemTitle, false)
+        }
         QQC2.MenuItem {
             text: itemMenu.isAccount ? qsTr("Edit account…") : qsTr("Properties…")
             icon.name: "document-edit"

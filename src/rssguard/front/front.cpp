@@ -161,6 +161,17 @@ namespace {
           QWindowSystemInterface::handleMouseEvent<QWindowSystemInterface::SynchronousDelivery>(window, at, global, Qt::NoButton, Qt::LeftButton, QEvent::MouseButtonRelease);
           return;
         }
+        if (step.startsWith(QLatin1Char('~'))) {
+          // "~p,x,y" presses the button, "~m,x,y" moves, "~r,x,y" releases.
+          const QStringList xy = step.mid(3).split(QLatin1Char(','));
+          const QPointF at(xy.value(0).toDouble(), xy.value(1).toDouble());
+          const QChar what = step.at(1);
+          QWindowSystemInterface::handleMouseEvent<QWindowSystemInterface::SynchronousDelivery>(window, at, window->mapToGlobal(at),
+            what == QLatin1Char('r') ? Qt::NoButton : Qt::LeftButton,
+            what == QLatin1Char('m') ? Qt::NoButton : Qt::LeftButton,
+            what == QLatin1Char('m') ? QEvent::MouseMove : what == QLatin1Char('p') ? QEvent::MouseButtonPress : QEvent::MouseButtonRelease);
+          return;
+        }
         if (step.startsWith(QLatin1Char('&'))) {
           // Picture, then closing, of the dialog of the engine on screen.
           QWidget* dialog = QApplication::activeModalWidget();
@@ -438,6 +449,7 @@ void Front::select(const QString& key) {
                              : (item != nullptr ? item->title() : QString());
 
   emit selectionChanged();
+  emit selectionTitleChanged();
   loadSelected(0);
 }
 
@@ -843,15 +855,230 @@ void Front::toggleStar(int id) {
 
 void Front::markListRead() {
   m_undoIds = m_articles->setRead(m_articles->unreadIds(), true);
+  m_undoMoves.clear();
 
   if (!m_undoIds.isEmpty()) {
     emit notify(tr("%n articles marked as read", nullptr, int(m_undoIds.size())), true);
   }
 }
 
-void Front::undoMarkRead() {
-  m_articles->setRead(m_undoIds, false);
+void Front::undo() {
+  if (m_undoMoves.isEmpty()) {
+    m_articles->setRead(m_undoIds, false);
+    m_undoIds.clear();
+    return;
+  }
+
+  if (!qApp->feedUpdateLock()->tryLock()) {
+    emit notify(tr("A refresh is in progress, try again in a moment"), true);
+    return;
+  }
+
+  QString error;
+
+  for (const auto& [feed_key, folder_key] : std::as_const(m_undoMoves)) {
+    RootItem* feed = m_sidebar->itemForKey(feed_key);
+    RootItem* folder = m_sidebar->itemForKey(folder_key);
+
+    if (error.isEmpty() && feed != nullptr && folder != nullptr) {
+      error = organize(feed, "moveFeed", folder);
+    }
+  }
+
+  RootItem* created = m_sidebar->itemForKey(m_undoFolder);
+
+  if (error.isEmpty() && created != nullptr && created->childCount() == 0) {
+    if (m_articles->item() == created) {
+      m_articles->load(nullptr);
+    }
+    QMetaObject::invokeMethod(created->account(),
+                              "removeEmptyFolder",
+                              Q_RETURN_ARG(QString, error),
+                              Q_ARG(RootItem*, created));
+  }
+
+  qApp->feedUpdateLock()->unlock();
+  m_undoMoves.clear();
+  m_undoFolder.clear();
+  afterMove();
+
+  if (!error.isEmpty()) {
+    emit notify(tr("Cannot move: %1").arg(error), false);
+  }
+}
+
+// ---- Feeds and folders
+
+bool Front::organizes(const RootItem* item) const {
+  return item != nullptr && item->account() != nullptr &&
+         item->account()->metaObject()->indexOfMethod("moveFeed(RootItem*,RootItem*)") >= 0;
+}
+
+bool Front::canMove(const QString& feed_key) const {
+  const RootItem* feed = m_sidebar->itemForKey(feed_key);
+  return feed != nullptr && feed->kind() == RootItem::Kind::Feed && organizes(feed);
+}
+
+bool Front::canRename(const QString& folder_key) const {
+  const RootItem* folder = m_sidebar->itemForKey(folder_key);
+  return folder != nullptr && folder->kind() == RootItem::Kind::Category && organizes(folder);
+}
+
+QString Front::dropEffect(const QString& feed_key, const QString& target_key) const {
+  const RootItem* feed = m_sidebar->itemForKey(feed_key);
+  const RootItem* target = target_key.isEmpty() && feed != nullptr ? feed->account() : m_sidebar->itemForKey(target_key);
+
+  if (feed == nullptr || target == nullptr || feed == target || feed->account() != target->account()) {
+    return {};
+  }
+
+  switch (target->kind()) {
+    case RootItem::Kind::Category:
+      return feed->parent() == target ? QString() : QStringLiteral("folder");
+    case RootItem::Kind::Feed:
+      return QStringLiteral("group");
+    case RootItem::Kind::ServiceRoot:
+      return feed->parent() == target ? QString() : QStringLiteral("top");
+    default:
+      return {};
+  }
+}
+
+QString Front::organize(RootItem* item, const char* method, RootItem* target) {
+  QString error;
+
+  if (!QMetaObject::invokeMethod(item->account(),
+                                 method,
+                                 Q_RETURN_ARG(QString, error),
+                                 Q_ARG(RootItem*, item),
+                                 Q_ARG(RootItem*, target))) {
+    error = tr("This account does not allow it");
+  }
+
+  return error;
+}
+
+RootItem* Front::createFolder(RootItem* parent, QString& error) {
+  ServiceRoot* account = parent->account();
+  QStringList titles;
+  QSet<int> known;
+
+  for (const Category* category : account->getSubTreeCategories()) {
+    titles << category->title();
+    known << category->id();
+  }
+
+  QString title = tr("New folder");
+  for (int i = 2; titles.contains(title, Qt::CaseInsensitive); i++) {
+    title = tr("New folder") + QStringLiteral(" %1").arg(i);
+  }
+
+  QMetaObject::invokeMethod(account,
+                            "createFolder",
+                            Q_RETURN_ARG(QString, error),
+                            Q_ARG(QString, title),
+                            Q_ARG(RootItem*, parent));
+
+  for (Category* category : account->getSubTreeCategories()) {
+    if (!known.contains(category->id())) {
+      return category;
+    }
+  }
+
+  return nullptr;
+}
+
+void Front::afterMove() {
+  m_sidebar->rebuild();
+  // The content of the folder being read may have changed.
+  reload();
+}
+
+void Front::dropFeed(const QString& feed_key, const QString& target_key) {
+  const QString effect = dropEffect(feed_key, target_key);
+
+  if (effect.isEmpty() || !canMove(feed_key)) {
+    return;
+  }
+  if (!qApp->feedUpdateLock()->tryLock()) {
+    emit notify(tr("A refresh is in progress, try again in a moment"), false);
+    return;
+  }
+
+  RootItem* feed = m_sidebar->itemForKey(feed_key);
+  RootItem* target = target_key.isEmpty() ? feed->account() : m_sidebar->itemForKey(target_key);
+  RootItem* folder = target;
+  QString error;
+
   m_undoIds.clear();
+  m_undoMoves.clear();
+  m_undoFolder.clear();
+
+  if (effect == QLatin1String("group")) {
+    folder = createFolder(target->parent(), error);
+    m_undoFolder = SidebarModel::keyOf(folder);
+  }
+
+  QList<RootItem*> feeds;
+  if (effect == QLatin1String("group")) {
+    feeds << target;
+  }
+  feeds << feed;
+
+  for (RootItem* item : std::as_const(feeds)) {
+    const QString from = SidebarModel::keyOf(item->parent());
+
+    if (error.isEmpty() && folder != nullptr) {
+      error = organize(item, "moveFeed", folder);
+      if (error.isEmpty()) {
+        m_undoMoves.append({SidebarModel::keyOf(item), from});
+      }
+    }
+  }
+
+  qApp->feedUpdateLock()->unlock();
+  afterMove();
+
+  if (!error.isEmpty() || folder == nullptr) {
+    emit notify(tr("Cannot move: %1").arg(error), false);
+    return;
+  }
+
+  emit notify(effect == QLatin1String("top") ? tr("“%1” is out of its folder").arg(feed->title())
+                                              : tr("“%1” is now in “%2”").arg(feed->title(), folder->title()),
+              true);
+
+  if (effect == QLatin1String("group")) {
+    emit folderCreated(m_undoFolder, folder->title());
+  }
+}
+
+QString Front::renameFolder(const QString& folder_key, const QString& title) {
+  RootItem* folder = m_sidebar->itemForKey(folder_key);
+  const QString name = title.simplified();
+  QString error;
+
+  if (folder == nullptr || !canRename(folder_key) || name.isEmpty() || name == folder->title()) {
+    return {};
+  }
+  if (!qApp->feedUpdateLock()->tryLock()) {
+    return tr("A refresh is in progress, try again in a moment");
+  }
+
+  QMetaObject::invokeMethod(folder->account(),
+                            "renameFolder",
+                            Q_RETURN_ARG(QString, error),
+                            Q_ARG(RootItem*, folder),
+                            Q_ARG(QString, name));
+  qApp->feedUpdateLock()->unlock();
+  m_sidebar->rebuild();
+
+  if (m_selectedKey == folder_key) {
+    m_selectedTitle = folder->title();
+    emit selectionTitleChanged();
+  }
+
+  return error;
 }
 
 void Front::markItemRead(const QString& key) {
@@ -1080,11 +1307,11 @@ ServiceRoot* Front::folderAccount() const {
   // Account of the current selection, or else the first one where folders can be created.
   const RootItem* item = m_sidebar->itemForKey(m_selectedKey);
 
-  if (item != nullptr && item->account() != nullptr && item->account()->supportsCategoryAdding()) {
+  if (item != nullptr && item->account() != nullptr && (item->account()->supportsCategoryAdding() || organizes(item))) {
     return item->account();
   }
   for (ServiceRoot* root : qApp->feedReader()->feedsModel()->serviceRoots()) {
-    if (root->supportsCategoryAdding()) {
+    if (root->supportsCategoryAdding() || organizes(root)) {
       return root;
     }
   }
@@ -1098,6 +1325,26 @@ bool Front::canAddFolder() const {
 
 void Front::addFolder() {
   if (ServiceRoot* root = folderAccount(); root != nullptr) {
+    if (!root->supportsCategoryAdding()) {
+      if (!qApp->feedUpdateLock()->tryLock()) {
+        emit notify(tr("A refresh is in progress, try again in a moment"), false);
+        return;
+      }
+
+      QString error;
+      const RootItem* folder = createFolder(root, error);
+
+      qApp->feedUpdateLock()->unlock();
+      m_sidebar->rebuild();
+      if (folder == nullptr) {
+        emit notify(tr("Cannot add the folder: %1").arg(error), false);
+      }
+      else {
+        emit folderCreated(SidebarModel::keyOf(folder), folder->title());
+      }
+      return;
+    }
+
     RootItem* item = m_sidebar->itemForKey(m_selectedKey);
     root->addNewCategory(item != nullptr && item->account() == root ? item : root);
     m_sidebar->scheduleRebuild();

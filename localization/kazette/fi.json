@@ -252,5 +252,20 @@
 "Sites with a subscription": "Tilausta vaativat sivustot",
 "Subscriber? Sign in to %1": "Oletko tilaaja? Kirjaudu sivustolle %1",
 "When new articles arrive": "Kun uusia artikkeleita saapuu",
-"While there are unread articles": "Kun lukemattomia artikkeleita on"
+"While there are unread articles": "Kun lukemattomia artikkeleita on",
+"Cannot add the folder: %1": "Kansiota ei voi lisätä: %1",
+"Cannot move: %1": "Siirto ei onnistu: %1",
+"Move to “%1”": "Siirrä kansioon ”%1”",
+"Name of the new folder": "Uuden kansion nimi",
+"New folder": "Uusi kansio",
+"New folder with “%1”": "Uusi kansio, jossa ”%1”",
+"OK": "OK",
+"Rename folder…": "Nimeä kansio uudelleen…",
+"Rename the folder": "Nimeä kansio uudelleen",
+"Take out of its folder": "Ota pois kansiosta",
+"There is already a folder with this name.": "Samanniminen kansio on jo olemassa.",
+"This account does not allow it": "Tämä tili ei salli sitä",
+"This folder is not empty.": "Tämä kansio ei ole tyhjä.",
+"“%1” is now in “%2”": "”%1” on nyt kansiossa ”%2”",
+"“%1” is out of its folder": "”%1” on poistettu kansiostaan"
 }

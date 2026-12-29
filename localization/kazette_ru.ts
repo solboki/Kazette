@@ -297,12 +297,32 @@
         <translation><numerusform>%n статья отмечена как прочитанная</numerusform><numerusform>%n статьи отмечены как прочитанные</numerusform><numerusform>%n статей отмечено как прочитанные</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Скопировано</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Выполняется обновление, повторите попытку чуть позже</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Не удалось переместить: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Эта учётная запись этого не позволяет</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Новая папка</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>«%1» больше не в папке</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>«%1» теперь в «%2»</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Скопировано</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Не удалось найти модуль Nextcloud News.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Не удалось добавить папку: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud не нашёл канал по этому адресу.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Папка с таким названием уже есть.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Эта папка не пуста.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Подбор каналов (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Переместить в «%1»</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Новая папка с «%1»</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Убрать из папки</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Название новой папки</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Переименовать папку</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Подписаться на канал…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Отметить всё как прочитанное</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Переименовать папку…</translation>
     </message>
     <message>
         <source>Edit account…</source>

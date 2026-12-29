@@ -297,12 +297,32 @@
         <translation><numerusform>%n makale okundu olarak işaretlendi</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Kopyalandı</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Yenileme sürüyor, birazdan yeniden deneyin</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Taşınamıyor: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Bu hesap buna izin vermiyor</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Yeni klasör</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>“%1” klasöründen çıkarıldı</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>“%1” artık “%2” içinde</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Kopyalandı</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Nextcloud News modülü bulunamıyor.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Klasör eklenemiyor: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud bu adreste akış bulamadı.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Bu adda bir klasör zaten var.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Bu klasör boş değil.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Akış keşfet (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>“%1” içine taşı</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>“%1” ile yeni klasör</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Klasöründen çıkar</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Yeni klasörün adı</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Klasörü yeniden adlandır</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Akışa abone ol…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Tümünü okundu olarak işaretle</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Klasörü yeniden adlandır…</translation>
     </message>
     <message>
         <source>Edit account…</source>

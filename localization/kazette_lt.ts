@@ -297,12 +297,32 @@
         <translation><numerusform>%n straipsnis pažymėtas kaip skaitytas</numerusform><numerusform>%n straipsniai pažymėti kaip skaityti</numerusform><numerusform>%n straipsnių pažymėta kaip skaityti</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Nukopijuota</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Vyksta atnaujinimas, netrukus bandykite dar kartą</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Nepavyko perkelti: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Ši paskyra to neleidžia</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Naujas aplankas</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>„%1“ išimta iš aplanko</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>„%1“ dabar yra „%2“</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Nukopijuota</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Nepavyko rasti „Nextcloud News“ modulio.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Nepavyko pridėti aplanko: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>„Nextcloud“ šiuo adresu nerado jokio kanalo.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Aplankas tokiu pavadinimu jau yra.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Šis aplankas nėra tuščias.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Atrasti kanalų (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Perkelti į „%1“</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Naujas aplankas su „%1“</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Išimti iš aplanko</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Naujo aplanko pavadinimas</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Pervadinti aplanką</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Gerai</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Prenumeruoti kanalą…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Žymėti visus kaip skaitytus</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Pervadinti aplanką…</translation>
     </message>
     <message>
         <source>Edit account…</source>

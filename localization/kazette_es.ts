@@ -297,12 +297,32 @@
         <translation><numerusform>%n artículo marcado como leído</numerusform><numerusform>%n artículos marcados como leídos</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Copiado</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Hay una actualización en curso, inténtelo de nuevo en un momento</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>No se puede mover: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Esta cuenta no lo permite</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Carpeta nueva</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>«%1» está fuera de su carpeta</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>«%1» está ahora en «%2»</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>No se encuentra el módulo Nextcloud News.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>No se puede añadir la carpeta: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud no ha encontrado ninguna fuente en esta dirección.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Ya hay una carpeta con este nombre.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Esta carpeta no está vacía.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Descubrir fuentes (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Mover a «%1»</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Carpeta nueva con «%1»</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Sacar de su carpeta</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Nombre de la carpeta nueva</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Cambiar nombre de la carpeta</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Aceptar</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Suscribirse a una fuente…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Marcar todo como leído</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Cambiar nombre de la carpeta…</translation>
     </message>
     <message>
         <source>Edit account…</source>

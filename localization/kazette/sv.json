@@ -252,5 +252,20 @@
 "Sites with a subscription": "Webbplatser med prenumeration",
 "Subscriber? Sign in to %1": "Prenumerant? Logga in på %1",
 "When new articles arrive": "När det kommer nya artiklar",
-"While there are unread articles": "Så länge det finns olästa artiklar"
+"While there are unread articles": "Så länge det finns olästa artiklar",
+"Cannot add the folder: %1": "Det går inte att lägga till mappen: %1",
+"Cannot move: %1": "Det går inte att flytta: %1",
+"Move to “%1”": "Flytta till ”%1”",
+"Name of the new folder": "Namn på den nya mappen",
+"New folder": "Ny mapp",
+"New folder with “%1”": "Ny mapp med ”%1”",
+"OK": "OK",
+"Rename folder…": "Byt namn på mappen…",
+"Rename the folder": "Byt namn på mappen",
+"Take out of its folder": "Ta ut ur mappen",
+"There is already a folder with this name.": "Det finns redan en mapp med det här namnet.",
+"This account does not allow it": "Kontot tillåter inte detta",
+"This folder is not empty.": "Mappen är inte tom.",
+"“%1” is now in “%2”": "”%1” finns nu i ”%2”",
+"“%1” is out of its folder": "”%1” har tagits ut ur sin mapp"
 }

@@ -297,12 +297,32 @@
         <translation><numerusform>已將 %n 篇文章標示為已讀</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>已複製</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>正在重新整理，請稍後再試</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>無法移動：%1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>此帳號不允許這麼做</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>新資料夾</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>「%1」已移出資料夾</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>「%1」現在位於「%2」中</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>已複製</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>找不到 Nextcloud News 模組。</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>無法新增資料夾：%1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud 在此網址找不到文源。</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>已有同名的資料夾。</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>此資料夾不是空的。</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>探索文源 (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>移至「%1」</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>與「%1」建立新資料夾</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>移出資料夾</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>新資料夾的名稱</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>重新命名資料夾</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>確定</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>訂閱文源…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>全部標示為已讀</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>重新命名資料夾…</translation>
     </message>
     <message>
         <source>Edit account…</source>

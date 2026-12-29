@@ -297,12 +297,32 @@
         <translation><numerusform>%n artikel ditandai telah dibaca</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Disalin</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Penyegaran sedang berlangsung, coba lagi sebentar lagi</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Tidak dapat memindahkan: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Akun ini tidak mengizinkannya</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Folder baru</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>“%1” sudah keluar dari foldernya</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>“%1” sekarang ada di “%2”</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Disalin</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Modul Nextcloud News tidak ditemukan.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Tidak dapat menambahkan folder: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud tidak menemukan feed di alamat ini.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Sudah ada folder dengan nama ini.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Folder ini tidak kosong.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Temukan feed (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Pindahkan ke “%1”</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Folder baru dengan “%1”</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Keluarkan dari folder</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Nama folder baru</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Ganti nama folder</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Berlangganan feed…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Tandai semua telah dibaca</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Ganti nama folder…</translation>
     </message>
     <message>
         <source>Edit account…</source>

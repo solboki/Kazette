@@ -297,12 +297,32 @@
         <translation><numerusform>%n статтю позначено як прочитану</numerusform><numerusform>%n статті позначено як прочитані</numerusform><numerusform>%n статей позначено як прочитані</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Скопійовано</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Триває оновлення, спробуйте ще раз за мить</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Не вдалося перемістити: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Цей обліковий запис цього не дозволяє</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Нова тека</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>«%1» більше не в теці</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>«%1» тепер у «%2»</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Скопійовано</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Не вдалося знайти модуль Nextcloud News.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Не вдалося додати теку: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud не знайшов стрічки за цією адресою.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Тека з такою назвою вже є.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Ця тека не порожня.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Знайти стрічки (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Перемістити до «%1»</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Нова тека з «%1»</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Вийняти з теки</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Назва нової теки</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Перейменувати теку</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Гаразд</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Підписатися на стрічку…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Позначити все як прочитане</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Перейменувати теку…</translation>
     </message>
     <message>
         <source>Edit account…</source>

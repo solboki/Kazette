@@ -256,5 +256,20 @@
  "Sites with a subscription": "Svetainės su prenumerata",
  "Subscriber? Sign in to %1": "Esate prenumeratorius? Prisijungti prie %1",
  "When new articles arrive": "Kai gaunama naujų straipsnių",
- "While there are unread articles": "Kol yra neskaitytų straipsnių"
+ "While there are unread articles": "Kol yra neskaitytų straipsnių",
+ "Cannot add the folder: %1": "Nepavyko pridėti aplanko: %1",
+ "Cannot move: %1": "Nepavyko perkelti: %1",
+ "Move to “%1”": "Perkelti į „%1“",
+ "Name of the new folder": "Naujo aplanko pavadinimas",
+ "New folder": "Naujas aplankas",
+ "New folder with “%1”": "Naujas aplankas su „%1“",
+ "OK": "Gerai",
+ "Rename folder…": "Pervadinti aplanką…",
+ "Rename the folder": "Pervadinti aplanką",
+ "Take out of its folder": "Išimti iš aplanko",
+ "There is already a folder with this name.": "Aplankas tokiu pavadinimu jau yra.",
+ "This account does not allow it": "Ši paskyra to neleidžia",
+ "This folder is not empty.": "Šis aplankas nėra tuščias.",
+ "“%1” is now in “%2”": "„%1“ dabar yra „%2“",
+ "“%1” is out of its folder": "„%1“ išimta iš aplanko"
 }

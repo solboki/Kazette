@@ -252,5 +252,20 @@
 "Sites with a subscription": "Websteder med abonnement",
 "Subscriber? Sign in to %1": "Abonnent? Log ind på %1",
 "When new articles arrive": "Når der kommer nye artikler",
-"While there are unread articles": "Så længe der er ulæste artikler"
+"While there are unread articles": "Så længe der er ulæste artikler",
+"Cannot add the folder: %1": "Mappen kan ikke tilføjes: %1",
+"Cannot move: %1": "Kan ikke flytte: %1",
+"Move to “%1”": "Flyt til “%1”",
+"Name of the new folder": "Navn på den nye mappe",
+"New folder": "Ny mappe",
+"New folder with “%1”": "Ny mappe med “%1”",
+"OK": "OK",
+"Rename folder…": "Omdøb mappe…",
+"Rename the folder": "Omdøb mappen",
+"Take out of its folder": "Tag ud af mappen",
+"There is already a folder with this name.": "Der findes allerede en mappe med dette navn.",
+"This account does not allow it": "Denne konto tillader det ikke",
+"This folder is not empty.": "Denne mappe er ikke tom.",
+"“%1” is now in “%2”": "“%1” er nu i “%2”",
+"“%1” is out of its folder": "“%1” er taget ud af sin mappe"
 }

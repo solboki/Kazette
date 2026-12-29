@@ -297,12 +297,32 @@
         <translation><numerusform>%n artikel als gelezen gemarkeerd</numerusform><numerusform>%n artikelen als gelezen gemarkeerd</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Gekopieerd</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Er wordt al vernieuwd, probeer het zo dadelijk opnieuw</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Verplaatsen niet mogelijk: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Dit account staat dit niet toe</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nieuwe map</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>“%1” is uit de map gehaald</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>“%1” staat nu in “%2”</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Gekopieerd</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>De module Nextcloud News is niet gevonden.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Map kan niet worden toegevoegd: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud heeft geen feed gevonden op dit adres.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Er is al een map met deze naam.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Deze map is niet leeg.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Feeds ontdekken (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Verplaatsen naar “%1”</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Nieuwe map met “%1”</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Uit de map halen</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Naam van de nieuwe map</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>De map hernoemen</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Abonneren op een feed…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Alles als gelezen markeren</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Map hernoemen…</translation>
     </message>
     <message>
         <source>Edit account…</source>

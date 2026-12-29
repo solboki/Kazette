@@ -256,5 +256,20 @@
  "Sites with a subscription": "Сайти з передплатою",
  "Subscriber? Sign in to %1": "Маєте передплату? Увійти на %1",
  "When new articles arrive": "Коли надходять нові статті",
- "While there are unread articles": "Поки є непрочитані статті"
+ "While there are unread articles": "Поки є непрочитані статті",
+ "Cannot add the folder: %1": "Не вдалося додати теку: %1",
+ "Cannot move: %1": "Не вдалося перемістити: %1",
+ "Move to “%1”": "Перемістити до «%1»",
+ "Name of the new folder": "Назва нової теки",
+ "New folder": "Нова тека",
+ "New folder with “%1”": "Нова тека з «%1»",
+ "OK": "Гаразд",
+ "Rename folder…": "Перейменувати теку…",
+ "Rename the folder": "Перейменувати теку",
+ "Take out of its folder": "Вийняти з теки",
+ "There is already a folder with this name.": "Тека з такою назвою вже є.",
+ "This account does not allow it": "Цей обліковий запис цього не дозволяє",
+ "This folder is not empty.": "Ця тека не порожня.",
+ "“%1” is now in “%2”": "«%1» тепер у «%2»",
+ "“%1” is out of its folder": "«%1» більше не в теці"
 }

@@ -50,13 +50,16 @@ QQC2.ApplicationWindow {
             QQC2.Button { text: qsTr("I am signed in"); icon.name: "dialog-ok-apply"; highlighted: true; onClicked: page.finish() }
         }
         Rectangle { implicitHeight: 2; implicitWidth: parent.width * view.loadProgress / 100; color: Kirigami.Theme.highlightColor; opacity: view.loading ? 1 : 0 }
-        WebEngineView {
-            id: view
+        PixelStage {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            profile: front.webProfile
-            backgroundColor: "white"
-            onNewWindowRequested: request => popup.createObject(page).adopt(request)
+            WebEngineView {
+                id: view
+                anchors.fill: parent
+                profile: front.webProfile
+                backgroundColor: "white"
+                onNewWindowRequested: request => popup.createObject(page).adopt(request)
+            }
         }
     }
 
@@ -70,11 +73,14 @@ QQC2.ApplicationWindow {
             title: inner.url.toString()
             function adopt(request) { request.openIn(inner); show() }
             onClosing: destroy()
-            WebEngineView {
-                id: inner
+            PixelStage {
                 anchors.fill: parent
-                profile: front.webProfile
-                onWindowCloseRequested: small.close()
+                WebEngineView {
+                    id: inner
+                    anchors.fill: parent
+                    profile: front.webProfile
+                    onWindowCloseRequested: small.close()
+                }
             }
         }
     }

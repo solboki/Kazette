@@ -252,5 +252,20 @@
 "Sites with a subscription": "Websites met abonnement",
 "Subscriber? Sign in to %1": "Abonnee? Aanmelden bij %1",
 "When new articles arrive": "Wanneer er nieuwe artikelen zijn",
-"While there are unread articles": "Zolang er ongelezen artikelen zijn"
+"While there are unread articles": "Zolang er ongelezen artikelen zijn",
+"Cannot add the folder: %1": "Map kan niet worden toegevoegd: %1",
+"Cannot move: %1": "Verplaatsen niet mogelijk: %1",
+"Move to “%1”": "Verplaatsen naar “%1”",
+"Name of the new folder": "Naam van de nieuwe map",
+"New folder": "Nieuwe map",
+"New folder with “%1”": "Nieuwe map met “%1”",
+"OK": "OK",
+"Rename folder…": "Map hernoemen…",
+"Rename the folder": "De map hernoemen",
+"Take out of its folder": "Uit de map halen",
+"There is already a folder with this name.": "Er is al een map met deze naam.",
+"This account does not allow it": "Dit account staat dit niet toe",
+"This folder is not empty.": "Deze map is niet leeg.",
+"“%1” is now in “%2”": "“%1” staat nu in “%2”",
+"“%1” is out of its folder": "“%1” is uit de map gehaald"
 }

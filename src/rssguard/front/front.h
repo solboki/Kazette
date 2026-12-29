@@ -41,7 +41,7 @@ class Front : public QObject {
     Q_PROPERTY(QObject* webProfile READ webProfile CONSTANT)
     Q_PROPERTY(bool hasAccounts READ hasAccounts NOTIFY accountsChanged)
     Q_PROPERTY(QString selectedKey READ selectedKey NOTIFY selectionChanged)
-    Q_PROPERTY(QString selectedTitle READ selectedTitle NOTIFY selectionChanged)
+    Q_PROPERTY(QString selectedTitle READ selectedTitle NOTIFY selectionTitleChanged)
     Q_PROPERTY(QVariantMap article READ article NOTIFY articleChanged)
     Q_PROPERTY(QUrl readerUrl READ readerUrl NOTIFY readerUrlChanged)
     Q_PROPERTY(QString readerStyle MEMBER m_readerStyle)
@@ -104,7 +104,7 @@ class Front : public QObject {
     Q_INVOKABLE void toggleStar(int id);
     Q_INVOKABLE void markListRead();
     Q_INVOKABLE void markItemRead(const QString& key);
-    Q_INVOKABLE void undoMarkRead();
+    Q_INVOKABLE void undo();
     Q_INVOKABLE void openExternally(const QString& url);
     Q_INVOKABLE void copy(const QString& text);
     Q_INVOKABLE void toggleFullText();
@@ -131,6 +131,14 @@ class Front : public QObject {
     Q_INVOKABLE QVariantList folders() const;
     Q_INVOKABLE QString addFeed(const QString& url, const QString& folder_key);
     Q_INVOKABLE void removeItem(const QString& key);
+
+    // Feeds moved with the mouse. An empty target is the top level of the account.
+    Q_INVOKABLE bool canMove(const QString& feed_key) const;
+    // "folder" (goes into it), "group" (new folder with both feeds), "top" (leaves its folder) or nothing.
+    Q_INVOKABLE QString dropEffect(const QString& feed_key, const QString& target_key) const;
+    Q_INVOKABLE void dropFeed(const QString& feed_key, const QString& target_key);
+    Q_INVOKABLE bool canRename(const QString& folder_key) const;
+    Q_INVOKABLE QString renameFolder(const QString& folder_key, const QString& title);
     Q_INVOKABLE void editItem(const QString& key);
     Q_INVOKABLE void showEngineSettings();
     Q_INVOKABLE void showClassicWindow();
@@ -139,7 +147,10 @@ class Front : public QObject {
   signals:
     void accountsChanged();
     void pixelRatioChanged();
+    // Its name can be chosen now.
+    void folderCreated(const QString& key, const QString& title);
     void selectionChanged();
+    void selectionTitleChanged();
     void listReloaded(int current_id);
     void articleChanged();
     void readerUrlChanged();
@@ -165,6 +176,11 @@ class Front : public QObject {
     void extract(int id, const QUrl& url, const QString& html);
     bool isConnected(const QString& url) const;
     void setSites(QStringList sites);
+    bool organizes(const RootItem* item) const;
+    // Calls a method of the account that returns an error text.
+    QString organize(RootItem* item, const char* method, RootItem* target);
+    RootItem* createFolder(RootItem* parent, QString& error);
+    void afterMove();
     QString pageFor(const CleanArticle& article) const;
     QString fullTextKey() const;
     void pushStates();
@@ -194,6 +210,9 @@ class Front : public QObject {
     bool m_showFull = false;
     bool m_loadingFull = false;
     QList<int> m_undoIds;
+    // Feed and its former folder.
+    QList<QPair<QString, QString>> m_undoMoves;
+    QString m_undoFolder;
     bool m_busy = false;
     double m_progress = 0;
     bool m_fetchAfterSync = false;

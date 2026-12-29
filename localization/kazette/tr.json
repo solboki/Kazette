@@ -248,5 +248,20 @@
 "Sites with a subscription": "Abonelik gerektiren siteler",
 "Subscriber? Sign in to %1": "Abone misiniz? %1 sitesinde oturum açın",
 "When new articles arrive": "Yeni makaleler geldiğinde",
-"While there are unread articles": "Okunmamış makaleler olduğu sürece"
+"While there are unread articles": "Okunmamış makaleler olduğu sürece",
+"Cannot add the folder: %1": "Klasör eklenemiyor: %1",
+"Cannot move: %1": "Taşınamıyor: %1",
+"Move to “%1”": "“%1” içine taşı",
+"Name of the new folder": "Yeni klasörün adı",
+"New folder": "Yeni klasör",
+"New folder with “%1”": "“%1” ile yeni klasör",
+"OK": "Tamam",
+"Rename folder…": "Klasörü yeniden adlandır…",
+"Rename the folder": "Klasörü yeniden adlandır",
+"Take out of its folder": "Klasöründen çıkar",
+"There is already a folder with this name.": "Bu adda bir klasör zaten var.",
+"This account does not allow it": "Bu hesap buna izin vermiyor",
+"This folder is not empty.": "Bu klasör boş değil.",
+"“%1” is now in “%2”": "“%1” artık “%2” içinde",
+"“%1” is out of its folder": "“%1” klasöründen çıkarıldı"
 }

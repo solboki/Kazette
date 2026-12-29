@@ -297,12 +297,32 @@
         <translation><numerusform>%n artykuł oznaczono jako przeczytany</numerusform><numerusform>%n artykuły oznaczono jako przeczytane</numerusform><numerusform>%n artykułów oznaczono jako przeczytane</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Skopiowano</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Trwa odświeżanie, spróbuj ponownie za chwilę</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Nie można przenieść: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>To konto na to nie pozwala</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nowy folder</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>„%1” nie jest już w folderze</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>„%1” jest teraz w „%2”</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Skopiowano</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Nie można znaleźć modułu Nextcloud News.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Nie można dodać folderu: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud nie znalazł kanału pod tym adresem.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Folder o tej nazwie już istnieje.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Ten folder nie jest pusty.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Odkrywaj kanały (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Przenieś do „%1”</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Nowy folder z „%1”</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Wyjmij z folderu</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Nazwa nowego folderu</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Zmień nazwę folderu</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Subskrybuj kanał…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Oznacz wszystko jako przeczytane</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Zmień nazwę folderu…</translation>
     </message>
     <message>
         <source>Edit account…</source>

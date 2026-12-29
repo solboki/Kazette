@@ -252,5 +252,20 @@
 "Sites with a subscription": "Sites com assinatura",
 "Subscriber? Sign in to %1": "Tem assinatura? Iniciar sessão em %1",
 "When new articles arrive": "Quando chegam artigos novos",
-"While there are unread articles": "Enquanto houver artigos não lidos"
+"While there are unread articles": "Enquanto houver artigos não lidos",
+"Cannot add the folder: %1": "Não é possível adicionar a pasta: %1",
+"Cannot move: %1": "Não é possível mover: %1",
+"Move to “%1”": "Mover para «%1»",
+"Name of the new folder": "Nome da nova pasta",
+"New folder": "Nova pasta",
+"New folder with “%1”": "Nova pasta com «%1»",
+"OK": "OK",
+"Rename folder…": "Mudar o nome da pasta…",
+"Rename the folder": "Mudar o nome da pasta",
+"Take out of its folder": "Retirar da pasta",
+"There is already a folder with this name.": "Já existe uma pasta com este nome.",
+"This account does not allow it": "Esta conta não o permite",
+"This folder is not empty.": "Esta pasta não está vazia.",
+"“%1” is now in “%2”": "«%1» está agora em «%2»",
+"“%1” is out of its folder": "«%1» está fora da sua pasta"
 }

@@ -296,6 +296,79 @@ void NextcloudNetworkFactory::deleteFeed(const QString& feed_id, const QNetworkP
   }
 }
 
+QByteArray NextcloudNetworkFactory::sendRequest(const QString& url,
+                                                QNetworkAccessManager::Operation operation,
+                                                const QJsonObject& json,
+                                                const QNetworkProxy& custom_proxy) {
+  QByteArray output;
+  QList<QPair<QByteArray, QByteArray>> headers;
+
+  headers << QPair<QByteArray, QByteArray>(HTTP_HEADERS_CONTENT_TYPE, NEXTCLOUD_CONTENT_TYPE_JSON);
+  headers << NetworkFactory::generateBasicAuthHeader(NetworkFactory::NetworkAuthentication::Basic,
+                                                     m_authUsername,
+                                                     m_authPassword);
+
+  const NetworkResult reply =
+    NetworkFactory::performNetworkOperation(url,
+                                            qApp->settings()
+                                              ->value(GROUP(Feeds), SETTING(Feeds::UpdateTimeout))
+                                              .toInt(),
+                                            json.isEmpty()
+                                              ? QByteArray()
+                                              : QJsonDocument(json).toJson(QJsonDocument::JsonFormat::Compact),
+                                            output,
+                                            operation,
+                                            headers,
+                                            false,
+                                            {},
+                                            {},
+                                            custom_proxy);
+
+  if (reply.m_networkError != QNetworkReply::NetworkError::NoError) {
+    throw NetworkException(reply.m_networkError, QString::fromUtf8(output));
+  }
+
+  return output;
+}
+
+void NextcloudNetworkFactory::moveFeed(const QString& feed_id, int folder_id, const QNetworkProxy& custom_proxy) {
+  sendRequest(m_urlFeeds + QSL("/%1/move").arg(feed_id),
+              QNetworkAccessManager::Operation::PostOperation,
+              {{QSL("folderId"), folder_id == 0 ? QJsonValue(QJsonValue::Type::Null) : QJsonValue(folder_id)}},
+              custom_proxy);
+}
+
+int NextcloudNetworkFactory::createFolder(const QString& title, const QNetworkProxy& custom_proxy) {
+  const QByteArray output = sendRequest(m_urlFolders,
+                                        QNetworkAccessManager::Operation::PostOperation,
+                                        {{QSL("name"), title}},
+                                        custom_proxy);
+  const int id =
+    QJsonDocument::fromJson(output).object().value(QSL("folders")).toArray().at(0).toObject().value(QSL("id")).toInt();
+
+  if (id <= 0) {
+    throw NetworkException(QNetworkReply::NetworkError::UnknownContentError, QString::fromUtf8(output));
+  }
+
+  return id;
+}
+
+void NextcloudNetworkFactory::renameFolder(const QString& folder_id,
+                                           const QString& title,
+                                           const QNetworkProxy& custom_proxy) {
+  sendRequest(m_urlFolders + QSL("/") + folder_id,
+              QNetworkAccessManager::Operation::PutOperation,
+              {{QSL("name"), title}},
+              custom_proxy);
+}
+
+void NextcloudNetworkFactory::deleteFolder(const QString& folder_id, const QNetworkProxy& custom_proxy) {
+  sendRequest(m_urlFolders + QSL("/") + folder_id,
+              QNetworkAccessManager::Operation::DeleteOperation,
+              {},
+              custom_proxy);
+}
+
 void NextcloudNetworkFactory::createFeed(const QString& url, int parent_id, const QNetworkProxy& custom_proxy) {
   QJsonObject json;
 

@@ -252,5 +252,20 @@
 "Sites with a subscription": "Sitios con subscrición",
 "Subscriber? Sign in to %1": "Ten subscrición? Iniciar sesión en %1",
 "When new articles arrive": "Cando cheguen artigos novos",
-"While there are unread articles": "Mentres haxa artigos sen ler"
+"While there are unread articles": "Mentres haxa artigos sen ler",
+"Cannot add the folder: %1": "Non se pode engadir o cartafol: %1",
+"Cannot move: %1": "Non se pode mover: %1",
+"Move to “%1”": "Mover a «%1»",
+"Name of the new folder": "Nome do cartafol novo",
+"New folder": "Cartafol novo",
+"New folder with “%1”": "Cartafol novo con «%1»",
+"OK": "Aceptar",
+"Rename folder…": "Renomear o cartafol…",
+"Rename the folder": "Renomear o cartafol",
+"Take out of its folder": "Sacar do seu cartafol",
+"There is already a folder with this name.": "Xa hai un cartafol con este nome.",
+"This account does not allow it": "Esta conta non o permite",
+"This folder is not empty.": "Este cartafol non está baleiro.",
+"“%1” is now in “%2”": "«%1» está agora en «%2»",
+"“%1” is out of its folder": "«%1» está fóra do seu cartafol"
 }

@@ -256,5 +256,20 @@
  "Sites with a subscription": "Сайты с подпиской",
  "Subscriber? Sign in to %1": "Есть подписка? Войти на %1",
  "When new articles arrive": "При появлении новых статей",
- "While there are unread articles": "Пока есть непрочитанные статьи"
+ "While there are unread articles": "Пока есть непрочитанные статьи",
+ "Cannot add the folder: %1": "Не удалось добавить папку: %1",
+ "Cannot move: %1": "Не удалось переместить: %1",
+ "Move to “%1”": "Переместить в «%1»",
+ "Name of the new folder": "Название новой папки",
+ "New folder": "Новая папка",
+ "New folder with “%1”": "Новая папка с «%1»",
+ "OK": "ОК",
+ "Rename folder…": "Переименовать папку…",
+ "Rename the folder": "Переименовать папку",
+ "Take out of its folder": "Убрать из папки",
+ "There is already a folder with this name.": "Папка с таким названием уже есть.",
+ "This account does not allow it": "Эта учётная запись этого не позволяет",
+ "This folder is not empty.": "Эта папка не пуста.",
+ "“%1” is now in “%2”": "«%1» теперь в «%2»",
+ "“%1” is out of its folder": "«%1» больше не в папке"
 }

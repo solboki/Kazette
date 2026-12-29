@@ -38,6 +38,13 @@ class NextcloudServiceRoot : public ServiceRoot, public CacheForServiceRoot {
     // Kazette: subscription without the dialog. Returns error text or empty string.
     Q_INVOKABLE QString addFeedDirectly(const QString& url, int folder_id);
 
+    // Kazette: organization of feeds. Folders are given by item, the account itself being the top level.
+    // Return an error text or an empty string.
+    Q_INVOKABLE QString moveFeed(RootItem* feed, RootItem* folder);
+    Q_INVOKABLE QString createFolder(const QString& title, RootItem* parent);
+    Q_INVOKABLE QString renameFolder(RootItem* folder, const QString& title);
+    Q_INVOKABLE QString removeEmptyFolder(RootItem* folder);
+
   public slots:
     virtual void addNewFeed(RootItem* selected_item, const QString& url);
     virtual void requestSyncIn();

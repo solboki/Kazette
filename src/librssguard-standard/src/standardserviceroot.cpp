@@ -1125,3 +1125,67 @@ QList<QAction*> StandardServiceRoot::serviceMenu() {
 
   return m_serviceMenu;
 }
+
+QString StandardServiceRoot::moveFeed(RootItem* feed, RootItem* folder) {
+  try {
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::createOverwriteFeed(db, feed->toFeed(), accountId(), folder->id());
+    });
+    requestItemReassignment(feed, folder);
+  }
+  catch (const ApplicationException& ex) {
+    return ex.message();
+  }
+
+  return {};
+}
+
+QString StandardServiceRoot::createFolder(const QString& title, RootItem* parent) {
+  try {
+    auto folder = std::make_unique<StandardCategory>();
+
+    folder->setTitle(title);
+    folder->setCreationDate(QDateTime::currentDateTime());
+    folder->setIcon(qApp->icons()->fromTheme(QSL("folder")));
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::createOverwriteCategory(db, folder.get(), accountId(), parent->id());
+    });
+    requestItemReassignment(folder.release(), parent);
+  }
+  catch (const ApplicationException& ex) {
+    return ex.message();
+  }
+
+  return {};
+}
+
+QString StandardServiceRoot::renameFolder(RootItem* folder, const QString& title) {
+  const QString old_title = folder->title();
+
+  try {
+    folder->setTitle(title);
+    qApp->database()->worker()->write([&](const QSqlDatabase& db) {
+      DatabaseQueries::createOverwriteCategory(db, folder->toCategory(), accountId(), folder->parent()->id());
+    });
+    itemChanged({folder});
+  }
+  catch (const ApplicationException& ex) {
+    folder->setTitle(old_title);
+    return ex.message();
+  }
+
+  return {};
+}
+
+QString StandardServiceRoot::removeEmptyFolder(RootItem* folder) {
+  try {
+    if (folder->childCount() == 0) {
+      folder->deleteItem();
+    }
+  }
+  catch (const ApplicationException& ex) {
+    return ex.message();
+  }
+
+  return {};
+}

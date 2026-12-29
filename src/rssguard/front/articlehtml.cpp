@@ -51,14 +51,17 @@ namespace {
       return;
     }
     if (node->type == GUMBO_NODE_TEXT || node->type == GUMBO_NODE_WHITESPACE) {
-      text += S::fromUtf8(node->v.text.text);
+      // Blanks do not count: pages are full of them.
+      const S piece = S::fromUtf8(node->v.text.text).simplified();
+      if (!piece.isEmpty()) {
+        text += QLatin1Char(' ') + piece;
+      }
     }
     else if (node->type == GUMBO_NODE_ELEMENT) {
       const auto& nodes = node->v.element.children;
       for (unsigned i = 0; i < nodes.length; i++) {
         collect(static_cast<const GumboNode*>(nodes.data[i]), text, limit, depth + 1);
       }
-      text += QLatin1Char(' ');
     }
   }
 
@@ -95,6 +98,30 @@ namespace {
     }
     return text.size() <= 60 && label.match(text).hasMatch() &&
            !holds(node, {GUMBO_TAG_IMG, GUMBO_TAG_VIDEO, GUMBO_TAG_IFRAME});
+  }
+
+  // Advertising or a call to follow the site, alone in its block.
+  bool isPromotion(const GumboNode* node, bool top) {
+    static const QRegularExpression anywhere(
+      S::fromUtf8("^(publicité|publi-?reportage|annonce|advertisement|sponsored( content)?|anzeige|werbung|publicidad|"
+                  "publicidade|pubblicità|advertentie|reklama?|реклама)([ ,.:-]*(votre |la suite|continue reading|"
+                  "scroll).{0,80})?$|"
+                  "^nos réseaux ?:?$|^(suivez|follow)[- ](nous|us)( (sur|on) .{1,60})?$|"
+                  "^(suivez|ajoutez|retrouvez|follow|add)[- ].{0,120}(google (actualités|news|discover)|favoris google|whatsapp).{0,80}$|"
+                  "^envie de faire .{0,30}économies.{0,60}codes? promo.{0,60}$|"
+                  "^découvrez (tous )?nos (codes promo|bons plans).{0,60}$|"
+                  "^(inscrivez|abonnez)-vous à (notre|la) newsletter.{0,80}$|"
+                  "^publications qui peuvent vous intéresser$"),
+      QRegularExpression::CaseInsensitiveOption | QRegularExpression::UseUnicodePropertiesOption);
+    // Date and number of comments, already shown or useless here.
+    static const QRegularExpression above(S::fromUtf8("^\\d{1,4}$|^en ce moment ?:?$|"
+                                                      "^(publié|mis à jour) le \\d{1,2}/\\d{1,2}/\\d{2,4}.{0,20}$"),
+                                          QRegularExpression::CaseInsensitiveOption);
+    S text;
+
+    collect(node, text, 260);
+    text = text.simplified();
+    return text.size() <= 240 && (anywhere.match(text).hasMatch() || (top && above.match(text).hasMatch()));
   }
 
   void collectLinks(const GumboNode* node, S& text, int depth = 0) {
@@ -260,6 +287,13 @@ namespace {
 
         const QUrl url(src);
         const S host = url.host().toLower();
+        static const QRegularExpression ads("(^|\\.)(doubleclick\\.net|googlesyndication\\.com|adnxs\\.com|taboola\\.com|outbrain\\.com|"
+                                            "teads\\.tv|criteo\\.(com|net)|amazon-adsystem\\.com|smartadserver\\.com)$");
+
+        if (ads.match(host).hasMatch()) {
+          return;
+        }
+
         static const QRegularExpression youtube("/embed/([A-Za-z0-9_-]{6,20})");
         const auto yt = youtube.match(url.path());
         S target = src, picture, label = S::fromUtf8("Ouvrir le contenu intégré");
@@ -306,7 +340,7 @@ namespace {
 
         // Leftovers of the page around the article.
         if (m_page && (((tag == "ul" || tag == "ol") && m_text.simplified().size() < TOP_OF_PAGE && isTopicList(node)) ||
-                       isSubscriberLabel(node))) {
+                       isSubscriberLabel(node) || isPromotion(node, m_text.simplified().size() < TOP_OF_PAGE))) {
           return;
         }
 
@@ -404,7 +438,17 @@ CleanArticle ArticleHtml::clean(const QString& html, const QUrl& base, bool page
     gumbo_destroy_output(&kGumboDefaultOptions, output);
   }
 
-  return cleaner.result();
+  const CleanArticle result = cleaner.result();
+
+  // Never lose an article because of what looks like leftovers.
+  if (page) {
+    const CleanArticle whole = clean(html, base, false);
+    if (result.words * 2 < whole.words) {
+      return whole;
+    }
+  }
+
+  return result;
 }
 
 QString ArticleHtml::plainText(const QString& html) {

@@ -297,12 +297,32 @@
         <translation><numerusform>已将 %n 篇文章标记为已读</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>已复制</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>正在刷新，请稍后重试</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>无法移动：%1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>此账户不允许这样做</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>新建文件夹</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>“%1”已移出文件夹</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>“%1”现在位于“%2”中</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>已复制</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>找不到 Nextcloud News 模块。</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>无法添加文件夹：%1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud 在此地址未找到订阅源。</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>已有同名文件夹。</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>此文件夹不为空。</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>发现订阅源 (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>移动到“%1”</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>与“%1”新建文件夹</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>移出文件夹</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>新文件夹的名称</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>重命名文件夹</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>添加订阅源…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>全部标记为已读</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>重命名文件夹…</translation>
     </message>
     <message>
         <source>Edit account…</source>

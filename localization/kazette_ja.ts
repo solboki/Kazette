@@ -297,12 +297,32 @@
         <translation><numerusform>%n 件の記事を既読にしました</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>コピーしました</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>更新中です。しばらくしてからもう一度お試しください</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>移動できません: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>このアカウントではできません</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>新しいフォルダー</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>「%1」をフォルダーから出しました</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>「%1」を「%2」に移動しました</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>コピーしました</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>Nextcloud News モジュールが見つかりません。</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>フォルダーを追加できません: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>Nextcloud はこのアドレスでフィードを見つけられませんでした。</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>同じ名前のフォルダーがすでにあります。</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>このフォルダーは空ではありません。</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>フィードを探す (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>「%1」に移動</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>「%1」と新しいフォルダーを作成</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>フォルダーから出す</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>新しいフォルダーの名前</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>フォルダー名を変更</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>フィードを購読…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>すべて既読にする</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>フォルダー名を変更…</translation>
     </message>
     <message>
         <source>Edit account…</source>

@@ -248,5 +248,20 @@
 "Sites with a subscription": "Situs berlangganan",
 "Subscriber? Sign in to %1": "Pelanggan? Masuk ke %1",
 "When new articles arrive": "Saat artikel baru tiba",
-"While there are unread articles": "Selama ada artikel yang belum dibaca"
+"While there are unread articles": "Selama ada artikel yang belum dibaca",
+"Cannot add the folder: %1": "Tidak dapat menambahkan folder: %1",
+"Cannot move: %1": "Tidak dapat memindahkan: %1",
+"Move to “%1”": "Pindahkan ke “%1”",
+"Name of the new folder": "Nama folder baru",
+"New folder": "Folder baru",
+"New folder with “%1”": "Folder baru dengan “%1”",
+"OK": "OK",
+"Rename folder…": "Ganti nama folder…",
+"Rename the folder": "Ganti nama folder",
+"Take out of its folder": "Keluarkan dari folder",
+"There is already a folder with this name.": "Sudah ada folder dengan nama ini.",
+"This account does not allow it": "Akun ini tidak mengizinkannya",
+"This folder is not empty.": "Folder ini tidak kosong.",
+"“%1” is now in “%2”": "“%1” sekarang ada di “%2”",
+"“%1” is out of its folder": "“%1” sudah keluar dari foldernya"
 }

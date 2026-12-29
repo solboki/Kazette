@@ -297,12 +297,32 @@
         <translation><numerusform>%n artigo marcado como lido</numerusform><numerusform>%n artigos marcados como lidos</numerusform></translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Copiado</translation>
-    </message>
-    <message>
         <source>A refresh is in progress, try again in a moment</source>
         <translation>Há uma atualização em andamento, tente novamente em instantes</translation>
+    </message>
+    <message>
+        <source>Cannot move: %1</source>
+        <translation>Não foi possível mover: %1</translation>
+    </message>
+    <message>
+        <source>This account does not allow it</source>
+        <translation>Esta conta não permite isso</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nova pasta</translation>
+    </message>
+    <message>
+        <source>“%1” is out of its folder</source>
+        <translation>“%1” saiu da pasta</translation>
+    </message>
+    <message>
+        <source>“%1” is now in “%2”</source>
+        <translation>“%1” agora está em “%2”</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
     </message>
     <message>
         <source>This address is not valid.</source>
@@ -311,6 +331,10 @@
     <message>
         <source>The Nextcloud News module cannot be found.</source>
         <translation>O módulo Nextcloud News não foi encontrado.</translation>
+    </message>
+    <message>
+        <source>Cannot add the folder: %1</source>
+        <translation>Não foi possível adicionar a pasta: %1</translation>
     </message>
     <message>
         <source>No folder</source>
@@ -483,6 +507,14 @@
     <message>
         <source>Nextcloud found no feed at this address.</source>
         <translation>O Nextcloud não encontrou nenhum feed neste endereço.</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Já existe uma pasta com este nome.</translation>
+    </message>
+    <message>
+        <source>This folder is not empty.</source>
+        <translation>Esta pasta não está vazia.</translation>
     </message>
 </context>
 <context>
@@ -916,6 +948,30 @@
         <translation>Descobrir feeds (D)</translation>
     </message>
     <message>
+        <source>Move to “%1”</source>
+        <translation>Mover para “%1”</translation>
+    </message>
+    <message>
+        <source>New folder with “%1”</source>
+        <translation>Nova pasta com “%1”</translation>
+    </message>
+    <message>
+        <source>Take out of its folder</source>
+        <translation>Tirar da pasta</translation>
+    </message>
+    <message>
+        <source>Name of the new folder</source>
+        <translation>Nome da nova pasta</translation>
+    </message>
+    <message>
+        <source>Rename the folder</source>
+        <translation>Renomear a pasta</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>Subscribe to a feed…</source>
         <translation>Inscrever-se em um feed…</translation>
     </message>
@@ -962,6 +1018,10 @@
     <message>
         <source>Mark all as read</source>
         <translation>Marcar tudo como lido</translation>
+    </message>
+    <message>
+        <source>Rename folder…</source>
+        <translation>Renomear pasta…</translation>
     </message>
     <message>
         <source>Edit account…</source>
