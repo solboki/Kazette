@@ -14,7 +14,8 @@ struct CleanArticle {
 };
 
 namespace ArticleHtml {
-  CleanArticle clean(const QString& html, const QUrl& base);
+  // "page": the text was taken from a web page, whose topic links and labels are left out.
+  CleanArticle clean(const QString& html, const QUrl& base, bool page = false);
   QString plainText(const QString& html);
 }
 

@@ -8,8 +8,12 @@
 #include <QSet>
 #include <QUrlQuery>
 
+#include <algorithm>
+#include <initializer_list>
+
 namespace {
   constexpr int MAX_DEPTH = 180;
+  constexpr int TOP_OF_PAGE = 300;
   using S = QString;
 
   const QSet<S>& keptTags() {
@@ -41,9 +45,99 @@ namespace {
     return a == nullptr ? S() : S::fromUtf8(a->value).trimmed();
   }
 
+  // Text of a node, not much longer than the limit.
+  void collect(const GumboNode* node, S& text, int limit, int depth = 0) {
+    if (text.size() > limit || depth > MAX_DEPTH) {
+      return;
+    }
+    if (node->type == GUMBO_NODE_TEXT || node->type == GUMBO_NODE_WHITESPACE) {
+      text += S::fromUtf8(node->v.text.text);
+    }
+    else if (node->type == GUMBO_NODE_ELEMENT) {
+      const auto& nodes = node->v.element.children;
+      for (unsigned i = 0; i < nodes.length; i++) {
+        collect(static_cast<const GumboNode*>(nodes.data[i]), text, limit, depth + 1);
+      }
+      text += QLatin1Char(' ');
+    }
+  }
+
+  bool holds(const GumboNode* node, std::initializer_list<GumboTag> tags, int depth = 0) {
+    if (node->type != GUMBO_NODE_ELEMENT || depth > MAX_DEPTH) {
+      return false;
+    }
+    if (std::find(tags.begin(), tags.end(), node->v.element.tag) != tags.end()) {
+      return true;
+    }
+    const auto& nodes = node->v.element.children;
+    for (unsigned i = 0; i < nodes.length; i++) {
+      if (holds(static_cast<const GumboNode*>(nodes.data[i]), tags, depth + 1)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // "Subscribers only" label of a site, alone in its block.
+  bool isSubscriberLabel(const GumboNode* node) {
+    static const QRegularExpression label(
+      S::fromUtf8("^((cet |l.)?article |contenu )?(est )?(réservé|exclusif) (à nos|aux|pour les) abonnés$|"
+                  "^(article |content )?(for )?subscribers?([ -]only)?( article| content)?$|"
+                  "^(artikel )?(nur )?für abonnenten$|^(solo|exclusivo) para suscriptores$|"
+                  "^(articolo )?riservato agli abbonati$|^(exclusivo|só|apenas) para assinantes$"),
+      QRegularExpression::CaseInsensitiveOption | QRegularExpression::UseUnicodePropertiesOption);
+    S text;
+
+    collect(node, text, 200);
+    text = text.simplified();
+    while (text.endsWith(QLatin1Char('.')) || text.endsWith(QLatin1Char(' '))) {
+      text.chop(1);
+    }
+    return text.size() <= 60 && label.match(text).hasMatch() &&
+           !holds(node, {GUMBO_TAG_IMG, GUMBO_TAG_VIDEO, GUMBO_TAG_IFRAME});
+  }
+
+  void collectLinks(const GumboNode* node, S& text, int depth = 0) {
+    if (node->type != GUMBO_NODE_ELEMENT || depth > MAX_DEPTH) {
+      return;
+    }
+    if (node->v.element.tag == GUMBO_TAG_A) {
+      collect(node, text, 400);
+      return;
+    }
+    const auto& nodes = node->v.element.children;
+    for (unsigned i = 0; i < nodes.length; i++) {
+      collectLinks(static_cast<const GumboNode*>(nodes.data[i]), text, depth + 1);
+    }
+  }
+
+  // Short list made only of links to sections or topics.
+  bool isTopicList(const GumboNode* node) {
+    const auto& nodes = node->v.element.children;
+    int items = 0;
+
+    for (unsigned i = 0; i < nodes.length; i++) {
+      const auto* item = static_cast<const GumboNode*>(nodes.data[i]);
+      if (item->type != GUMBO_NODE_ELEMENT) {
+        continue;
+      }
+
+      S text, linked;
+      collect(item, text, 400);
+      collectLinks(item, linked);
+      text = text.simplified();
+      if (text.size() > 90 || text != linked.simplified()) {
+        return false;
+      }
+      items++;
+    }
+
+    return items > 0 && items <= 8;
+  }
+
   class Cleaner {
     public:
-      explicit Cleaner(QUrl base) : m_base(std::move(base)) {}
+      Cleaner(QUrl base, bool page) : m_base(std::move(base)), m_page(page) {}
 
       void walk(const GumboNode* node, int depth) {
         if (depth > MAX_DEPTH) {
@@ -210,6 +304,12 @@ namespace {
           return;
         }
 
+        // Leftovers of the page around the article.
+        if (m_page && (((tag == "ul" || tag == "ol") && m_text.simplified().size() < TOP_OF_PAGE && isTopicList(node)) ||
+                       isSubscriberLabel(node))) {
+          return;
+        }
+
         if (blockTags().contains(tag)) {
           m_text += QLatin1Char(' ');
         }
@@ -278,13 +378,14 @@ namespace {
       }
 
       QUrl m_base;
+      bool m_page;
       S m_html;
       S m_text;
       QUrl m_firstImage;
   };
 } // namespace
 
-CleanArticle ArticleHtml::clean(const QString& html, const QUrl& base) {
+CleanArticle ArticleHtml::clean(const QString& html, const QUrl& base, bool page) {
   static const QRegularExpression any_tag("<[a-zA-Z!/]");
   QString source = html;
 
@@ -296,7 +397,7 @@ CleanArticle ArticleHtml::clean(const QString& html, const QUrl& base) {
 
   const QByteArray utf8 = source.toUtf8();
   GumboOutput* output = gumbo_parse_with_options(&kGumboDefaultOptions, utf8.constData(), size_t(utf8.size()));
-  Cleaner cleaner(base);
+  Cleaner cleaner(base, page);
 
   if (output != nullptr) {
     cleaner.walk(output->root, 0);

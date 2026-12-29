@@ -542,7 +542,7 @@ QString Front::fullTextKey() const {
 void Front::render() {
   const QUrl base(m_message.m_url);
   const bool full = m_showFull && m_fullTexts.contains(m_articleId);
-  CleanArticle clean = ArticleHtml::clean(full ? m_fullTexts.value(m_articleId) : m_message.m_contents, base);
+  CleanArticle clean = ArticleHtml::clean(full ? m_fullTexts.value(m_articleId) : m_message.m_contents, base, full);
   const QString title = ArticleHtml::plainText(m_message.m_title);
 
   m_article = {{"id", m_articleId},

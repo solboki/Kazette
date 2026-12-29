@@ -62,7 +62,9 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/connexion":  # ouvre une session d'abonné
             self.send_response(200); self.send_header("Set-Cookie", "abonne=oui; Path=/"); self.send_header("Content-Type", "text/html"); self.end_headers(); return self.wfile.write(b"<h1>Bienvenue</h1>")
         if u.path.startswith("/article/") and "abonne=oui" in (self.headers.get("Cookie") or ""):  # la fin du texte vient d'un script
-            return self.send(200, f"""<html><head><title>Article</title></head><body><nav>menu</nav><article id=a><h1>Article abonné</h1><div class=offre><p>MESSAGE-CACHE : cet article vous est offert, connectez-vous ou abonnez-vous pour le lire, puis inscrivez-vous.</p></div>{P*8}</article><style>.offre{{display:none}}</style>
+            return self.send(200, f"""<html><head><title>Article</title></head><body><nav>menu</nav><article id=a><h1>Article abonné</h1><div class=offre><p>MESSAGE-CACHE : cet article vous est offert, connectez-vous ou abonnez-vous pour le lire, puis inscrivez-vous.</p></div>
+<ul><li><a href="/i"><span>International</span> <span>International</span></a></li><li><a href="/t">Thaïlande</a></li></ul>{P}<p><span>Article réservé aux abonnés</span></p>{P*7}
+<p>Le musée dit : cet espace est réservé aux abonnés, GARDER-PHRASE.</p><ul><li><a href="/g">GARDER-LISTE</a></li><li><a href="/h">Autre lien</a></li></ul>{P}</article><style>.offre{{display:none}}</style>
 <script>setTimeout(()=>{{const p=document.createElement("p");p.textContent="TEXTE-RESERVE aux abonnés, assez long pour compter comme un vrai paragraphe de cet article, avec des virgules, et une fin.";a.append(p)}},400)</script></body></html>""".encode(), "text/html; charset=utf-8")
         if u.path.startswith("/article/"): return self.send(200, f"<html><head><title>Article</title></head><body><nav>menu</nav><article><h1>Article entier</h1>{'<p>TEXTE-ENTIER ' + P[3:]}{P*8}</article></body></html>".encode(), "text/html; charset=utf-8")
         api = "/index.php/apps/news/api/v1-3/"
