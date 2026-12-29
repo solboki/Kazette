@@ -45,6 +45,8 @@ class Front : public QObject {
     Q_PROPERTY(QVariantMap article READ article NOTIFY articleChanged)
     Q_PROPERTY(QUrl readerUrl READ readerUrl NOTIFY readerUrlChanged)
     Q_PROPERTY(QString readerStyle MEMBER m_readerStyle)
+    // Real scale of the window. On Wayland, QML's Screen only knows the next whole number.
+    Q_PROPERTY(double pixelRatio READ pixelRatio NOTIFY pixelRatioChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY progressChanged)
     Q_PROPERTY(double progress READ progress NOTIFY progressChanged)
     Q_PROPERTY(bool loadingFull READ loadingFull NOTIFY articleChanged)
@@ -60,6 +62,7 @@ class Front : public QObject {
     static void registerScheme();
     bool show();
     QQuickWindow* window() const { return m_window; }
+    double pixelRatio() const { return m_window.isNull() ? 1.0 : m_window->devicePixelRatio(); }
 
     QObject* sidebar() const;
     QObject* articles() const;
@@ -135,6 +138,7 @@ class Front : public QObject {
 
   signals:
     void accountsChanged();
+    void pixelRatioChanged();
     void selectionChanged();
     void listReloaded(int current_id);
     void articleChanged();

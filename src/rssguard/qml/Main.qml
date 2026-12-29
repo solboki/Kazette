@@ -26,7 +26,7 @@ QQC2.ApplicationWindow {
 
     // Hidden before the first account, nothing would ever bring the window back to mind.
     // Nearest position on a physical pixel. With a display scale such as 150 %, anything else blurs web pages.
-    function snap(value) { return Math.round(value * Screen.devicePixelRatio) / Screen.devicePixelRatio }
+    function snap(value) { return Math.round(value * front.pixelRatio) / front.pixelRatio }
 
     onClosing: { discover.close(); signIn.close(); if (!front.hasAccounts || !front.hidesOnClose()) front.quit() }
     onVisibilityChanged: state => { if (state === Window.Maximized || state === Window.Windowed) front.prefs.maximized = state === Window.Maximized }

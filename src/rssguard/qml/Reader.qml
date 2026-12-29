@@ -159,7 +159,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
             // Web pages are pictures: they must start and end on physical pixels to stay sharp.
-            readonly property real ratio: Screen.devicePixelRatio
+            readonly property real ratio: front.pixelRatio
             readonly property real pageY: Math.ceil(y * ratio) / ratio - y
             readonly property real pageWidth: Math.floor(width * ratio) / ratio
             readonly property real pageHeight: Math.floor((height - pageY) * ratio) / ratio

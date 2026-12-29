@@ -372,6 +372,7 @@ bool Front::show() {
   // The engine raises this window instead of its own one, see FormMain::display().
   qApp->setProperty("frontWindow", QVariant::fromValue<QObject*>(m_window));
   qApp->installEventFilter(this);
+  emit pixelRatioChanged();
   m_notifier->setWindow(m_window);
   // The window decides by itself whether closing it ends the program.
   QGuiApplication::setQuitOnLastWindowClosed(false);
@@ -1045,6 +1046,11 @@ void Front::createAccount(const QString& code) {
 }
 
 bool Front::eventFilter(QObject* watched, QEvent* event) {
+  if (event->type() == QEvent::DevicePixelRatioChange && watched == m_window) {
+    // Once the window itself has handled it.
+    QMetaObject::invokeMethod(this, &Front::pixelRatioChanged, Qt::QueuedConnection);
+  }
+
   // Dialogs of the engine belong to its hidden window: attach them to the visible one.
   if (event->type() == QEvent::Show && watched->isWidgetType()) {
     if (auto* dialog = qobject_cast<QDialog*>(watched);
