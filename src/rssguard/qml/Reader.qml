@@ -155,12 +155,20 @@ Rectangle {
         }
 
         Item {
+            id: stage
             Layout.fillWidth: true
             Layout.fillHeight: true
+            // Web pages are pictures: they must start and end on physical pixels to stay sharp.
+            readonly property real ratio: Screen.devicePixelRatio
+            readonly property real pageY: Math.ceil(y * ratio) / ratio - y
+            readonly property real pageWidth: Math.floor(width * ratio) / ratio
+            readonly property real pageHeight: Math.floor((height - pageY) * ratio) / ratio
 
             WebEngineView {
                 id: web
-                anchors.fill: parent
+                y: stage.pageY
+                width: stage.pageWidth
+                height: stage.pageHeight
                 visible: !root.webMode
                 profile: front.readerProfile
                 backgroundColor: Kirigami.Theme.backgroundColor
@@ -189,7 +197,9 @@ Rectangle {
 
             Loader {
                 id: webLoader
-                anchors.fill: parent
+                y: stage.pageY
+                width: stage.pageWidth
+                height: stage.pageHeight
                 active: root.webMode && root.hasLink
                 sourceComponent: WebEngineView {
                     profile: front.webProfile

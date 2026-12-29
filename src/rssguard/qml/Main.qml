@@ -25,6 +25,9 @@ QQC2.ApplicationWindow {
     color: Kirigami.Theme.backgroundColor
 
     // Hidden before the first account, nothing would ever bring the window back to mind.
+    // Nearest position on a physical pixel. With a display scale such as 150 %, anything else blurs web pages.
+    function snap(value) { return Math.round(value * Screen.devicePixelRatio) / Screen.devicePixelRatio }
+
     onClosing: { discover.close(); signIn.close(); if (!front.hasAccounts || !front.hidesOnClose()) front.quit() }
     onVisibilityChanged: state => { if (state === Window.Maximized || state === Window.Windowed) front.prefs.maximized = state === Window.Maximized }
     onWidthChanged: saver.restart()
@@ -70,8 +73,8 @@ QQC2.ApplicationWindow {
         ArticlePane {
             id: pane
             readonly property real docked: Math.max(0, sidebar.x + sidebar.width) * (window.medium ? 0 : 1)
-            x: docked
-            width: window.narrow ? parent.width : front.prefs.listWidth
+            x: window.snap(docked)
+            width: window.narrow ? parent.width : window.snap(front.prefs.listWidth)
             height: parent.height
             visible: window.narrow ? !window.reading : !window.focusMode
             sidebarShown: window.sidebarDocked
@@ -81,7 +84,7 @@ QQC2.ApplicationWindow {
 
         Reader {
             id: reader
-            x: window.narrow || window.focusMode ? 0 : pane.x + pane.width
+            x: window.narrow || window.focusMode ? 0 : window.snap(pane.x + pane.width)
             width: parent.width - x
             height: parent.height
             visible: !window.narrow || window.reading
